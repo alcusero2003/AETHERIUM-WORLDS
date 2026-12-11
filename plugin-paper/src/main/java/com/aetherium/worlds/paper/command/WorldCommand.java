@@ -49,7 +49,7 @@ public final class WorldCommand implements CommandExecutor {
         }
 
         FloatingIslandsGenerator generator = new FloatingIslandsGenerator(theme);
-        world.setSpawnLocation(generator.getRecommendedSpawn(world));
+        world.setSpawnLocation(new FloatingIslandsGenerator(theme).getRecommendedSpawn(world));
         sender.sendMessage("§aMundo creado: §f" + theme.displayName()
                 + " §7(" + worldName + ").");
         if (sender instanceof Player player) player.teleport(world.getSpawnLocation());
