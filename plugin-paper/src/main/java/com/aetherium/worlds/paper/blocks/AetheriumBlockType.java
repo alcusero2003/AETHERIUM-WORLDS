@@ -14,7 +14,7 @@ public enum AetheriumBlockType {
     CELESTIAL_CRYSTAL("celestial_crystal", "Cristal Celestial", ChatColor.LIGHT_PURPLE, Instrument.BELL, 3, Material.AMETHYST_SHARD),
     AETHER_COPPER_ORE("aether_copper_ore", "Mena de Cobre Aetérico", ChatColor.GOLD, Instrument.BANJO, 4, Material.RAW_COPPER),
     AETHER_DIAMOND_ORE("aether_diamond_ore", "Mena de Diamante Aetérico", ChatColor.AQUA, Instrument.XYLOPHONE, 5, Material.DIAMOND),
-    CELESTIAL_DEPTHSTONE("celestial_depthstone", "Piedra Abisal Celestial", ChatColor.GRAY, Instrument.HARP, 11, Material.CALCITE),
+    CELESTIAL_DEPTHSTONE("celestial_depthstone", "Piedra Abisal Celestial", ChatColor.GRAY, Instrument.PIANO, 11, Material.CALCITE),
     DRACONIC_SOIL("draconic_soil", "Tierra Dracónica", ChatColor.DARK_RED, Instrument.DIDGERIDOO, 6, Material.TERRACOTTA),
     DRACONIC_STONE("draconic_stone", "Piedra Dracónica", ChatColor.DARK_GRAY, Instrument.BASS_DRUM, 7, Material.BLACKSTONE),
     DRACONIC_CRYSTAL("draconic_crystal", "Cristal Dracónico", ChatColor.RED, Instrument.COW_BELL, 8, Material.MAGMA_CREAM),
