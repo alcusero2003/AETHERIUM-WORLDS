@@ -5,6 +5,10 @@ api-version: '1.21'
 description: Biomas, bloques, objetos y decoraciones del mundo AETHERIUM.
 author: AETHERIUM
 commands:
+  aetheriumblock:
+    description: Obtiene bloques personalizados de AETHERIUM.
+    usage: /aetheriumblock give <id>
+    permission: aetherium.worlds.admin
   aetheriumworld:
     description: Administra los mundos de AETHERIUM.
     usage: /aetheriumworld create <celestial|draconic>
