@@ -208,6 +208,34 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
             }
         }
 
+
+        // Occasional hanging water/lava ribbons just beyond the island rim.
+        if (random.nextInt(100) < 28) {
+            double angle = random.nextDouble() * Math.PI * 2.0;
+            int edgeX = island.cx + (int) Math.round(Math.cos(angle) * island.rx * 0.82);
+            int edgeZ = island.cz + (int) Math.round(Math.sin(angle) * island.rz * 0.82);
+            int streamX = island.cx + (int) Math.round(Math.cos(angle) * (island.rx + 2));
+            int streamZ = island.cz + (int) Math.round(Math.sin(angle) * (island.rz + 2));
+            if (edgeX >= originX && edgeX <= originX + 15 && edgeZ >= originZ && edgeZ <= originZ + 15) {
+                int lipY = surfaceYAt(edgeX, edgeZ, island);
+                if (lipY > world.getMinHeight() && lipY < world.getMaxHeight() - 2) {
+                    Material liquid = theme == WorldTheme.CELESTIAL ? Material.WATER : Material.LAVA;
+                    int localEdgeX = edgeX - originX;
+                    int localEdgeZ = edgeZ - originZ;
+                    data.setBlock(localEdgeX, lipY + 1, localEdgeZ, liquid);
+                    if (streamX >= originX && streamX <= originX + 15
+                            && streamZ >= originZ && streamZ <= originZ + 15) {
+                        int localStreamX = streamX - originX;
+                        int localStreamZ = streamZ - originZ;
+                        int length = theme == WorldTheme.CELESTIAL ? 12 + random.nextInt(10) : 5 + random.nextInt(7);
+                        for (int step = 0; step < length && lipY - step > world.getMinHeight(); step++) {
+                            data.setBlock(localStreamX, lipY - step, localStreamZ, liquid);
+                        }
+                    }
+                }
+            }
+        }
+
         // Rare remnants of an old civilization: a tiny, incomplete stone arch.
         if (random.nextInt(100) < 13) {
             int wx = island.cx + random.nextInt(island.rx) - island.rx / 2;
