@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": { "metal": "aetherium:block/draconic_lamp_metal", "gold": "aetherium:block/draconic_lamp_gold", "glow": "aetherium:block/draconic_lamp_glow", "particle": "aetherium:block/draconic_lamp_metal" },
+  "elements": [
+    { "from": [3,2,13], "to": [13,14,16], "faces": { "north":{"texture":"#metal"},"south":{"texture":"#gold"},"east":{"texture":"#metal"},"west":{"texture":"#metal"},"up":{"texture":"#gold"},"down":{"texture":"#metal"} } },
+    { "from": [4,5,8], "to": [12,12,14], "faces": { "north":{"texture":"#glow"},"south":{"texture":"#metal"},"east":{"texture":"#metal"},"west":{"texture":"#metal"},"up":{"texture":"#gold"},"down":{"texture":"#metal"} } },
+    { "from": [5,7,3], "to": [11,11,9], "faces": { "north":{"texture":"#glow"},"south":{"texture":"#glow"},"east":{"texture":"#glow"},"west":{"texture":"#glow"},"up":{"texture":"#glow"},"down":{"texture":"#glow"} } },
+    { "from": [1,11,4], "to": [5,16,9], "faces": { "north":{"texture":"#gold"},"south":{"texture":"#gold"},"east":{"texture":"#gold"},"west":{"texture":"#metal"},"up":{"texture":"#gold"},"down":{"texture":"#metal"} } },
+    { "from": [11,11,4], "to": [15,16,9], "faces": { "north":{"texture":"#gold"},"south":{"texture":"#gold"},"east":{"texture":"#metal"},"west":{"texture":"#gold"},"up":{"texture":"#gold"},"down":{"texture":"#metal"} } },
+    { "from": [3,3,6], "to": [13,6,10], "faces": { "north":{"texture":"#metal"},"south":{"texture":"#metal"},"east":{"texture":"#gold"},"west":{"texture":"#gold"},"up":{"texture":"#gold"},"down":{"texture":"#metal"} } }
+  ]
+}
