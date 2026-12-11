@@ -216,21 +216,24 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
             int edgeZ = island.cz + (int) Math.round(Math.sin(angle) * island.rz * 0.82);
             int streamX = island.cx + (int) Math.round(Math.cos(angle) * (island.rx + 2));
             int streamZ = island.cz + (int) Math.round(Math.sin(angle) * (island.rz + 2));
-            if (edgeX >= originX && edgeX <= originX + 15 && edgeZ >= originZ && edgeZ <= originZ + 15) {
+            if (edgeX >= originX && edgeX <= originX + 15 && edgeZ >= originZ && edgeZ <= originZ + 15
+                    && streamX >= originX && streamX <= originX + 15
+                    && streamZ >= originZ && streamZ <= originZ + 15) {
                 int lipY = surfaceYAt(edgeX, edgeZ, island);
                 if (lipY > world.getMinHeight() && lipY < world.getMaxHeight() - 2) {
                     Material liquid = theme == WorldTheme.CELESTIAL ? Material.WATER : Material.LAVA;
-                    int localEdgeX = edgeX - originX;
-                    int localEdgeZ = edgeZ - originZ;
-                    data.setBlock(localEdgeX, lipY + 1, localEdgeZ, liquid);
-                    if (streamX >= originX && streamX <= originX + 15
-                            && streamZ >= originZ && streamZ <= originZ + 15) {
-                        int localStreamX = streamX - originX;
-                        int localStreamZ = streamZ - originZ;
-                        int length = theme == WorldTheme.CELESTIAL ? 12 + random.nextInt(10) : 5 + random.nextInt(7);
-                        for (int step = 0; step < length && lipY - step > world.getMinHeight(); step++) {
-                            data.setBlock(localStreamX, lipY - step, localStreamZ, liquid);
-                        }
+                    int distance = Math.max(Math.abs(streamX - edgeX), Math.abs(streamZ - edgeZ));
+                    for (int step = 0; step <= distance; step++) {
+                        double t = distance == 0 ? 0.0 : step / (double) distance;
+                        int px = (int) Math.round(edgeX + (streamX - edgeX) * t) - originX;
+                        int pz = (int) Math.round(edgeZ + (streamZ - edgeZ) * t) - originZ;
+                        data.setBlock(px, lipY + 1, pz, liquid);
+                    }
+                    int localStreamX = streamX - originX;
+                    int localStreamZ = streamZ - originZ;
+                    int length = theme == WorldTheme.CELESTIAL ? 12 + random.nextInt(10) : 5 + random.nextInt(7);
+                    for (int step = 0; step < length && lipY - step > world.getMinHeight(); step++) {
+                        data.setBlock(localStreamX, lipY - step, localStreamZ, liquid);
                     }
                 }
             }
