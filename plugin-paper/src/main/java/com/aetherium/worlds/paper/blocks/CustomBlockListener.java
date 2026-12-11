@@ -15,14 +15,14 @@ public final class CustomBlockListener implements Listener {
         this.registry = registry;
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent event) {
         AetheriumBlockType type = registry.typeFromItem(event.getItemInHand());
         if (type == null) return;
         registry.place(event.getBlockPlaced(), type);
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
         Block block = event.getBlock();
         AetheriumBlockType type = registry.typeFromBlock(block);
