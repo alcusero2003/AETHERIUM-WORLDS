@@ -35,14 +35,16 @@ public final class AetheriumBlockRegistry {
 
     public void place(Block block, AetheriumBlockType type) {
         block.setBlockData(type.carrierData(), false);
-        if (type.isLamp()) {
-            Block lightBlock = block.getRelative(0, 1, 0);
-            if (lightBlock.getType() == Material.AIR || lightBlock.getType() == Material.LIGHT) {
-                Light light = (Light) org.bukkit.Bukkit.createBlockData(Material.LIGHT);
-                light.setLevel(14);
-                lightBlock.setBlockData(light, false);
-            }
-        }
+        if (!type.isLamp()) return;
+
+        // Never replace an existing light or another block. The helper is only
+        // created in an empty space, so removing it cannot erase a pre-existing light.
+        Block lightBlock = block.getRelative(0, 1, 0);
+        if (lightBlock.getType() != Material.AIR) return;
+
+        Light light = (Light) org.bukkit.Bukkit.createBlockData(Material.LIGHT);
+        light.setLevel(14);
+        lightBlock.setBlockData(light, false);
     }
 
     public void removeLampLight(Block block, AetheriumBlockType type) {
