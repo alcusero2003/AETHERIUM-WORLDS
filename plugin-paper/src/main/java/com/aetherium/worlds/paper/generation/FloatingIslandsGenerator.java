@@ -4,13 +4,12 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.generator.ChunkGenerator;
-import org.bukkit.generator.WorldInfo;
 
 import java.util.Random;
 
 /**
  * Deterministic, entity-free floating-island terrain generator.
- * Terrain is generated only while chunks are generated; there is no per-tick scanning.
+ * Terrain is generated only when chunks are generated; no per-tick scanning.
  */
 public final class FloatingIslandsGenerator extends ChunkGenerator {
     private static final int CELL_CHUNKS = 7;
@@ -24,10 +23,10 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
     }
 
     @Override
-    public ChunkData generateChunkData(WorldInfo worldInfo, Random random, int chunkX, int chunkZ,
+    public ChunkData generateChunkData(World world, Random random, int chunkX, int chunkZ,
                                        BiomeGrid biome) {
-        ChunkData data = createChunkData(worldInfo);
-        long seed = worldInfo.getSeed();
+        ChunkData data = createChunkData(world);
+        long seed = world.getSeed();
 
         int minCellX = Math.floorDiv(chunkX - 4, CELL_CHUNKS);
         int maxCellX = Math.floorDiv(chunkX + 4, CELL_CHUNKS);
@@ -37,22 +36,22 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
         for (int cellX = minCellX; cellX <= maxCellX; cellX++) {
             for (int cellZ = minCellZ; cellZ <= maxCellZ; cellZ++) {
                 Island island = createIsland(seed, cellX, cellZ);
-                carveIslandIntoChunk(data, worldInfo, chunkX, chunkZ, island, seed);
+                carveIslandIntoChunk(data, world, chunkX, chunkZ, island, seed);
             }
         }
 
-        int minY = Math.max(worldInfo.getMinHeight(), MIN_ISLAND_Y - 8);
-        int maxY = Math.min(worldInfo.getMaxHeight() - 1, MAX_ISLAND_Y + 8);
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 16; z++) {
-                for (int y = minY; y <= maxY; y++) {
-                    if (data.getType(x, y, z) != Material.AIR) {
-                        data.setBiome(x, y, z, theme.biome());
-                    }
-                }
+                biome.setBiome(x, z, theme.biome());
             }
         }
         return data;
+    }
+
+    public Location getRecommendedSpawn(World world) {
+        Island island = createIsland(world.getSeed(), 0, 0);
+        return new Location(world, island.cx + 0.5, island.cy + island.ry + 2.0,
+                island.cz + 0.5);
     }
 
     private Island createIsland(long seed, int cellX, int cellZ) {
@@ -65,11 +64,10 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
         int radiusX = theme == WorldTheme.CELESTIAL ? 22 + random.nextInt(25) : 26 + random.nextInt(27);
         int radiusZ = theme == WorldTheme.CELESTIAL ? 22 + random.nextInt(25) : 26 + random.nextInt(27);
         int radiusY = 10 + random.nextInt(13);
-        return new Island(centerX, centerY, centerZ, radiusX, radiusY, radiusZ,
-                random.nextLong());
+        return new Island(centerX, centerY, centerZ, radiusX, radiusY, radiusZ, random.nextLong());
     }
 
-    private void carveIslandIntoChunk(ChunkData data, WorldInfo info, int chunkX, int chunkZ,
+    private void carveIslandIntoChunk(ChunkData data, World world, int chunkX, int chunkZ,
                                       Island island, long worldSeed) {
         int originX = chunkX << 4;
         int originZ = chunkZ << 4;
@@ -79,9 +77,8 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
         int maxZ = Math.min(15, island.cz + island.rz - originZ);
         if (minX > maxX || minZ > maxZ) return;
 
-        int minY = Math.max(info.getMinHeight(), island.cy - island.ry - 2);
-        int maxY = Math.min(info.getMaxHeight() - 1, island.cy + island.ry + 3);
-        Random random = new Random(island.noiseSeed ^ worldSeed);
+        int minY = Math.max(world.getMinHeight(), island.cy - island.ry - 2);
+        int maxY = Math.min(world.getMaxHeight() - 1, island.cy + island.ry + 3);
 
         for (int x = minX; x <= maxX; x++) {
             for (int z = minZ; z <= maxZ; z++) {
@@ -95,8 +92,7 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                 double shape = Math.sqrt(1.0 - horizontal);
                 int columnTop = island.cy + (int) Math.round(island.ry * shape);
                 int columnBottom = island.cy - (int) Math.round(island.ry * shape * 0.82);
-                double edgeNoise = valueNoise(worldX, worldZ, island.noiseSeed) * 2.2;
-                columnTop += (int) Math.round(edgeNoise);
+                columnTop += (int) Math.round(valueNoise(worldX, worldZ, island.noiseSeed) * 2.2);
 
                 for (int y = Math.max(minY, columnBottom); y <= Math.min(maxY, columnTop); y++) {
                     double vertical = (island.cy - y) / (double) island.ry;
@@ -105,15 +101,14 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
 
                     long blockKey = mix(worldSeed ^ (((long) worldX) << 32)
                             ^ worldZ ^ (((long) y) * 0x9E3779B97F4A7C15L) ^ island.noiseSeed);
-                    Material material = chooseMaterial(y, columnTop, columnBottom, normalized,
+                    Material material = chooseMaterial(y, columnTop,
                             new Random(blockKey));
                     if (material != Material.AIR) data.setBlock(x, y, z, material);
                 }
 
-                // Small hanging stone spires make the underside read as a floating island.
                 if (shape > 0.72 && Math.floorMod(worldX * 31 + worldZ * 17
                         + (int) island.noiseSeed, 19) == 0) {
-                    int tip = Math.max(info.getMinHeight(), columnBottom - 1
+                    int tip = Math.max(world.getMinHeight(), columnBottom - 1
                             - Math.floorMod(worldX + worldZ, 5));
                     for (int y = tip; y < columnBottom; y++) {
                         data.setBlock(x, y, z, theme.deepStone());
@@ -123,7 +118,7 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
         }
     }
 
-    private Material chooseMaterial(int y, int top, int bottom, double normalized, Random random) {
+    private Material chooseMaterial(int y, int top, Random random) {
         int depth = top - y;
         if (depth <= 0) {
             if (theme == WorldTheme.CELESTIAL && random.nextInt(100) < 5) return theme.luminous();
