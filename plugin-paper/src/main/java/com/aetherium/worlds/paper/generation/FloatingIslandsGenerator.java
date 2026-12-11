@@ -168,7 +168,6 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
         for (int i = 0; i < featureCount; i++) {
             int wx = island.cx + random.nextInt(island.rx * 2 + 1) - island.rx;
             int wz = island.cz + random.nextInt(island.rz * 2 + 1) - island.rz;
-            if (wx < originX || wx > originX + 15 || wz < originZ || wz > originZ + 15) continue;
             int surfaceY = surfaceYAt(wx, wz, island);
             if (surfaceY <= world.getMinHeight() || surfaceY >= world.getMaxHeight() - 12) continue;
 
@@ -176,7 +175,7 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                 if (random.nextBoolean()) {
                     int height = 2 + random.nextInt(4);
                     for (int y = surfaceY + 1; y <= surfaceY + height; y++) {
-                        data.setBlock(wx - originX, y, wz - originZ, crystalType().carrierData());
+                        setBlockIfInChunk(data, originX, originZ, wx, y, wz, crystalType().carrierData());
                     }
                     // Small satellite crystals make the cluster less like a single column.
                     for (int n = 0; n < 3; n++) {
@@ -218,19 +217,19 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                             }
                         }
                     }
-                    data.setBlock(wx - originX, surfaceY + 1, wz - originZ, Material.LAVA);
+                    setBlockIfInChunk(data, originX, originZ, wx, surfaceY + 1, wz, Material.LAVA);
                     if (surfaceY + 2 < world.getMaxHeight()) {
-                        data.setBlock(wx - originX, surfaceY + 2, wz - originZ, Material.AIR);
+                        setBlockIfInChunk(data, originX, originZ, wx, surfaceY + 2, wz, Material.AIR);
                     }
                 } else {
                     // Jagged basalt-like spires around volcanic ridges.
                     int height = 2 + random.nextInt(5);
                     for (int y = surfaceY + 1; y <= surfaceY + height; y++) {
-                        data.setBlock(wx - originX, y, wz - originZ, deepStoneType().carrierData());
+                        setBlockIfInChunk(data, originX, originZ, wx, y, wz, deepStoneType().carrierData());
                     }
                     if (surfaceY + height + 1 < world.getMaxHeight()) {
-                        data.setBlock(wx - originX, surfaceY + height + 1, wz - originZ,
-                                crystalType().carrierData());
+                        setBlockIfInChunk(data, originX, originZ, wx, surfaceY + height + 1,
+                                wz, crystalType().carrierData());
                     }
                 }
             }
@@ -244,25 +243,19 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
             int edgeZ = island.cz + (int) Math.round(Math.sin(angle) * island.rz * 0.82);
             int streamX = island.cx + (int) Math.round(Math.cos(angle) * (island.rx + 2));
             int streamZ = island.cz + (int) Math.round(Math.sin(angle) * (island.rz + 2));
-            if (edgeX >= originX && edgeX <= originX + 15 && edgeZ >= originZ && edgeZ <= originZ + 15
-                    && streamX >= originX && streamX <= originX + 15
-                    && streamZ >= originZ && streamZ <= originZ + 15) {
-                int lipY = surfaceYAt(edgeX, edgeZ, island);
-                if (lipY > world.getMinHeight() && lipY < world.getMaxHeight() - 2) {
-                    Material liquid = theme == WorldTheme.CELESTIAL ? Material.WATER : Material.LAVA;
-                    int distance = Math.max(Math.abs(streamX - edgeX), Math.abs(streamZ - edgeZ));
-                    for (int step = 0; step <= distance; step++) {
-                        double t = distance == 0 ? 0.0 : step / (double) distance;
-                        int px = (int) Math.round(edgeX + (streamX - edgeX) * t) - originX;
-                        int pz = (int) Math.round(edgeZ + (streamZ - edgeZ) * t) - originZ;
-                        data.setBlock(px, lipY + 1, pz, liquid);
-                    }
-                    int localStreamX = streamX - originX;
-                    int localStreamZ = streamZ - originZ;
-                    int length = theme == WorldTheme.CELESTIAL ? 12 + random.nextInt(10) : 5 + random.nextInt(7);
-                    for (int step = 0; step < length && lipY - step > world.getMinHeight(); step++) {
-                        data.setBlock(localStreamX, lipY - step, localStreamZ, liquid);
-                    }
+            int lipY = surfaceYAt(edgeX, edgeZ, island);
+            if (lipY > world.getMinHeight() && lipY < world.getMaxHeight() - 2) {
+                Material liquid = theme == WorldTheme.CELESTIAL ? Material.WATER : Material.LAVA;
+                int distance = Math.max(Math.abs(streamX - edgeX), Math.abs(streamZ - edgeZ));
+                for (int step = 0; step <= distance; step++) {
+                    double t = distance == 0 ? 0.0 : step / (double) distance;
+                    int px = (int) Math.round(edgeX + (streamX - edgeX) * t);
+                    int pz = (int) Math.round(edgeZ + (streamZ - edgeZ) * t);
+                    setBlockIfInChunk(data, originX, originZ, px, lipY + 1, pz, liquid);
+                }
+                int length = theme == WorldTheme.CELESTIAL ? 12 + random.nextInt(10) : 5 + random.nextInt(7);
+                for (int step = 0; step < length && lipY - step > world.getMinHeight(); step++) {
+                    setBlockIfInChunk(data, originX, originZ, streamX, lipY - step, streamZ, liquid);
                 }
             }
         }
@@ -271,21 +264,37 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
         if (random.nextInt(100) < 13) {
             int wx = island.cx + random.nextInt(island.rx) - island.rx / 2;
             int wz = island.cz + random.nextInt(island.rz) - island.rz / 2;
-            if (wx >= originX && wx <= originX + 12 && wz >= originZ && wz <= originZ + 12) {
-                int groundY = surfaceYAt(wx, wz, island);
-                if (groundY != Integer.MIN_VALUE && groundY <= world.getMaxHeight() - 6) {
-                    int y = groundY + 1;
-                    Material ruin = theme == WorldTheme.CELESTIAL ? Material.QUARTZ_BRICKS : Material.POLISHED_BLACKSTONE_BRICKS;
-                    for (int dx = 0; dx < 4; dx++) {
-                        data.setBlock(wx - originX + dx, y, wz - originZ, ruin);
-                        data.setBlock(wx - originX + dx, y + 1, wz - originZ, ruin);
-                    }
-                    data.setBlock(wx - originX, y + 2, wz - originZ, ruin);
-                    data.setBlock(wx - originX + 3, y + 2, wz - originZ, ruin);
-                    data.setBlock(wx - originX + 1, y + 3, wz - originZ, ruin);
-                    data.setBlock(wx - originX + 2, y + 3, wz - originZ, ruin);
+            int groundY = surfaceYAt(wx, wz, island);
+            if (groundY != Integer.MIN_VALUE && groundY <= world.getMaxHeight() - 6) {
+                int y = groundY + 1;
+                Material ruin = theme == WorldTheme.CELESTIAL ? Material.QUARTZ_BRICKS : Material.POLISHED_BLACKSTONE_BRICKS;
+                for (int dx = 0; dx < 4; dx++) {
+                    setBlockIfInChunk(data, originX, originZ, wx + dx, y, wz, ruin);
+                    setBlockIfInChunk(data, originX, originZ, wx + dx, y + 1, wz, ruin);
                 }
+                setBlockIfInChunk(data, originX, originZ, wx, y + 2, wz, ruin);
+                setBlockIfInChunk(data, originX, originZ, wx + 3, y + 2, wz, ruin);
+                setBlockIfInChunk(data, originX, originZ, wx + 1, y + 3, wz, ruin);
+                setBlockIfInChunk(data, originX, originZ, wx + 2, y + 3, wz, ruin);
             }
+        }
+    }
+
+    private void setBlockIfInChunk(ChunkData data, int originX, int originZ,
+                                   int worldX, int y, int worldZ, Material material) {
+        int localX = worldX - originX;
+        int localZ = worldZ - originZ;
+        if (localX >= 0 && localX < 16 && localZ >= 0 && localZ < 16) {
+            data.setBlock(localX, y, localZ, material);
+        }
+    }
+
+    private void setBlockIfInChunk(ChunkData data, int originX, int originZ,
+                                   int worldX, int y, int worldZ, BlockData blockData) {
+        int localX = worldX - originX;
+        int localZ = worldZ - originZ;
+        if (localX >= 0 && localX < 16 && localZ >= 0 && localZ < 16) {
+            data.setBlock(localX, y, localZ, blockData);
         }
     }
 
