@@ -54,7 +54,8 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
 
     public Location getRecommendedSpawn(World world) {
         Island island = createIsland(world.getSeed(), 0, 0);
-        return new Location(world, island.cx + 0.5, island.cy + island.ry + 2.0,
+        int safeSurfaceY = surfaceYAt(island.cx, island.cz, island);
+        return new Location(world, island.cx + 0.5, safeSurfaceY + 3.0,
                 island.cz + 0.5);
     }
 
