@@ -90,4 +90,23 @@ public enum AetheriumBlockType {
         return this == AETHER_COPPER_ORE || this == AETHER_DIAMOND_ORE
                 || this == DRACONIC_GOLD_ORE;
     }
+
+    public boolean canHarvestWith(Material tool) {
+        if (!dropsResource()) return true;
+        int tier = switch (tool) {
+            case WOODEN_PICKAXE, GOLDEN_PICKAXE -> 0;
+            case STONE_PICKAXE -> 1;
+            case IRON_PICKAXE -> 2;
+            case DIAMOND_PICKAXE -> 3;
+            case NETHERITE_PICKAXE -> 4;
+            default -> -1;
+        };
+        int requiredTier = switch (this) {
+            case AETHER_COPPER_ORE, DRACONIC_GOLD_ORE -> 1;
+            case AETHER_DIAMOND_ORE -> 2;
+            case DRACONIC_CORE_ORE -> 3;
+            default -> 0;
+        };
+        return tier >= requiredTier;
+    }
 }
