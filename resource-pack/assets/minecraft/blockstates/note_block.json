@@ -21,7 +21,7 @@
     "instrument=didgeridoo,note=6,powered=false": {
       "model": "aetherium:block/draconic_soil"
     },
-    "instrument=bass_drum,note=7,powered=false": {
+    "instrument=basedrum,note=7,powered=false": {
       "model": "aetherium:block/draconic_stone"
     },
     "instrument=cow_bell,note=8,powered=false": {
