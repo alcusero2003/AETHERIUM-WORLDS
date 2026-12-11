@@ -2,38 +2,37 @@
 
 ## Responsabilidades
 
-### Paper plugin
-- Autoridad sobre generación, identidad de bloques virtuales, drops, interacciones y recompensas.
-- Persistencia versionada de datos.
-- Validación de permisos y protecciones.
-- Sincronización de perfiles visuales con clientes compatibles.
-- Sin tareas de escaneo global por tick.
+### Paper plugin (implementado parcialmente)
+- Autoridad sobre generación de islas, identidad de bloques virtuales y drops.
+- Generación determinista por chunk; no hay escaneos globales por tick.
+- Los bloques virtuales usan estados Note Block reservados y validación por instrumento/nota.
+- Se bloquea el retuneo del jugador y se protegen los bloques frente a física, pistones, explosiones y fuego.
+- Los permisos administrativos controlan la creación de mundos y la entrega de bloques.
 
-### Fabric client
-- Presentación de recursos especiales y efectos que no puede resolver el pack.
-- Lectura de datos sincronizados desde el servidor.
-- Nunca decide drops, recompensas, permisos ni teletransportes.
+### Fabric client (pendiente)
+- Renderizado avanzado, efectos visuales y sincronización con Paper.
+- Nunca decide drops, recompensas, permisos ni acciones del servidor.
+- El directorio actual solo contiene documentación; todavía no hay un mod compilable/publicado.
 
-### Resource pack
-- Texturas, modelos, blockstates, sonidos y modelos de objetos.
-- Debe mantener compatibilidad con la versión exacta del plugin y del mod.
+### Resource pack (implementado parcialmente)
+- Blockstates, modelos y texturas de los bloques actuales.
+- Los modelos de bloque no definen todavía modelos de inventario personalizados.
+- Debe mantener compatibilidad con Minecraft Java 1.21.4 y el plugin.
 
-## Biomas virtuales iniciales
-- aetherium:dragon_wastes — Yermos Dracónicos.
-- aetherium:jade_forest — Bosque de Jade Susurrante.
-- aetherium:celestial_garden — Jardines Celestiales.
-
-Estos perfiles no son biomas nativos registrados por Paper. Se asignan mediante datos de región/chunk y una representación compatible con el motor vanilla.
+## Mundos y biomas
+- `aetherium_celestial` — Islas Celestiales, usa `Biome.PLAINS` como bioma vanilla base.
+- `aetherium_draconic` — Islas Dracónicas, usa `Biome.BADLANDS` como bioma vanilla base.
+- No son biomas nativos personalizados ni perfiles de región persistidos todavía.
 
 ## Seguridad de bloques y drops
-- Cada bloque virtual tendrá una clave AETHERIUM estable y un estado portador reservado.
-- No se identificará un bloque personalizado únicamente por su material vanilla.
-- Un bloque vanilla no debe entregar drops personalizados.
-- Un estado desconocido o no registrado no debe generar drops personalizados.
-- Las operaciones de rotura, explosión, pistones, fuego y colocación deben preservar la identidad o cancelar la acción de forma segura.
+- Cada bloque virtual se identifica mediante una combinación reservada de instrumento y nota.
+- El estado powered no cambia su identidad; ambos estados tienen modelo asignado.
+- Las interacciones de retuneo y las actualizaciones de física se cancelan para los bloques reconocidos.
+- Pistones, explosiones y fuego no deben mover ni destruir bloques AETHERIUM.
+- Un estado desconocido no debe generar drops personalizados.
 
 ## Rendimiento
 - Generación determinista basada en semilla y coordenadas.
-- Trabajo por chunk y en lotes.
+- Trabajo acotado por chunk.
 - Sin escaneo de todos los bloques ni tareas costosas cada tick.
-- Cachés acotadas y persistencia fuera de memoria.
+- Las entidades personalizadas están fuera del alcance de esta fase.
