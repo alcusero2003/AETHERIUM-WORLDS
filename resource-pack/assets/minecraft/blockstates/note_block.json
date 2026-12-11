@@ -1,0 +1,37 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft:block/note_block"
+    },
+    "instrument=flute,note=1,powered=false": {
+      "model": "aetherium:block/celestial_soil"
+    },
+    "instrument=chime,note=2,powered=false": {
+      "model": "aetherium:block/celestial_stone"
+    },
+    "instrument=bell,note=3,powered=false": {
+      "model": "aetherium:block/celestial_crystal"
+    },
+    "instrument=banjo,note=4,powered=false": {
+      "model": "aetherium:block/aether_copper_ore"
+    },
+    "instrument=xylophone,note=5,powered=false": {
+      "model": "aetherium:block/aether_diamond_ore"
+    },
+    "instrument=didgeridoo,note=6,powered=false": {
+      "model": "aetherium:block/draconic_soil"
+    },
+    "instrument=bass_drum,note=7,powered=false": {
+      "model": "aetherium:block/draconic_stone"
+    },
+    "instrument=cow_bell,note=8,powered=false": {
+      "model": "aetherium:block/draconic_crystal"
+    },
+    "instrument=pling,note=9,powered=false": {
+      "model": "aetherium:block/draconic_gold_ore"
+    },
+    "instrument=iron_xylophone,note=10,powered=false": {
+      "model": "aetherium:block/draconic_core_ore"
+    }
+  }
+}
