@@ -217,7 +217,10 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
     private AetheriumBlockType stoneType() {
         return theme == WorldTheme.CELESTIAL ? AetheriumBlockType.CELESTIAL_STONE : AetheriumBlockType.DRACONIC_STONE;
     }
-    private AetheriumBlockType deepStoneType() { return stoneType(); }
+    private AetheriumBlockType deepStoneType() {
+        return theme == WorldTheme.CELESTIAL ? AetheriumBlockType.CELESTIAL_DEPTHSTONE
+                : AetheriumBlockType.DRACONIC_DEPTHSTONE;
+    }
     private AetheriumBlockType crystalType() {
         return theme == WorldTheme.CELESTIAL ? AetheriumBlockType.CELESTIAL_CRYSTAL : AetheriumBlockType.DRACONIC_CRYSTAL;
     }
