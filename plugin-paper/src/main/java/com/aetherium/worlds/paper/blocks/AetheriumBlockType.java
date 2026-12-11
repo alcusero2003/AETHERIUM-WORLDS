@@ -20,7 +20,10 @@ public enum AetheriumBlockType {
     DRACONIC_CRYSTAL("draconic_crystal", "Cristal Dracónico", ChatColor.RED, Instrument.COW_BELL, 8, Material.MAGMA_CREAM),
     DRACONIC_GOLD_ORE("draconic_gold_ore", "Mena de Oro Dracónica", ChatColor.GOLD, Instrument.PLING, 9, Material.RAW_GOLD),
     DRACONIC_CORE_ORE("draconic_core_ore", "Mena del Núcleo Dracónico", ChatColor.RED, Instrument.IRON_XYLOPHONE, 10, Material.ANCIENT_DEBRIS),
-    DRACONIC_DEPTHSTONE("draconic_depthstone", "Piedra Abisal Dracónica", ChatColor.DARK_RED, Instrument.GUITAR, 12, Material.NETHERRACK);
+    DRACONIC_DEPTHSTONE("draconic_depthstone", "Piedra Abisal Dracónica", ChatColor.DARK_RED, Instrument.GUITAR, 12, Material.NETHERRACK),
+    DRACONIC_LANTERN("draconic_lantern", "Farol del Dragón Ancestral", ChatColor.GOLD, Instrument.SNARE_DRUM, 13, Material.BLAZE_ROD),
+    DRACONIC_WALL_LAMP("draconic_wall_lamp", "Antorcha Cabeza de Dragón", ChatColor.RED, Instrument.STICKS, 14, Material.BLAZE_POWDER),
+    DRACONIC_HEART_LAMP("draconic_heart_lamp", "Lámpara Corazón Dracónico", ChatColor.DARK_RED, Instrument.BIT, 15, Material.MAGMA_CREAM);
 
     private final String id;
     private final String displayName;
@@ -71,5 +74,10 @@ public enum AetheriumBlockType {
             if (type.id.equalsIgnoreCase(id)) return type;
         }
         return null;
+    }
+
+    public boolean isLamp() {
+        return this == DRACONIC_LANTERN || this == DRACONIC_WALL_LAMP
+                || this == DRACONIC_HEART_LAMP;
     }
 }
