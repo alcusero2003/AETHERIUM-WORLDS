@@ -1,53 +1,41 @@
 # AETHERIUM-WORLDS
 
-Repositorio central de los dos nuevos mundos flotantes de AETHERIUM: sus generadores, bloques, minerales, decoraciones, objetos y recursos visuales.
+Repositorio central de los dos mundos flotantes de AETHERIUM: generadores, bloques, minerales, cuevas, decoraciones y recursos visuales.
 
-## Mundos de la primera etapa
+## Mundos
+- **Islas Celestiales:** islas verdes de piedra fría, tierra celeste, cristales violetas y minerales aetéricos.
+- **Islas Dracónicas:** islas volcánicas de roca oscura, tierra rojiza, vetas de oro, magma y núcleo dracónico.
 
-### Islas Celestiales
-- Islas flotantes verdes de distintos tamaños y alturas.
-- Capas de césped y tierra, piedra, calcita y cristales de amatista.
-- Minerales de cobre y diamante, además de bloques luminosos.
-- Bioma visual base: llanuras.
-
-### Islas Dracónicas
-- Islas flotantes rocosas y volcánicas.
-- Suelo árido, terracota, piedra negra y roca profunda.
-- Minerales de oro y recursos raros profundos.
-- Zonas luminosas y material volcánico.
-- Bioma visual base: tierras baldías.
-
-## Alcance actual
-- Dos generadores deterministas de islas flotantes.
-- Comando administrativo para crear los mundos.
-- Sin criaturas ni entidades personalizadas en esta etapa.
-- Sin depender de escaneos por tick.
-- La lógica de generación se ejecuta al generar chunks.
+## Estado de desarrollo
+- Generación determinista de islas flotantes a distintas alturas y tamaños.
+- Superficies con variación de relieve y capas de suelo, roca y piedra profunda.
+- Cavernas interiores y vetas minerales agrupadas.
+- 12 identidades de bloques AETHERIUM mediante estados portadores Note Block.
+- Resource pack inicial con 12 modelos y texturas pixel-art de 32×32 generadas por script.
+- Sin criaturas ni entidades personalizadas por ahora.
+- Generación limitada a la creación de chunks; no hay escaneos por tick.
 
 ## Componentes
 - **plugin-paper/** — lógica autoritativa del servidor Paper 1.21.4.
-- **mod-fabric/** — renderizado avanzado y sincronización del cliente Fabric 1.21.4.
-- **resource-pack/** — texturas, modelos, sonidos y recursos visuales.
+- **mod-fabric/** — futura integración visual y sincronización del cliente Fabric 1.21.4.
+- **resource-pack/** — modelos y texturas.
 - **shared-data/** — identificadores y definiciones compartidas.
+- **tools/** — generadores de assets.
 - **docs/** — arquitectura e instalación.
 
-## Requisitos objetivo
-- Minecraft: 1.21.4
-- Servidor: Paper 1.21.4
-- Cliente: Fabric 1.21.4
-- Java: 21
-
 ## Compilar
-La acción de GitHub compila el módulo Paper con Java 21 y publica el JAR como artefacto de Actions cuando se ejecuta correctamente.
+- Paper: el workflow **Build AETHERIUM-WORLDS** compila el plugin con Java 21 y publica el JAR.
+- Resource pack: **Build AETHERIUM resource pack** genera las texturas PNG y publica un ZIP instalable.
 
-## Crear los mundos
+## Crear mundos
 Con el plugin instalado y permisos de operador:
 - `/aetheriumworld create celestial`
 - `/aetheriumworld create draconic`
 
-Los nombres internos serán `aetherium_celestial` y `aetherium_draconic`.
+Nombres internos: `aetherium_celestial` y `aetherium_draconic`.
 
-## Importante sobre los bloques
-Esta primera iteración usa materiales vanilla como bloques portadores para probar la generación del terreno. Los identificadores, texturas y drops personalizados AETHERIUM todavía deben implementarse; no se deben confundir los materiales portadores con el sistema final de bloques personalizados.
+## Bloques de prueba
+- `/aetheriumblock give celestial_crystal`
+- `/aetheriumblock give draconic_core_ore`
 
-Paper no registra IDs nativos personalizados de bloques o biomas. La implementación final será híbrida: servidor autoritativo, resource pack para texturas/modelos y mod Fabric para renderizado avanzado cuando sea necesario.
+**Nota técnica:** Paper no registra IDs nativos personalizados de bloques o biomas. Los bloques actuales usan estados Note Block como portadores, con identidad del servidor y modelos/texturas del resource pack. El mod Fabric permitirá ampliar la presentación y sincronización visual. No son todavía bloques nativos registrados por Minecraft.
