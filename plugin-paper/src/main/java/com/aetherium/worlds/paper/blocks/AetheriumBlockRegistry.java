@@ -3,6 +3,7 @@ package com.aetherium.worlds.paper.blocks;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.Light;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -34,6 +35,22 @@ public final class AetheriumBlockRegistry {
 
     public void place(Block block, AetheriumBlockType type) {
         block.setBlockData(type.carrierData(), false);
+        if (type.isLamp()) {
+            Block lightBlock = block.getRelative(0, 1, 0);
+            if (lightBlock.getType() == Material.AIR || lightBlock.getType() == Material.LIGHT) {
+                Light light = (Light) org.bukkit.Bukkit.createBlockData(Material.LIGHT);
+                light.setLevel(14);
+                lightBlock.setBlockData(light, false);
+            }
+        }
+    }
+
+    public void removeLampLight(Block block, AetheriumBlockType type) {
+        if (!type.isLamp()) return;
+        Block lightBlock = block.getRelative(0, 1, 0);
+        if (lightBlock.getBlockData() instanceof Light light && light.getLevel() == 14) {
+            lightBlock.setType(Material.AIR, false);
+        }
     }
 
     public AetheriumBlockType typeFromBlock(Block block) {
