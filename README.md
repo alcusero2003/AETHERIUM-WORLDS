@@ -10,6 +10,9 @@ Repositorio central de los dos mundos flotantes de AETHERIUM: generadores, bloqu
 - Generación determinista de islas flotantes a distintas alturas y tamaños.
 - Superficies con variación de relieve y capas de suelo, roca y piedra profunda.
 - Cavernas interiores y vetas minerales agrupadas.
+- Jardines de cristales, pozas celestiales, respiraderos de magma y agujas volcánicas.
+- Cintas colgantes de agua/lava conectadas al borde de algunas islas.
+- Ruinas antiguas pequeñas y poco frecuentes, distintas en cada mundo.
 - 12 identidades de bloques AETHERIUM mediante estados portadores Note Block.
 - Resource pack inicial con 12 modelos y texturas pixel-art de 32×32 generadas por script.
 - Sin criaturas ni entidades personalizadas por ahora.
