@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate lightweight, tileable 32x32 pixel textures for AETHERIUM blocks."""
+"""Generate lightweight deterministic 32x32 pixel textures for AETHERIUM."""
 from pathlib import Path
 import math
 import random
@@ -23,6 +23,9 @@ PALETTES = {
     "draconic_gold_ore": ((37, 38, 41), (72, 67, 58), (190, 139, 42), (255, 211, 91)),
     "draconic_core_ore": ((25, 24, 30), (71, 31, 34), (157, 42, 35), (255, 91, 43)),
     "draconic_depthstone": ((23, 21, 24), (48, 36, 38), (91, 47, 43), (145, 66, 51)),
+    "draconic_lamp_metal": ((19, 20, 25), (45, 42, 44), (86, 65, 56), (133, 99, 67)),
+    "draconic_lamp_gold": ((74, 43, 20), (145, 91, 30), (218, 164, 61), (255, 220, 116)),
+    "draconic_lamp_glow": ((72, 12, 13), (161, 25, 19), (242, 72, 25), (255, 194, 67)),
 }
 
 def png_chunk(kind, data):
@@ -43,17 +46,17 @@ def generate(name, palette):
     for y in range(SIZE):
         row = []
         for x in range(SIZE):
-            # Repeatable low-frequency pattern keeps neighboring edges visually calm.
-            wave = (math.sin((x + y * 0.37) * 0.72) + math.cos((y - x * 0.21) * 0.61)) * 0.5
             grain = rng.random()
+            wave = (math.sin((x + y * 0.37) * 0.72) + math.cos((y - x * 0.21) * 0.61)) * 0.5
             color = dark if grain < 0.18 else mid if grain < 0.79 else accent
             if wave > 0.72 and grain > 0.48:
                 color = accent
-            # Thin branching mineral seams, with brighter pixels as highlights.
             seam = abs(math.sin((x * 0.63 + y * 0.41) + math.sin(y * 0.31))) < 0.075
             if name.endswith("crystal") and ((x + y * 2) % 13 in (0, 1)):
                 seam = True
             if "ore" in name and grain > 0.73 and ((x * 3 + y * 5) % 11 < 3):
+                seam = True
+            if "lamp_glow" in name and (x + y) % 7 in (0, 1, 2):
                 seam = True
             if seam:
                 color = bright if rng.random() > 0.55 else accent
