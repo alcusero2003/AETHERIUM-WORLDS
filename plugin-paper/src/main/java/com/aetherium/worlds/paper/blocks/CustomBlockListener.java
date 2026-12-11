@@ -1,6 +1,7 @@
 package com.aetherium.worlds.paper.blocks;
 
 import org.bukkit.GameMode;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
@@ -17,6 +18,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.inventory.ItemStack;
+import java.util.concurrent.ThreadLocalRandom;
 
 public final class CustomBlockListener implements Listener {
     private final AetheriumBlockRegistry registry;
@@ -41,8 +43,22 @@ public final class CustomBlockListener implements Listener {
         registry.removeLampLight(block, type);
         event.setDropItems(false);
         if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            ItemStack customItem = registry.createItem(type);
-            block.getWorld().dropItemNaturally(block.getLocation(), customItem);
+            ItemStack tool = event.getPlayer().getInventory().getItemInMainHand();
+            boolean silkTouch = tool.containsEnchantment(Enchantment.SILK_TOUCH);
+            ItemStack drop;
+
+            if (type.dropsResource() && !silkTouch) {
+                int amount = 1;
+                int fortune = tool.getEnchantmentLevel(Enchantment.FORTUNE);
+                if (type.supportsFortune() && fortune > 0) {
+                    amount += Math.max(0, ThreadLocalRandom.current().nextInt(fortune + 2) - 1);
+                }
+                drop = new ItemStack(type.drop(), amount);
+            } else {
+                // Silk Touch preserves the custom ore block and its AETHERIUM identity.
+                drop = registry.createItem(type);
+            }
+            block.getWorld().dropItemNaturally(block.getLocation(), drop);
         }
     }
     // Note Blocks are only carrier states for AETHERIUM blocks. Prevent players
