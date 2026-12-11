@@ -1,13 +1,15 @@
 # AETHERIUM-WORLDS Resource Pack
 
-Recursos visuales para Minecraft 1.21.4.
+Paquete visual para Minecraft Java 1.21.4 (pack format 46).
 
-Estructura prevista:
-- assets/minecraft/textures/
-- assets/minecraft/models/
-- assets/minecraft/blockstates/
-- assets/aetherium/textures/
-- assets/aetherium/models/
-- assets/aetherium/sounds/
+## Texturas iniciales
+- 10 texturas pixel-art de 32×32 generadas de forma determinista.
+- Paletas diferenciadas: piedra celeste, tierra verde, cristal violeta, cobre y diamante aetéricos; roca volcánica, magma, oro y núcleo dracónico.
+- Modelos cúbicos para los 10 identificadores de bloque.
+- Los estados Note Block usados como portadores se redirigen a modelos AETHERIUM; los demás estados mantienen el modelo vanilla.
 
-Los assets definitivos se incorporarán junto con los identificadores compartidos del plugin y del mod.
+## Compilación
+Ejecutar `python tools/generate_textures.py` desde la raíz del repositorio.
+El workflow **Build AETHERIUM resource pack** genera los PNG y empaqueta el ZIP descargable como artefacto de GitHub Actions.
+
+Estas texturas son una primera base visual ligera. Se pueden sustituir por arte final de mayor detalle sin cambiar los IDs, drops ni la lógica del servidor.
