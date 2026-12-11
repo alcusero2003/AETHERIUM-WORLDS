@@ -20,6 +20,9 @@ public final class AetheriumBlockRegistry {
         ItemStack item = new ItemStack(Material.NOTE_BLOCK);
         ItemMeta meta = item.getItemMeta();
         meta.setDisplayName(type.color() + type.displayName());
+        // 1.21.4 reads this value through the custom_model_data float list.
+        // The resource pack maps 1001-1015 to the matching AETHERIUM block models.
+        meta.setCustomModelData(type.itemModelData());
         meta.setLore(java.util.List.of("§7Bloque de AETHERIUM", "§8ID: " + type.id()));
         meta.getPersistentDataContainer().set(itemIdKey, PersistentDataType.STRING, type.id());
         item.setItemMeta(meta);
