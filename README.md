@@ -7,7 +7,8 @@ Repositorio central de los dos mundos flotantes de AETHERIUM: generadores, bloqu
 - **Islas Dracónicas:** islas volcánicas de roca oscura, tierra rojiza, vetas de oro, magma y núcleo dracónico.
 
 ## Estado de desarrollo
-- Generación determinista de islas flotantes a distintas alturas y tamaños.
+- Generación determinista de islas principales y pequeños islotes satélite a distintas alturas y tamaños.
+- Siluetas irregulares con variación de borde de baja frecuencia, sin generación aleatoria por bloque.
 - Superficies con variación de relieve y capas de suelo, roca y piedra profunda.
 - Cavernas interiores y vetas minerales agrupadas.
 - Jardines de cristales, pozas celestiales, respiraderos de magma y agujas volcánicas.
@@ -17,6 +18,7 @@ Repositorio central de los dos mundos flotantes de AETHERIUM: generadores, bloqu
 - Las lámparas usan un bloque de luz auxiliar cuando el espacio superior está libre.
 - Los bloques portadores están protegidos frente a retuneo, actualizaciones de física, pistones, explosiones y fuego.
 - Sin criaturas ni entidades personalizadas por ahora.
+- Selección de terreno optimizada con hashes deterministas para evitar crear un objeto aleatorio por bloque.
 - Generación limitada a la creación de chunks; no hay escaneos por tick.
 
 ## Componentes
