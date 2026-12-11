@@ -1,0 +1,52 @@
+package com.aetherium.worlds.paper.blocks;
+
+import org.bukkit.ChatColor;
+import org.bukkit.Instrument;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
+
+public enum AetheriumBlockType {
+    CELESTIAL_SOIL("celestial_soil", "Tierra Celestial", ChatColor.AQUA, Instrument.FLUTE, 1, Material.DIRT),
+    CELESTIAL_STONE("celestial_stone", "Piedra Celestial", ChatColor.WHITE, Instrument.CHIME, 2, Material.STONE),
+    CELESTIAL_CRYSTAL("celestial_crystal", "Cristal Celestial", ChatColor.LIGHT_PURPLE, Instrument.BELL, 3, Material.AMETHYST_SHARD),
+    AETHER_COPPER_ORE("aether_copper_ore", "Mena de Cobre Aetérico", ChatColor.GOLD, Instrument.BANJO, 4, Material.RAW_COPPER),
+    AETHER_DIAMOND_ORE("aether_diamond_ore", "Mena de Diamante Aetérico", ChatColor.AQUA, Instrument.XYLOPHONE, 5, Material.DIAMOND),
+    DRACONIC_SOIL("draconic_soil", "Tierra Dracónica", ChatColor.DARK_RED, Instrument.DIDGERIDOO, 6, Material.TERRACOTTA),
+    DRACONIC_STONE("draconic_stone", "Piedra Dracónica", ChatColor.DARK_GRAY, Instrument.BASS_DRUM, 7, Material.BLACKSTONE),
+    DRACONIC_CRYSTAL("draconic_crystal", "Cristal Dracónico", ChatColor.RED, Instrument.COW_BELL, 8, Material.MAGMA_CREAM),
+    DRACONIC_GOLD_ORE("draconic_gold_ore", "Mena de Oro Dracónica", ChatColor.GOLD, Instrument.PLING, 9, Material.RAW_GOLD),
+    DRACONIC_CORE_ORE("draconic_core_ore", "Mena del Núcleo Dracónico", ChatColor.RED, Instrument.IRON_XYLOPHONE, 10, Material.ANCIENT_DEBRIS);
+
+    private final String id;
+    private final String displayName;
+    private final ChatColor color;
+    private final Instrument instrument;
+    private final int note;
+    private final Material drop;
+
+    AetheriumBlockType(String id, String displayName, ChatColor color,
+                       Instrument instrument, int note, Material drop) {
+        this.id = id;
+        this.displayName = displayName;
+        this.color = color;
+        this.instrument = instrument;
+        this.note = note;
+        this.drop = drop;
+    }
+
+    public String id() { return id; }
+    public String displayName() { return displayName; }
+    public ChatColor color() { return color; }
+    public Instrument instrument() { return instrument; }
+    public int note() { return note; }
+    public Material drop() { return drop; }
+
+    public ItemStack vanillaDrop() { return new ItemStack(drop); }
+
+    public static AetheriumBlockType byId(String id) {
+        for (AetheriumBlockType type : values()) {
+            if (type.id.equalsIgnoreCase(id)) return type;
+        }
+        return null;
+    }
+}
