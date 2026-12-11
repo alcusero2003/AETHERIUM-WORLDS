@@ -4,3 +4,12 @@ main: com.aetherium.worlds.paper.AetheriumWorldsPlugin
 api-version: '1.21'
 description: Biomas, bloques, objetos y decoraciones del mundo AETHERIUM.
 author: AETHERIUM
+commands:
+  aetheriumworld:
+    description: Administra los mundos de AETHERIUM.
+    usage: /aetheriumworld create <celestial|draconic>
+    permission: aetherium.worlds.admin
+permissions:
+  aetherium.worlds.admin:
+    description: Permite crear y administrar los mundos AETHERIUM.
+    default: op
