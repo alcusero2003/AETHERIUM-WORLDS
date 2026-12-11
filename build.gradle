@@ -1,0 +1,11 @@
+plugins {
+    id 'base'
+}
+
+allprojects {
+    group = 'com.aetherium.worlds'
+    version = '0.1.0'
+    repositories {
+        mavenCentral()
+    }
+}
