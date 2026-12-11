@@ -245,17 +245,18 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
             int wz = island.cz + random.nextInt(island.rz) - island.rz / 2;
             if (wx >= originX && wx <= originX + 12 && wz >= originZ && wz <= originZ + 12) {
                 int groundY = surfaceYAt(wx, wz, island);
-                if (groundY == Integer.MIN_VALUE || groundY > world.getMaxHeight() - 6) return;
-                int y = groundY + 1;
-                Material ruin = theme == WorldTheme.CELESTIAL ? Material.QUARTZ_BRICKS : Material.POLISHED_BLACKSTONE_BRICKS;
-                for (int dx = 0; dx < 4; dx++) {
-                    data.setBlock(wx - originX + dx, y, wz - originZ, ruin);
-                    data.setBlock(wx - originX + dx, y + 1, wz - originZ, ruin);
+                if (groundY != Integer.MIN_VALUE && groundY <= world.getMaxHeight() - 6) {
+                    int y = groundY + 1;
+                    Material ruin = theme == WorldTheme.CELESTIAL ? Material.QUARTZ_BRICKS : Material.POLISHED_BLACKSTONE_BRICKS;
+                    for (int dx = 0; dx < 4; dx++) {
+                        data.setBlock(wx - originX + dx, y, wz - originZ, ruin);
+                        data.setBlock(wx - originX + dx, y + 1, wz - originZ, ruin);
+                    }
+                    data.setBlock(wx - originX, y + 2, wz - originZ, ruin);
+                    data.setBlock(wx - originX + 3, y + 2, wz - originZ, ruin);
+                    data.setBlock(wx - originX + 1, y + 3, wz - originZ, ruin);
+                    data.setBlock(wx - originX + 2, y + 3, wz - originZ, ruin);
                 }
-                data.setBlock(wx - originX, y + 2, wz - originZ, ruin);
-                data.setBlock(wx - originX + 3, y + 2, wz - originZ, ruin);
-                data.setBlock(wx - originX + 1, y + 3, wz - originZ, ruin);
-                data.setBlock(wx - originX + 2, y + 3, wz - originZ, ruin);
             }
         }
     }
