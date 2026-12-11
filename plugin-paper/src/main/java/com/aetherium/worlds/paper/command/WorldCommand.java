@@ -48,7 +48,7 @@ public final class WorldCommand implements CommandExecutor {
             return true;
         }
 
-        world.setSpawnLocation(0, Math.min(world.getMaxHeight() - 2, 180), 0);
+        world.setSpawnLocation(generator.getRecommendedSpawn(world));
         sender.sendMessage("§aMundo creado: §f" + theme.displayName()
                 + " §7(" + worldName + ").");
         if (sender instanceof Player player) player.teleport(world.getSpawnLocation());
