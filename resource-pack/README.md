@@ -11,6 +11,12 @@ Paquete visual para Minecraft Java 1.21.4 (pack format 46).
 - Las lámparas emiten luz de nivel 14 mediante un bloque de luz auxiliar invisible administrado por el plugin.
 - Los estados Note Block reservados para AETHERIUM se redirigen a sus modelos; el resto conserva el modelo vanilla.
 
+## Iconos de inventario y mano
+- Los 15 bloques usan modelos propios también como objetos en inventario, mano, suelo y marcos.
+- El plugin asigna `custom_model_data` del 1001 al 1015; `assets/minecraft/items/note_block.json` selecciona el modelo correspondiente con `range_dispatch`.
+- El modelo de reserva mantiene el aspecto vanilla de Note Block para cualquier Note Block sin metadatos AETHERIUM.
+- Compatible con el sistema de definiciones de objetos introducido en Minecraft Java 1.21.4 (pack format 46).
+
 ## Compilación
 Ejecutar `python tools/generate_textures.py` desde la raíz del repositorio.
 El workflow **Build AETHERIUM resource pack** genera las texturas y empaqueta el ZIP como artefacto de GitHub Actions.
