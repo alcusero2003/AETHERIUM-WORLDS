@@ -7,7 +7,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockBurnEvent;
-import org.bukkit.event.block.BlockNotePlayEvent;
+import org.bukkit.event.block.NotePlayEvent;
 import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.block.BlockPistonExtendEvent;
 import org.bukkit.event.block.BlockPistonRetractEvent;
@@ -61,7 +61,7 @@ public final class CustomBlockListener implements Listener {
     }
 
     @EventHandler(ignoreCancelled = true)
-    public void onNotePlay(BlockNotePlayEvent event) {
+    public void onNotePlay(NotePlayEvent event) {
         if (registry.typeFromBlock(event.getBlock()) != null) {
             event.setCancelled(true);
         }
