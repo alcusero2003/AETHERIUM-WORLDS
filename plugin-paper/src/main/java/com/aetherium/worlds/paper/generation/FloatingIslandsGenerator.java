@@ -9,6 +9,7 @@ import org.bukkit.block.data.type.NoteBlock;
 import org.bukkit.generator.ChunkGenerator;
 
 import java.util.Random;
+import java.util.EnumMap;
 
 /**
  * Deterministic, entity-free floating-island generator.
@@ -20,9 +21,18 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
     private static final int MAX_ISLAND_Y = 224;
 
     private final WorldTheme theme;
+    private final EnumMap<AetheriumBlockType, BlockData> carrierCache =
+            new EnumMap<>(AetheriumBlockType.class);
 
     public FloatingIslandsGenerator(WorldTheme theme) {
         this.theme = theme;
+        for (AetheriumBlockType type : AetheriumBlockType.values()) {
+            carrierCache.put(type, type.carrierData());
+        }
+    }
+
+    private BlockData carrierData(AetheriumBlockType type) {
+        return carrierCache.get(type);
     }
 
     @Override
@@ -137,7 +147,7 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                     long blockKey = mix(worldSeed ^ (((long) worldX) << 32)
                             ^ worldZ ^ (((long) y) * 0x9E3779B97F4A7C15L) ^ island.noiseSeed);
                     AetheriumBlockType blockType = chooseBlockType(y, columnTop, blockKey);
-                    if (blockType != null) data.setBlock(x, y, z, blockType.carrierData());
+                    if (blockType != null) data.setBlock(x, y, z, carrierData(blockType));
                 }
 
                 if (shape > 0.72 && Math.floorMod(worldX * 31 + worldZ * 17
@@ -145,7 +155,7 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                     int tip = Math.max(world.getMinHeight(), columnBottom - 1
                             - Math.floorMod(worldX + worldZ, 5));
                     for (int y = tip; y < columnBottom; y++) {
-                        data.setBlock(x, y, z, deepStoneType().carrierData());
+                        data.setBlock(x, y, z, carrierData(deepStoneType()));
                     }
                 }
             }
@@ -175,7 +185,7 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                 if (random.nextBoolean()) {
                     int height = 2 + random.nextInt(4);
                     for (int y = surfaceY + 1; y <= surfaceY + height; y++) {
-                        setBlockIfInChunk(data, originX, originZ, wx, y, wz, crystalType().carrierData());
+                        setBlockIfInChunk(data, originX, originZ, wx, y, wz, carrierData(crystalType()));
                     }
                     // Small satellite crystals make the cluster less like a single column.
                     for (int n = 0; n < 3; n++) {
@@ -184,7 +194,7 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                         if (sx < originX || sx > originX + 15 || sz < originZ || sz > originZ + 15) continue;
                         int sy = surfaceYAt(sx, sz, island);
                         if (sy > world.getMinHeight() && sy < world.getMaxHeight() - 1) {
-                            data.setBlock(sx - originX, sy + 1, sz - originZ, crystalType().carrierData());
+                            data.setBlock(sx - originX, sy + 1, sz - originZ, carrierData(crystalType()));
                         }
                     }
                 } else {
@@ -198,7 +208,7 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                             if (dx * dx + dz * dz <= 3) {
                                 data.setBlock(px - originX, py, pz - originZ, Material.WATER);
                             } else if (dx * dx + dz * dz <= 6) {
-                                data.setBlock(px - originX, py + 1, pz - originZ, stoneType().carrierData());
+                                data.setBlock(px - originX, py + 1, pz - originZ, carrierData(stoneType()));
                             }
                         }
                     }
@@ -225,11 +235,11 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                     // Jagged basalt-like spires around volcanic ridges.
                     int height = 2 + random.nextInt(5);
                     for (int y = surfaceY + 1; y <= surfaceY + height; y++) {
-                        setBlockIfInChunk(data, originX, originZ, wx, y, wz, deepStoneType().carrierData());
+                        setBlockIfInChunk(data, originX, originZ, wx, y, wz, carrierData(deepStoneType()));
                     }
                     if (surfaceY + height + 1 < world.getMaxHeight()) {
                         setBlockIfInChunk(data, originX, originZ, wx, surfaceY + height + 1,
-                                wz, crystalType().carrierData());
+                                wz, carrierData(crystalType()));
                     }
                 }
             }
@@ -405,7 +415,7 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                     BlockData existing = data.getBlockData(wx - ox, y, wz - oz);
                     AetheriumBlockType existingType = AetheriumBlockType.fromCarrier(existing);
                     if (existingType == stoneType() || existingType == deepStoneType()) {
-                        data.setBlock(wx - ox, y, wz - oz, ore.carrierData());
+                        data.setBlock(wx - ox, y, wz - oz, carrierData(ore));
                     }
                 }
             }
