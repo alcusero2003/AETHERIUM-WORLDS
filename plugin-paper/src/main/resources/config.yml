@@ -3,17 +3,8 @@ settings:
   language: es
   debug: false
 
-world-profiles:
-  dragon_wastes:
-    enabled: true
-    display-name: "Yermos Dracónicos"
-  jade_forest:
-    enabled: true
-    display-name: "Bosque de Jade Susurrante"
-  celestial_garden:
-    enabled: true
-    display-name: "Jardines Celestiales"
-
+# La distribución automática del paquete se habilitará cuando exista
+# una URL HTTPS pública y su SHA-1 correspondiente.
 resource-pack:
   enabled: false
   url: ""
