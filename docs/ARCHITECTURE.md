@@ -4,8 +4,12 @@
 
 ### Paper plugin (implementado parcialmente)
 - Autoridad sobre generación de islas, identidad de bloques virtuales y drops.
-- Generación determinista por chunk; no hay escaneos globales por tick.
+- Generación determinista por chunk de islas principales e islotes satélite.
+- Siluetas con variación de borde de baja frecuencia.
+- Selección de bloques por hash para evitar asignaciones aleatorias por voxel.
+- No hay escaneos globales por tick.
 - Los bloques virtuales usan estados Note Block reservados y validación por instrumento/nota.
+- Las menas entregan recursos; Fortuna afecta cobre, diamante y oro, y Toque de Seda conserva el bloque.
 - Se bloquea el retuneo del jugador y se protegen los bloques frente a física, pistones, explosiones y fuego.
 - Los permisos administrativos controlan la creación de mundos y la entrega de bloques.
 
