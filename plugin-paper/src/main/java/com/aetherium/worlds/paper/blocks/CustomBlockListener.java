@@ -28,6 +28,7 @@ public final class CustomBlockListener implements Listener {
         AetheriumBlockType type = registry.typeFromBlock(block);
         if (type == null) return;
 
+        registry.removeLampLight(block, type);
         event.setDropItems(false);
         if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
             ItemStack customItem = registry.createItem(type);
