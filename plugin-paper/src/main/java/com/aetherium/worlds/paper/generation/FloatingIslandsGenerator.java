@@ -1,15 +1,18 @@
 package com.aetherium.worlds.paper.generation;
 
+import com.aetherium.worlds.paper.blocks.AetheriumBlockType;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.block.data.type.NoteBlock;
 import org.bukkit.generator.ChunkGenerator;
 
 import java.util.Random;
 
 /**
- * Deterministic, entity-free floating-island terrain generator.
- * Terrain is generated only when chunks are generated; no per-tick scanning.
+ * Deterministic, entity-free floating-island generator.
+ * All expensive work happens once during chunk generation, never on server ticks.
  */
 public final class FloatingIslandsGenerator extends ChunkGenerator {
     private static final int CELL_CHUNKS = 7;
@@ -37,13 +40,13 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
             for (int cellZ = minCellZ; cellZ <= maxCellZ; cellZ++) {
                 Island island = createIsland(seed, cellX, cellZ);
                 carveIslandIntoChunk(data, world, chunkX, chunkZ, island, seed);
+                carveCaverns(data, world, chunkX, chunkZ, island);
+                generateOreVeins(data, world, chunkX, chunkZ, island);
             }
         }
 
         for (int x = 0; x < 16; x++) {
-            for (int z = 0; z < 16; z++) {
-                biome.setBiome(x, z, theme.biome());
-            }
+            for (int z = 0; z < 16; z++) biome.setBiome(x, z, theme.biome());
         }
         return data;
     }
@@ -90,9 +93,12 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                 if (horizontal >= 1.0) continue;
 
                 double shape = Math.sqrt(1.0 - horizontal);
-                int columnTop = island.cy + (int) Math.round(island.ry * shape);
+                double roughness = valueNoise(Math.floorDiv(worldX, 5), Math.floorDiv(worldZ, 5),
+                        island.noiseSeed) * 3.8
+                        + valueNoise(Math.floorDiv(worldX, 2), Math.floorDiv(worldZ, 2),
+                        island.noiseSeed ^ 0x51A7L) * 1.4;
+                int columnTop = island.cy + (int) Math.round(island.ry * shape + roughness);
                 int columnBottom = island.cy - (int) Math.round(island.ry * shape * 0.82);
-                columnTop += (int) Math.round(valueNoise(worldX, worldZ, island.noiseSeed) * 2.2);
 
                 for (int y = Math.max(minY, columnBottom); y <= Math.min(maxY, columnTop); y++) {
                     double vertical = (island.cy - y) / (double) island.ry;
@@ -101,9 +107,8 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
 
                     long blockKey = mix(worldSeed ^ (((long) worldX) << 32)
                             ^ worldZ ^ (((long) y) * 0x9E3779B97F4A7C15L) ^ island.noiseSeed);
-                    Material material = chooseMaterial(y, columnTop,
-                            new Random(blockKey));
-                    if (material != Material.AIR) data.setBlock(x, y, z, material);
+                    AetheriumBlockType blockType = chooseBlockType(y, columnTop, new Random(blockKey));
+                    if (blockType != null) data.setBlock(x, y, z, blockType.carrierData());
                 }
 
                 if (shape > 0.72 && Math.floorMod(worldX * 31 + worldZ * 17
@@ -111,28 +116,119 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                     int tip = Math.max(world.getMinHeight(), columnBottom - 1
                             - Math.floorMod(worldX + worldZ, 5));
                     for (int y = tip; y < columnBottom; y++) {
-                        data.setBlock(x, y, z, theme.deepStone());
+                        data.setBlock(x, y, z, deepStoneType().carrierData());
                     }
                 }
             }
         }
     }
 
-    private Material chooseMaterial(int y, int top, Random random) {
+    private AetheriumBlockType chooseBlockType(int y, int top, Random random) {
         int depth = top - y;
         if (depth <= 0) {
-            if (theme == WorldTheme.CELESTIAL && random.nextInt(100) < 5) return theme.luminous();
-            return theme.surface();
+            if (random.nextInt(100) < (theme == WorldTheme.CELESTIAL ? 4 : 2)) return crystalType();
+            return surfaceType();
         }
-        if (depth <= 3) return theme.soil();
-        if (depth > 7 && random.nextInt(100) < 2) return theme.crystal();
-        if (depth > 5 && random.nextInt(100) < 3) return theme.commonOre();
-        if (depth > 9 && random.nextInt(1000) < (theme == WorldTheme.DRACONIC ? 5 : 3)) {
-            return theme.rareOre();
+        if (depth <= 3) return soilType();
+        if (depth > 8 && random.nextInt(100) < 2) return crystalType();
+        if (depth > 5 && random.nextInt(100) < 2) return commonOreType();
+        if (depth > 10 && random.nextInt(1000) < (theme == WorldTheme.DRACONIC ? 4 : 2)) {
+            return rareOreType();
         }
-        if (depth > 8 && random.nextInt(100) < 2) return theme.luminous();
-        return depth > 14 ? theme.deepStone() : theme.stone();
+        return depth > 14 ? deepStoneType() : stoneType();
     }
+
+    private void carveCaverns(ChunkData data, World world, int chunkX, int chunkZ, Island island) {
+        Random random = new Random(mix(island.noiseSeed ^ 0xCA7E2L));
+        int chambers = 1 + random.nextInt(2);
+        int originX = chunkX << 4;
+        int originZ = chunkZ << 4;
+        for (int i = 0; i < chambers; i++) {
+            int cx = island.cx + random.nextInt(Math.max(3, island.rx / 2)) - island.rx / 4;
+            int cz = island.cz + random.nextInt(Math.max(3, island.rz / 2)) - island.rz / 4;
+            int cy = island.cy - 2 - random.nextInt(Math.max(2, island.ry / 2));
+            int rx = 3 + random.nextInt(3);
+            int ry = 2 + random.nextInt(2);
+            int rz = 3 + random.nextInt(3);
+            for (int wx = Math.max(originX, cx - rx); wx <= Math.min(originX + 15, cx + rx); wx++) {
+                for (int wz = Math.max(originZ, cz - rz); wz <= Math.min(originZ + 15, cz + rz); wz++) {
+                    for (int y = Math.max(world.getMinHeight(), cy - ry);
+                         y <= Math.min(world.getMaxHeight() - 1, cy + ry); y++) {
+                        double cave = square((wx - cx) / (double) rx)
+                                + square((wz - cz) / (double) rz)
+                                + square((y - cy) / (double) ry);
+                        double islandShape = square((wx - island.cx) / (double) island.rx)
+                                + square((wz - island.cz) / (double) island.rz)
+                                + square((y - island.cy) / (double) island.ry);
+                        if (cave < 0.82 && islandShape < 0.78) {
+                            data.setBlock(wx - originX, y, wz - originZ, Material.AIR);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private void generateOreVeins(ChunkData data, World world, int chunkX, int chunkZ, Island island) {
+        Random random = new Random(mix(island.noiseSeed ^ 0x0AEE51L));
+        int veins = 2 + random.nextInt(2);
+        for (int vein = 0; vein < veins; vein++) {
+            int cx = island.cx + random.nextInt(island.rx) - island.rx / 2;
+            int cz = island.cz + random.nextInt(island.rz) - island.rz / 2;
+            int cy = island.cy - 3 - random.nextInt(Math.max(2, island.ry));
+            int rx = 1 + random.nextInt(2);
+            int ry = 1 + random.nextInt(2);
+            int rz = 1 + random.nextInt(2);
+            AetheriumBlockType ore = vein == veins - 1 && random.nextInt(4) == 0
+                    ? rareOreType() : commonOreType();
+            placeVein(data, world, chunkX, chunkZ, island, cx, cy, cz, rx, ry, rz, ore);
+        }
+    }
+
+    private void placeVein(ChunkData data, World world, int chunkX, int chunkZ, Island island,
+                           int cx, int cy, int cz, int rx, int ry, int rz, AetheriumBlockType ore) {
+        int ox = chunkX << 4;
+        int oz = chunkZ << 4;
+        for (int wx = Math.max(ox, cx - rx); wx <= Math.min(ox + 15, cx + rx); wx++) {
+            for (int wz = Math.max(oz, cz - rz); wz <= Math.min(oz + 15, cz + rz); wz++) {
+                for (int y = Math.max(world.getMinHeight(), cy - ry);
+                     y <= Math.min(world.getMaxHeight() - 1, cy + ry); y++) {
+                    double veinShape = square((wx - cx) / (double) rx)
+                            + square((wz - cz) / (double) rz)
+                            + square((y - cy) / (double) ry);
+                    double islandShape = square((wx - island.cx) / (double) island.rx)
+                            + square((wz - island.cz) / (double) island.rz)
+                            + square((y - island.cy) / (double) island.ry);
+                    if (veinShape > 1.0 || islandShape > 0.48) continue;
+                    BlockData existing = data.getBlockData(wx - ox, y, wz - oz);
+                    AetheriumBlockType existingType = AetheriumBlockType.fromCarrier(existing);
+                    if (existingType == stoneType() || existingType == deepStoneType()) {
+                        data.setBlock(wx - ox, y, wz - oz, ore.carrierData());
+                    }
+                }
+            }
+        }
+    }
+
+    private AetheriumBlockType surfaceType() {
+        return theme == WorldTheme.CELESTIAL ? AetheriumBlockType.CELESTIAL_SOIL : AetheriumBlockType.DRACONIC_SOIL;
+    }
+    private AetheriumBlockType soilType() { return surfaceType(); }
+    private AetheriumBlockType stoneType() {
+        return theme == WorldTheme.CELESTIAL ? AetheriumBlockType.CELESTIAL_STONE : AetheriumBlockType.DRACONIC_STONE;
+    }
+    private AetheriumBlockType deepStoneType() { return stoneType(); }
+    private AetheriumBlockType crystalType() {
+        return theme == WorldTheme.CELESTIAL ? AetheriumBlockType.CELESTIAL_CRYSTAL : AetheriumBlockType.DRACONIC_CRYSTAL;
+    }
+    private AetheriumBlockType commonOreType() {
+        return theme == WorldTheme.CELESTIAL ? AetheriumBlockType.AETHER_COPPER_ORE : AetheriumBlockType.DRACONIC_GOLD_ORE;
+    }
+    private AetheriumBlockType rareOreType() {
+        return theme == WorldTheme.CELESTIAL ? AetheriumBlockType.AETHER_DIAMOND_ORE : AetheriumBlockType.DRACONIC_CORE_ORE;
+    }
+
+    private static double square(double value) { return value * value; }
 
     private static double valueNoise(int x, int z, long seed) {
         long h = mix(seed ^ ((long) x * 0x632BE59BD9B4E019L)
