@@ -44,6 +44,9 @@ public final class CustomBlockListener implements Listener {
         event.setDropItems(false);
         if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
             ItemStack tool = event.getPlayer().getInventory().getItemInMainHand();
+            if (!type.canHarvestWith(tool.getType())) {
+                return;
+            }
             boolean silkTouch = tool.containsEnchantment(Enchantment.SILK_TOUCH);
             ItemStack drop;
 
