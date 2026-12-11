@@ -1,20 +1,97 @@
 {
   "variants": {
-    "": { "model": "minecraft:block/note_block" },
-    "instrument=flute,note=1,powered=false": { "model": "aetherium:block/celestial_soil" },
-    "instrument=chime,note=2,powered=false": { "model": "aetherium:block/celestial_stone" },
-    "instrument=bell,note=3,powered=false": { "model": "aetherium:block/celestial_crystal" },
-    "instrument=banjo,note=4,powered=false": { "model": "aetherium:block/aether_copper_ore" },
-    "instrument=xylophone,note=5,powered=false": { "model": "aetherium:block/aether_diamond_ore" },
-    "instrument=didgeridoo,note=6,powered=false": { "model": "aetherium:block/draconic_soil" },
-    "instrument=basedrum,note=7,powered=false": { "model": "aetherium:block/draconic_stone" },
-    "instrument=cow_bell,note=8,powered=false": { "model": "aetherium:block/draconic_crystal" },
-    "instrument=pling,note=9,powered=false": { "model": "aetherium:block/draconic_gold_ore" },
-    "instrument=iron_xylophone,note=10,powered=false": { "model": "aetherium:block/draconic_core_ore" },
-    "instrument=harp,note=11,powered=false": { "model": "aetherium:block/celestial_depthstone" },
-    "instrument=guitar,note=12,powered=false": { "model": "aetherium:block/draconic_depthstone" },
-    "instrument=snare,note=13,powered=false": { "model": "aetherium:block/draconic_lantern" },
-    "instrument=sticks,note=14,powered=false": { "model": "aetherium:block/draconic_wall_lamp" },
-    "instrument=bit,note=15,powered=false": { "model": "aetherium:block/draconic_heart_lamp" }
+    "": {
+      "model": "minecraft:block/note_block"
+    },
+    "instrument=flute,note=1,powered=false": {
+      "model": "aetherium:block/celestial_soil"
+    },
+    "instrument=chime,note=2,powered=false": {
+      "model": "aetherium:block/celestial_stone"
+    },
+    "instrument=bell,note=3,powered=false": {
+      "model": "aetherium:block/celestial_crystal"
+    },
+    "instrument=banjo,note=4,powered=false": {
+      "model": "aetherium:block/aether_copper_ore"
+    },
+    "instrument=xylophone,note=5,powered=false": {
+      "model": "aetherium:block/aether_diamond_ore"
+    },
+    "instrument=didgeridoo,note=6,powered=false": {
+      "model": "aetherium:block/draconic_soil"
+    },
+    "instrument=basedrum,note=7,powered=false": {
+      "model": "aetherium:block/draconic_stone"
+    },
+    "instrument=cow_bell,note=8,powered=false": {
+      "model": "aetherium:block/draconic_crystal"
+    },
+    "instrument=pling,note=9,powered=false": {
+      "model": "aetherium:block/draconic_gold_ore"
+    },
+    "instrument=iron_xylophone,note=10,powered=false": {
+      "model": "aetherium:block/draconic_core_ore"
+    },
+    "instrument=harp,note=11,powered=false": {
+      "model": "aetherium:block/celestial_depthstone"
+    },
+    "instrument=guitar,note=12,powered=false": {
+      "model": "aetherium:block/draconic_depthstone"
+    },
+    "instrument=snare,note=13,powered=false": {
+      "model": "aetherium:block/draconic_lantern"
+    },
+    "instrument=sticks,note=14,powered=false": {
+      "model": "aetherium:block/draconic_wall_lamp"
+    },
+    "instrument=bit,note=15,powered=false": {
+      "model": "aetherium:block/draconic_heart_lamp"
+    },
+    "instrument=flute,note=1,powered=true": {
+      "model": "aetherium:block/celestial_soil"
+    },
+    "instrument=chime,note=2,powered=true": {
+      "model": "aetherium:block/celestial_stone"
+    },
+    "instrument=bell,note=3,powered=true": {
+      "model": "aetherium:block/celestial_crystal"
+    },
+    "instrument=banjo,note=4,powered=true": {
+      "model": "aetherium:block/aether_copper_ore"
+    },
+    "instrument=xylophone,note=5,powered=true": {
+      "model": "aetherium:block/aether_diamond_ore"
+    },
+    "instrument=didgeridoo,note=6,powered=true": {
+      "model": "aetherium:block/draconic_soil"
+    },
+    "instrument=basedrum,note=7,powered=true": {
+      "model": "aetherium:block/draconic_stone"
+    },
+    "instrument=cow_bell,note=8,powered=true": {
+      "model": "aetherium:block/draconic_crystal"
+    },
+    "instrument=pling,note=9,powered=true": {
+      "model": "aetherium:block/draconic_gold_ore"
+    },
+    "instrument=iron_xylophone,note=10,powered=true": {
+      "model": "aetherium:block/draconic_core_ore"
+    },
+    "instrument=harp,note=11,powered=true": {
+      "model": "aetherium:block/celestial_depthstone"
+    },
+    "instrument=guitar,note=12,powered=true": {
+      "model": "aetherium:block/draconic_depthstone"
+    },
+    "instrument=snare,note=13,powered=true": {
+      "model": "aetherium:block/draconic_lantern"
+    },
+    "instrument=sticks,note=14,powered=true": {
+      "model": "aetherium:block/draconic_wall_lamp"
+    },
+    "instrument=bit,note=15,powered=true": {
+      "model": "aetherium:block/draconic_heart_lamp"
+    }
   }
 }
