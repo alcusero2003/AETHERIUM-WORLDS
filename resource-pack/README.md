@@ -2,14 +2,17 @@
 
 Paquete visual para Minecraft Java 1.21.4 (pack format 46).
 
-## Texturas iniciales
-- 12 texturas pixel-art de 32×32 generadas de forma determinista.
-- Paletas diferenciadas: piedra celeste, tierra verde, cristal violeta, piedra profunda celeste, cobre y diamante aetéricos; roca volcánica, magma, oro, núcleo y piedra profunda dracónica.
-- Modelos cúbicos para los 12 identificadores de bloque.
-- Los estados Note Block usados como portadores se redirigen a modelos AETHERIUM; los demás estados mantienen el modelo vanilla.
+## Bloques y lámparas
+- 12 texturas de terreno y minerales de los mundos celestiales y dracónicos.
+- 3 nuevas lámparas dracónicas con modelos 3D de bloque:
+  - **Farol del Dragón Ancestral**: farol de pie con estructura metálica, cuernos y núcleo ígneo.
+  - **Antorcha Cabeza de Dragón**: aplique mural con hocico, ojos encendidos y cresta.
+  - **Lámpara Corazón Dracónico**: brasero ceremonial con un núcleo de fuego suspendido.
+- Las lámparas emiten luz de nivel 14 mediante un bloque de luz auxiliar invisible administrado por el plugin.
+- Los estados Note Block reservados para AETHERIUM se redirigen a sus modelos; el resto conserva el modelo vanilla.
 
 ## Compilación
 Ejecutar `python tools/generate_textures.py` desde la raíz del repositorio.
-El workflow **Build AETHERIUM resource pack** genera los PNG y empaqueta el ZIP descargable como artefacto de GitHub Actions.
+El workflow **Build AETHERIUM resource pack** genera las texturas y empaqueta el ZIP como artefacto de GitHub Actions.
 
-Estas texturas son una primera base visual ligera. Se pueden sustituir por arte final de mayor detalle sin cambiar los IDs, drops ni la lógica del servidor.
+Las texturas son una base pixel-art ligera de 32×32. Los IDs y los modelos pueden recibir arte final más detallado sin cambiar la identidad de los bloques.
