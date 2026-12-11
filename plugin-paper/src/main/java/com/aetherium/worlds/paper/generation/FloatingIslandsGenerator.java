@@ -31,10 +31,11 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
         ChunkData data = createChunkData(world);
         long seed = world.getSeed();
 
-        int minCellX = Math.floorDiv(chunkX - 4, CELL_CHUNKS);
-        int maxCellX = Math.floorDiv(chunkX + 4, CELL_CHUNKS);
-        int minCellZ = Math.floorDiv(chunkZ - 4, CELL_CHUNKS);
-        int maxCellZ = Math.floorDiv(chunkZ + 4, CELL_CHUNKS);
+        // Six-chunk reach includes the outer edge of satellite islets.
+        int minCellX = Math.floorDiv(chunkX - 6, CELL_CHUNKS);
+        int maxCellX = Math.floorDiv(chunkX + 6, CELL_CHUNKS);
+        int minCellZ = Math.floorDiv(chunkZ - 6, CELL_CHUNKS);
+        int maxCellZ = Math.floorDiv(chunkZ + 6, CELL_CHUNKS);
 
         for (int cellX = minCellX; cellX <= maxCellX; cellX++) {
             for (int cellZ = minCellZ; cellZ <= maxCellZ; cellZ++) {
@@ -43,6 +44,15 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                 carveCaverns(data, world, chunkX, chunkZ, island);
                 generateOreVeins(data, world, chunkX, chunkZ, island);
                 generateNaturalFeatures(data, world, chunkX, chunkZ, island);
+
+                // Smaller nearby islets create layered archipelagos around each
+                // major island. They stay entity-free and use the same seed logic.
+                int satelliteCount = 1 + new Random(mix(island.noiseSeed ^ 0x51A7E11L)).nextInt(2);
+                for (int satellite = 0; satellite < satelliteCount; satellite++) {
+                    Island islet = createSatelliteIsland(island, satellite);
+                    carveIslandIntoChunk(data, world, chunkX, chunkZ, islet, seed);
+                    generateNaturalFeatures(data, world, chunkX, chunkZ, islet);
+                }
             }
         }
 
@@ -70,6 +80,19 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
         int radiusZ = theme == WorldTheme.CELESTIAL ? 22 + random.nextInt(25) : 26 + random.nextInt(27);
         int radiusY = 10 + random.nextInt(13);
         return new Island(centerX, centerY, centerZ, radiusX, radiusY, radiusZ, random.nextLong());
+    }
+
+    private Island createSatelliteIsland(Island parent, int index) {
+        Random random = new Random(mix(parent.noiseSeed ^ (0x51A7E11L + index * 0x9E3779B9L)));
+        int radiusX = 7 + random.nextInt(7);
+        int radiusZ = 7 + random.nextInt(7);
+        int radiusY = 4 + random.nextInt(5);
+        double angle = random.nextDouble() * Math.PI * 2.0;
+        int offsetX = (int) Math.round(Math.cos(angle) * (parent.rx + radiusX + 3));
+        int offsetZ = (int) Math.round(Math.sin(angle) * (parent.rz + radiusZ + 3));
+        int centerY = parent.cy + random.nextInt(31) - 15;
+        return new Island(parent.cx + offsetX, centerY, parent.cz + offsetZ,
+                radiusX, radiusY, radiusZ, random.nextLong());
     }
 
     private void carveIslandIntoChunk(ChunkData data, World world, int chunkX, int chunkZ,
