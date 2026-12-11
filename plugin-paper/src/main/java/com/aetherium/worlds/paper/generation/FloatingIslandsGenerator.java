@@ -213,7 +213,9 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
             int wx = island.cx + random.nextInt(island.rx) - island.rx / 2;
             int wz = island.cz + random.nextInt(island.rz) - island.rz / 2;
             if (wx >= originX && wx <= originX + 12 && wz >= originZ && wz <= originZ + 12) {
-                int y = surfaceYAt(wx, wz, island) + 1;
+                int groundY = surfaceYAt(wx, wz, island);
+                if (groundY == Integer.MIN_VALUE || groundY > world.getMaxHeight() - 6) return;
+                int y = groundY + 1;
                 Material ruin = theme == WorldTheme.CELESTIAL ? Material.QUARTZ_BRICKS : Material.POLISHED_BLACKSTONE_BRICKS;
                 for (int dx = 0; dx < 4; dx++) {
                     data.setBlock(wx - originX + dx, y, wz - originZ, ruin);
