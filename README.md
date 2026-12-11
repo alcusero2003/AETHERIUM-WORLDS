@@ -16,7 +16,7 @@ Repositorio central de los dos mundos flotantes de AETHERIUM: generadores, bloqu
 - 15 identidades de bloques AETHERIUM: 12 bloques de terreno/minerales y 3 lámparas dracónicas.
 - 15 modelos de bloque y 15 texturas pixel-art de 32×32 generadas por script.
 - Las lámparas usan un bloque de luz auxiliar cuando el espacio superior está libre.
-- Las cuatro menas entregan recursos al picarlas; Fortuna mejora cobre, diamante y oro, mientras Toque de Seda conserva el bloque AETHERIUM.
+- Las cuatro menas entregan recursos al picarlas con el nivel de pico requerido; Fortuna mejora cobre, diamante y oro, mientras Toque de Seda conserva el bloque AETHERIUM.
 - Los bloques portadores están protegidos frente a retuneo, actualizaciones de física, pistones, explosiones y fuego.
 - Sin criaturas ni entidades personalizadas por ahora.
 - Selección de terreno optimizada con hashes deterministas para evitar crear un objeto aleatorio por bloque.
