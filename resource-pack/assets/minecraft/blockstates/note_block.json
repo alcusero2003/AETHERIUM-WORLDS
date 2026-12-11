@@ -32,6 +32,12 @@
     },
     "instrument=iron_xylophone,note=10,powered=false": {
       "model": "aetherium:block/draconic_core_ore"
+    },
+    "instrument=harp,note=11,powered=false": {
+      "model": "aetherium:block/celestial_depthstone"
+    },
+    "instrument=guitar,note=12,powered=false": {
+      "model": "aetherium:block/draconic_depthstone"
     }
   }
 }
