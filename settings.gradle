@@ -1,0 +1,4 @@
+rootProject.name = 'AETHERIUM-WORLDS'
+
+include 'plugin-paper'
+include 'mod-fabric'
