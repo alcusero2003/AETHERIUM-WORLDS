@@ -26,7 +26,7 @@ public final class BlockCommand implements CommandExecutor {
         }
         if (args.length != 2 || !args[0].equalsIgnoreCase("give")) {
             player.sendMessage("§eUso: /aetheriumblock give <id>");
-            player.sendMessage("§7IDs: celestial_soil, celestial_stone, celestial_crystal, aether_copper_ore, aether_diamond_ore, draconic_soil, draconic_stone, draconic_crystal, draconic_gold_ore, draconic_core_ore");
+            player.sendMessage("§7IDs: celestial_soil, celestial_stone, celestial_crystal, aether_copper_ore, aether_diamond_ore, draconic_soil, draconic_stone, draconic_crystal, draconic_gold_ore, draconic_core_ore, draconic_lantern, draconic_wall_lamp, draconic_heart_lamp");
             return true;
         }
         AetheriumBlockType type = AetheriumBlockType.byId(args[1]);
