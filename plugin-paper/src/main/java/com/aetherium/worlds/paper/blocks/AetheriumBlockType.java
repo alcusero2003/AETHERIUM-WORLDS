@@ -1,8 +1,11 @@
 package com.aetherium.worlds.paper.blocks;
 
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Instrument;
 import org.bukkit.Material;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.block.data.type.NoteBlock;
 import org.bukkit.inventory.ItemStack;
 
 public enum AetheriumBlockType {
@@ -40,8 +43,26 @@ public enum AetheriumBlockType {
     public Instrument instrument() { return instrument; }
     public int note() { return note; }
     public Material drop() { return drop; }
-
     public ItemStack vanillaDrop() { return new ItemStack(drop); }
+
+    /** Canonical carrier state shared by generated terrain and placed block items. */
+    public BlockData carrierData() {
+        NoteBlock data = (NoteBlock) Bukkit.createBlockData(Material.NOTE_BLOCK);
+        data.setInstrument(instrument);
+        data.setNote(new org.bukkit.Note(note));
+        data.setPowered(false);
+        return data;
+    }
+
+    public static AetheriumBlockType fromCarrier(BlockData blockData) {
+        if (!(blockData instanceof NoteBlock data) || data.isPowered()) return null;
+        for (AetheriumBlockType type : values()) {
+            if (type.instrument == data.getInstrument() && type.note == data.getNote().getId()) {
+                return type;
+            }
+        }
+        return null;
+    }
 
     public static AetheriumBlockType byId(String id) {
         for (AetheriumBlockType type : values()) {
