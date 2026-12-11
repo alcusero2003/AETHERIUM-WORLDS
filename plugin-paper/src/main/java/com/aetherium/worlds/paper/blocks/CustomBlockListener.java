@@ -5,6 +5,9 @@ import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPhysicsEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.inventory.ItemStack;
 
@@ -35,4 +38,22 @@ public final class CustomBlockListener implements Listener {
             block.getWorld().dropItemNaturally(block.getLocation(), customItem);
         }
     }
+    // Note Blocks are only carrier states for AETHERIUM blocks. Prevent players
+    // from retuning them and prevent physics updates from changing their identity.
+    @EventHandler(ignoreCancelled = true)
+    public void onInteract(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        Block clicked = event.getClickedBlock();
+        if (clicked != null && registry.typeFromBlock(clicked) != null) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onPhysics(BlockPhysicsEvent event) {
+        if (registry.typeFromBlock(event.getBlock()) != null) {
+            event.setCancelled(true);
+        }
+    }
+
 }
