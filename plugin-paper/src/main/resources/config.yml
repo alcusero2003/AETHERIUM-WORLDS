@@ -1,0 +1,20 @@
+# AETHERIUM-WORLDS — configuración inicial
+settings:
+  language: es
+  debug: false
+
+world-profiles:
+  dragon_wastes:
+    enabled: true
+    display-name: "Yermos Dracónicos"
+  jade_forest:
+    enabled: true
+    display-name: "Bosque de Jade Susurrante"
+  celestial_garden:
+    enabled: true
+    display-name: "Jardines Celestiales"
+
+resource-pack:
+  enabled: false
+  url: ""
+  sha1: ""
