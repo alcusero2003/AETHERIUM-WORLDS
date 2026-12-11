@@ -42,6 +42,7 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                 carveIslandIntoChunk(data, world, chunkX, chunkZ, island, seed);
                 carveCaverns(data, world, chunkX, chunkZ, island);
                 generateOreVeins(data, world, chunkX, chunkZ, island);
+                generateNaturalFeatures(data, world, chunkX, chunkZ, island);
             }
         }
 
@@ -121,6 +122,122 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                 }
             }
         }
+    }
+
+
+    /**
+     * Sparse, deterministic surface features. They are clipped to the current chunk,
+     * so neighboring chunk generation remains independent and repeatable.
+     */
+    private void generateNaturalFeatures(ChunkData data, World world, int chunkX, int chunkZ,
+                                         Island island) {
+        Random random = new Random(mix(island.noiseSeed ^ 0xA37E_2026L));
+        int originX = chunkX << 4;
+        int originZ = chunkZ << 4;
+
+        // Crystal gardens on celestial islands; volcanic vents on draconic islands.
+        int featureCount = 2 + random.nextInt(3);
+        for (int i = 0; i < featureCount; i++) {
+            int wx = island.cx + random.nextInt(island.rx * 2 + 1) - island.rx;
+            int wz = island.cz + random.nextInt(island.rz * 2 + 1) - island.rz;
+            if (wx < originX || wx > originX + 15 || wz < originZ || wz > originZ + 15) continue;
+            int surfaceY = surfaceYAt(wx, wz, island);
+            if (surfaceY <= world.getMinHeight() || surfaceY >= world.getMaxHeight() - 12) continue;
+
+            if (theme == WorldTheme.CELESTIAL) {
+                if (random.nextBoolean()) {
+                    int height = 2 + random.nextInt(4);
+                    for (int y = surfaceY + 1; y <= surfaceY + height; y++) {
+                        data.setBlock(wx - originX, y, wz - originZ, crystalType().carrierData());
+                    }
+                    // Small satellite crystals make the cluster less like a single column.
+                    for (int n = 0; n < 3; n++) {
+                        int sx = wx + random.nextInt(5) - 2;
+                        int sz = wz + random.nextInt(5) - 2;
+                        if (sx < originX || sx > originX + 15 || sz < originZ || sz > originZ + 15) continue;
+                        int sy = surfaceYAt(sx, sz, island);
+                        if (sy > world.getMinHeight() && sy < world.getMaxHeight() - 1) {
+                            data.setBlock(sx - originX, sy + 1, sz - originZ, crystalType().carrierData());
+                        }
+                    }
+                } else {
+                    // Shallow sky pools with a natural stone lip.
+                    for (int dx = -2; dx <= 2; dx++) {
+                        for (int dz = -2; dz <= 2; dz++) {
+                            int px = wx + dx, pz = wz + dz;
+                            if (px < originX || px > originX + 15 || pz < originZ || pz > originZ + 15) continue;
+                            int py = surfaceYAt(px, pz, island);
+                            if (py <= world.getMinHeight()) continue;
+                            if (dx * dx + dz * dz <= 3) {
+                                data.setBlock(px - originX, py, pz - originZ, Material.WATER);
+                            } else if (dx * dx + dz * dz <= 6) {
+                                data.setBlock(px - originX, py + 1, pz - originZ, stoneType().carrierData());
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (random.nextBoolean()) {
+                    int radius = 1 + random.nextInt(2);
+                    for (int dx = -radius; dx <= radius; dx++) {
+                        for (int dz = -radius; dz <= radius; dz++) {
+                            int px = wx + dx, pz = wz + dz;
+                            if (px < originX || px > originX + 15 || pz < originZ || pz > originZ + 15) continue;
+                            int py = surfaceYAt(px, pz, island);
+                            if (py <= world.getMinHeight()) continue;
+                            if (dx * dx + dz * dz <= radius * radius) {
+                                data.setBlock(px - originX, py, pz - originZ, Material.MAGMA_BLOCK);
+                            }
+                        }
+                    }
+                    data.setBlock(wx - originX, surfaceY + 1, wz - originZ, Material.LAVA);
+                    if (surfaceY + 2 < world.getMaxHeight()) {
+                        data.setBlock(wx - originX, surfaceY + 2, wz - originZ, Material.AIR);
+                    }
+                } else {
+                    // Jagged basalt-like spires around volcanic ridges.
+                    int height = 2 + random.nextInt(5);
+                    for (int y = surfaceY + 1; y <= surfaceY + height; y++) {
+                        data.setBlock(wx - originX, y, wz - originZ, deepStoneType().carrierData());
+                    }
+                    if (surfaceY + height + 1 < world.getMaxHeight()) {
+                        data.setBlock(wx - originX, surfaceY + height + 1, wz - originZ,
+                                crystalType().carrierData());
+                    }
+                }
+            }
+        }
+
+        // Rare remnants of an old civilization: a tiny, incomplete stone arch.
+        if (random.nextInt(100) < 13) {
+            int wx = island.cx + random.nextInt(island.rx) - island.rx / 2;
+            int wz = island.cz + random.nextInt(island.rz) - island.rz / 2;
+            if (wx >= originX && wx <= originX + 12 && wz >= originZ && wz <= originZ + 12) {
+                int y = surfaceYAt(wx, wz, island) + 1;
+                Material ruin = theme == WorldTheme.CELESTIAL ? Material.QUARTZ_BRICKS : Material.POLISHED_BLACKSTONE_BRICKS;
+                for (int dx = 0; dx < 4; dx++) {
+                    data.setBlock(wx - originX + dx, y, wz - originZ, ruin);
+                    data.setBlock(wx - originX + dx, y + 1, wz - originZ, ruin);
+                }
+                data.setBlock(wx - originX, y + 2, wz - originZ, ruin);
+                data.setBlock(wx - originX + 3, y + 2, wz - originZ, ruin);
+                data.setBlock(wx - originX + 1, y + 3, wz - originZ, ruin);
+                data.setBlock(wx - originX + 2, y + 3, wz - originZ, ruin);
+            }
+        }
+    }
+
+    private int surfaceYAt(int worldX, int worldZ, Island island) {
+        double nx = (worldX - island.cx) / (double) island.rx;
+        double nz = (worldZ - island.cz) / (double) island.rz;
+        double horizontal = nx * nx + nz * nz;
+        if (horizontal >= 0.96) return Integer.MIN_VALUE;
+        double shape = Math.sqrt(1.0 - horizontal);
+        double roughness = valueNoise(Math.floorDiv(worldX, 5), Math.floorDiv(worldZ, 5),
+                island.noiseSeed) * 3.8
+                + valueNoise(Math.floorDiv(worldX, 2), Math.floorDiv(worldZ, 2),
+                island.noiseSeed ^ 0x51A7L) * 1.4;
+        return island.cy + (int) Math.round(island.ry * shape + roughness);
     }
 
     private AetheriumBlockType chooseBlockType(int y, int top, Random random) {
