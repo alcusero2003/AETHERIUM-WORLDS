@@ -38,8 +38,9 @@ public final class WorldCommand implements CommandExecutor {
             return true;
         }
 
+        FloatingIslandsGenerator generator = new FloatingIslandsGenerator(theme);
         WorldCreator creator = new WorldCreator(worldName);
-        creator.generator(new FloatingIslandsGenerator(theme));
+        creator.generator(generator);
         creator.generateStructures(false);
         World world = Bukkit.createWorld(creator);
 
@@ -48,8 +49,7 @@ public final class WorldCommand implements CommandExecutor {
             return true;
         }
 
-        FloatingIslandsGenerator generator = new FloatingIslandsGenerator(theme);
-        world.setSpawnLocation(new FloatingIslandsGenerator(theme).getRecommendedSpawn(world));
+        world.setSpawnLocation(generator.getRecommendedSpawn(world));
         sender.sendMessage("§aMundo creado: §f" + theme.displayName()
                 + " §7(" + worldName + ").");
         if (sender instanceof Player player) player.teleport(world.getSpawnLocation());
