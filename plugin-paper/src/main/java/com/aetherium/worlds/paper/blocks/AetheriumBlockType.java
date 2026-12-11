@@ -60,7 +60,7 @@ public enum AetheriumBlockType {
     }
 
     public static AetheriumBlockType fromCarrier(BlockData blockData) {
-        if (!(blockData instanceof NoteBlock data) || data.isPowered()) return null;
+        if (!(blockData instanceof NoteBlock data)) return null;
         for (AetheriumBlockType type : values()) {
             if (type.instrument == data.getInstrument() && type.note == data.getNote().getId()) {
                 return type;
