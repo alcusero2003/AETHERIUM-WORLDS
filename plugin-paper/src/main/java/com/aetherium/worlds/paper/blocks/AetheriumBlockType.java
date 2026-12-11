@@ -80,4 +80,14 @@ public enum AetheriumBlockType {
         return this == DRACONIC_LANTERN || this == DRACONIC_WALL_LAMP
                 || this == DRACONIC_HEART_LAMP;
     }
+
+    public boolean dropsResource() {
+        return this == AETHER_COPPER_ORE || this == AETHER_DIAMOND_ORE
+                || this == DRACONIC_GOLD_ORE || this == DRACONIC_CORE_ORE;
+    }
+
+    public boolean supportsFortune() {
+        return this == AETHER_COPPER_ORE || this == AETHER_DIAMOND_ORE
+                || this == DRACONIC_GOLD_ORE;
+    }
 }
