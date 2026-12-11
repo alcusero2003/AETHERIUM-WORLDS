@@ -1,0 +1,6 @@
+name: AETHERIUM-WORLDS
+version: ${version}
+main: com.aetherium.worlds.paper.AetheriumWorldsPlugin
+api-version: '1.21'
+description: Biomas, bloques, objetos y decoraciones del mundo AETHERIUM.
+author: AETHERIUM
