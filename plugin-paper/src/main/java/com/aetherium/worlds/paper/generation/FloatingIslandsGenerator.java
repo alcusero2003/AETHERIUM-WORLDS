@@ -109,7 +109,7 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
 
                     long blockKey = mix(worldSeed ^ (((long) worldX) << 32)
                             ^ worldZ ^ (((long) y) * 0x9E3779B97F4A7C15L) ^ island.noiseSeed);
-                    AetheriumBlockType blockType = chooseBlockType(y, columnTop, new Random(blockKey));
+                    AetheriumBlockType blockType = chooseBlockType(y, columnTop, blockKey);
                     if (blockType != null) data.setBlock(x, y, z, blockType.carrierData());
                 }
 
@@ -275,16 +275,28 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
         return island.cy + (int) Math.round(island.ry * shape + roughness);
     }
 
-    private AetheriumBlockType chooseBlockType(int y, int top, Random random) {
+    /**
+     * Selects each terrain block from a stable hash instead of allocating a
+     * Random instance for every voxel. Separate salts keep each rarity roll
+     * independent while preserving deterministic chunk generation.
+     */
+    private AetheriumBlockType chooseBlockType(int y, int top, long blockKey) {
         int depth = top - y;
         if (depth <= 0) {
-            if (random.nextInt(100) < (theme == WorldTheme.CELESTIAL ? 4 : 2)) return crystalType();
+            int surfaceCrystalRoll = (int) ((mix(blockKey ^ 0x51FACE11L) >>> 1) % 100L);
+            if (surfaceCrystalRoll < (theme == WorldTheme.CELESTIAL ? 4 : 2)) return crystalType();
             return surfaceType();
         }
         if (depth <= 3) return soilType();
-        if (depth > 8 && random.nextInt(100) < 2) return crystalType();
-        if (depth > 5 && random.nextInt(100) < 2) return commonOreType();
-        if (depth > 10 && random.nextInt(1000) < (theme == WorldTheme.DRACONIC ? 4 : 2)) {
+
+        int crystalRoll = (int) ((mix(blockKey ^ 0xC7A57A1L) >>> 1) % 100L);
+        if (depth > 8 && crystalRoll < 2) return crystalType();
+
+        int commonOreRoll = (int) ((mix(blockKey ^ 0x0AE710E5L) >>> 1) % 100L);
+        if (depth > 5 && commonOreRoll < 2) return commonOreType();
+
+        int rareOreRoll = (int) ((mix(blockKey ^ 0xD1A0D1A0L) >>> 1) % 1000L);
+        if (depth > 10 && rareOreRoll < (theme == WorldTheme.DRACONIC ? 4 : 2)) {
             return rareOreType();
         }
         return depth > 14 ? deepStoneType() : stoneType();
