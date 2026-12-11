@@ -1,11 +1,13 @@
 package com.aetherium.worlds.paper.blocks;
 
 import org.bukkit.GameMode;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockBurnEvent;
+import org.bukkit.event.block.BlockNotePlayEvent;
 import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.block.BlockPistonExtendEvent;
 import org.bukkit.event.block.BlockPistonRetractEvent;
@@ -49,7 +51,18 @@ public final class CustomBlockListener implements Listener {
     public void onInteract(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         Block clicked = event.getClickedBlock();
-        if (clicked != null && registry.typeFromBlock(clicked) != null) {
+        if (clicked != null && (registry.typeFromBlock(clicked) != null
+                || (clicked.getType() == Material.NOTE_BLOCK
+                && clicked.getWorld().getName().startsWith("aetherium_")))) {
+            // Prevent players from tuning a vanilla Note Block into a reserved
+            // AETHERIUM carrier state inside either custom world.
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onNotePlay(BlockNotePlayEvent event) {
+        if (registry.typeFromBlock(event.getBlock()) != null) {
             event.setCancelled(true);
         }
     }
