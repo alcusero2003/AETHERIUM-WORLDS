@@ -48,6 +48,7 @@ public final class WorldCommand implements CommandExecutor {
             return true;
         }
 
+        FloatingIslandsGenerator generator = new FloatingIslandsGenerator(theme);
         world.setSpawnLocation(generator.getRecommendedSpawn(world));
         sender.sendMessage("§aMundo creado: §f" + theme.displayName()
                 + " §7(" + worldName + ").");
