@@ -1,0 +1,30 @@
+name: Build AETHERIUM resource pack
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "resource-pack/**"
+      - "tools/generate_textures.py"
+      - ".github/workflows/build-resource-pack.yml"
+  workflow_dispatch:
+
+jobs:
+  build-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate pixel textures
+        run: python tools/generate_textures.py
+      - name: Package resource pack
+        run: |
+          cd resource-pack
+          zip -r ../AETHERIUM-WORLDS-Resource-Pack-0.1.0.zip pack.mcmeta assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AETHERIUM-WORLDS-Resource-Pack-0.1.0
+          path: AETHERIUM-WORLDS-Resource-Pack-0.1.0.zip
+          if-no-files-found: error
