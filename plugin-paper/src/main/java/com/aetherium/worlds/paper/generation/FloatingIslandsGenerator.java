@@ -92,9 +92,13 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
                 double nx = (worldX - island.cx) / (double) island.rx;
                 double nz = (worldZ - island.cz) / (double) island.rz;
                 double horizontal = nx * nx + nz * nz;
-                if (horizontal >= 1.0) continue;
+                double edgeVariation = 1.0 + valueNoise(Math.floorDiv(worldX, 7),
+                        Math.floorDiv(worldZ, 7), island.noiseSeed ^ 0xED6E5A1L) * 0.18;
+                if (horizontal >= edgeVariation) continue;
 
-                double shape = Math.sqrt(1.0 - horizontal);
+                // Low-frequency edge variation breaks the perfect oval silhouette
+                // without adding expensive per-block random generation.
+                double shape = Math.sqrt(1.0 - horizontal / edgeVariation);
                 double roughness = valueNoise(Math.floorDiv(worldX, 5), Math.floorDiv(worldZ, 5),
                         island.noiseSeed) * 3.8
                         + valueNoise(Math.floorDiv(worldX, 2), Math.floorDiv(worldZ, 2),
@@ -104,7 +108,7 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
 
                 for (int y = Math.max(minY, columnBottom); y <= Math.min(maxY, columnTop); y++) {
                     double vertical = (island.cy - y) / (double) island.ry;
-                    double normalized = horizontal + vertical * vertical;
+                    double normalized = horizontal / edgeVariation + vertical * vertical;
                     if (normalized > 1.03) continue;
 
                     long blockKey = mix(worldSeed ^ (((long) worldX) << 32)
@@ -266,8 +270,10 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
         double nx = (worldX - island.cx) / (double) island.rx;
         double nz = (worldZ - island.cz) / (double) island.rz;
         double horizontal = nx * nx + nz * nz;
-        if (horizontal >= 0.96) return Integer.MIN_VALUE;
-        double shape = Math.sqrt(1.0 - horizontal);
+        double edgeVariation = 1.0 + valueNoise(Math.floorDiv(worldX, 7),
+                Math.floorDiv(worldZ, 7), island.noiseSeed ^ 0xED6E5A1L) * 0.18;
+        if (horizontal >= edgeVariation * 0.96) return Integer.MIN_VALUE;
+        double shape = Math.sqrt(1.0 - horizontal / edgeVariation);
         double roughness = valueNoise(Math.floorDiv(worldX, 5), Math.floorDiv(worldZ, 5),
                 island.noiseSeed) * 3.8
                 + valueNoise(Math.floorDiv(worldX, 2), Math.floorDiv(worldZ, 2),
