@@ -175,6 +175,59 @@ def generate_item(name, palette):
     write_png(OUT.parent / "item" / (name + ".png"), pixels)
 
 
+
+TOOL_PALETTES = {
+    "auralita": ((18, 61, 69), (44, 135, 137), (91, 215, 199), (219, 255, 242)),
+    "nebularis": ((38, 29, 73), (88, 61, 143), (153, 113, 220), (239, 222, 255)),
+    "vulkarita": ((65, 29, 18), (139, 59, 25), (220, 112, 35), (255, 221, 132)),
+    "draconita": ((37, 15, 30), (102, 23, 51), (195, 44, 73), (255, 171, 139)),
+}
+
+
+def generate_tool(name, material, palette):
+    """Create a readable 32x32 handheld-tool silhouette for the inventory."""
+    dark, mid, accent, bright = palette
+    kind = name.rsplit("_", 1)[1]
+    pixels = []
+    for y in range(SIZE):
+        row = []
+        for x in range(SIZE):
+            # A dark diagonal haft is shared by all tool silhouettes.
+            haft = abs((x + y) - 31) <= 1 and 8 <= x <= 25 and 7 <= y <= 24
+            head = False
+            if kind == "pickaxe":
+                head = (4 <= y <= 10 and 5 <= x <= 27 and
+                        (y <= 7 or x in range(7, 12) or x in range(21, 26)))
+            elif kind == "axe":
+                head = (4 <= y <= 14 and 5 <= x <= 15 and
+                        (x <= 9 or y <= 7 or y >= 12))
+            elif kind == "shovel":
+                head = (3 <= y <= 11 and 4 <= x <= 14 and
+                        (x <= 7 or y <= 6 or y >= 9))
+            elif kind == "hoe":
+                head = (4 <= y <= 10 and 5 <= x <= 23 and
+                        (y <= 6 or x >= 18))
+            elif kind == "sword":
+                # Blade is the upper-left diagonal, with a separate crossguard.
+                haft = abs((x + y) - 31) <= 1 and 16 <= x <= 26 and 15 <= y <= 25
+                blade = abs((x + y) - 16) <= 2 and 4 <= x <= 17 and 3 <= y <= 16
+                guard = 10 <= x <= 21 and 15 <= y <= 17
+                head = blade or guard
+            if not (haft or head):
+                row.append((0, 0, 0, 0))
+                continue
+            if head and ((x + y) % 5 == 0):
+                color = bright
+            elif head:
+                color = accent if (x + 2 * y) % 4 else mid
+            else:
+                color = mid if (x + y) % 3 else dark
+            row.append((*color, 255))
+        pixels.append(row)
+    OUT.parent.joinpath("item").mkdir(parents=True, exist_ok=True)
+    write_png(OUT.parent / "item" / (name + ".png"), pixels)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT.parent / "item").mkdir(parents=True, exist_ok=True)
@@ -182,7 +235,10 @@ def main():
         generate(name, palette)
     for name, palette in ITEM_PALETTES.items():
         generate_item(name, palette)
-    print(f"Generated {len(PALETTES)} block and {len(ITEM_PALETTES)} item textures at {OUT.parent}")
+    for material, palette in TOOL_PALETTES.items():
+        for kind in ("pickaxe", "axe", "shovel", "hoe", "sword"):
+            generate_tool("tool_" + material + "_" + kind, material, palette)
+    print(f"Generated {len(PALETTES)} block and {len(ITEM_PALETTES) + 20} item textures at {OUT.parent}")
 
 
 if __name__ == "__main__":
