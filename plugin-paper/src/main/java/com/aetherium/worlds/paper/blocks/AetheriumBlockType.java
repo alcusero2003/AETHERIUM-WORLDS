@@ -47,6 +47,8 @@ public enum AetheriumBlockType {
     public ChatColor color() { return color; }
     public Instrument instrument() { return instrument; }
     public int note() { return note; }
+    /** Stable resource-pack model index for this custom block item. */
+    public int itemModelData() { return 1001 + ordinal(); }
     public Material drop() { return drop; }
     public ItemStack vanillaDrop() { return new ItemStack(drop); }
 
