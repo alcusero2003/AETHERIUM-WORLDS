@@ -1,6 +1,6 @@
 # AETHERIUM-WORLDS
 
-**Versiones actuales:** Paper plugin `1.0.1` · Resource pack `0.6.0` · Cliente Fabric `AETHERIUM-VISUALS 0.5.0` · Minecraft Java 1.21.4
+**Versiones actuales:** Paper plugin `1.0.1` · Resource pack `0.6.0` · Cliente Fabric `AETHERIUM-VISUALS 0.6.1` · Minecraft Java 1.21.4
 
 Repositorio de mundos flotantes, bloques, minerales, herramientas, decoraciones y recursos visuales de AETHERIUM.
 
