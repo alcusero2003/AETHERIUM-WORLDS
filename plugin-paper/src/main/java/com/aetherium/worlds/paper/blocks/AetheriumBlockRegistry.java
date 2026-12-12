@@ -38,9 +38,9 @@ public final class AetheriumBlockRegistry {
 
     public void place(Block block, AetheriumBlockType type, boolean hanging) {
         block.setBlockData(type.carrierData(hanging), false);
-        if (!type.isLamp()) return;
+        if (!type.emitsLight()) return;
 
-        // A floor lamp illuminates the cell above; a hanging lamp illuminates
+        // A floor-mounted light illuminates the cell above; a hanging dragon lamp illuminates
         // the cell below. Never overwrite an existing block or light source.
         Block lightBlock = lampLightBlock(block, hanging);
         if (lightBlock.getType() != Material.AIR) return;
@@ -55,13 +55,27 @@ public final class AetheriumBlockRegistry {
     }
 
     public void removeLampLight(Block block, AetheriumBlockType type) {
-        if (!type.isLamp()) return;
-        boolean hanging = block.getBlockData() instanceof org.bukkit.block.data.type.NoteBlock note
+        if (!type.emitsLight()) return;
+        boolean hanging = type.isLamp()
+                && block.getBlockData() instanceof org.bukkit.block.data.type.NoteBlock note
                 && note.isPowered();
         Block lightBlock = lampLightBlock(block, hanging);
-        if (lightBlock.getBlockData() instanceof Light light && light.getLevel() == 14) {
-            lightBlock.setType(Material.AIR, false);
-        }
+        if (!(lightBlock.getBlockData() instanceof Light light) || light.getLevel() != 14) return;
+
+        // Two nearby fixtures can share the same auxiliary light cell.
+        // Keep it while another AETHERIUM light source still illuminates that cell.
+        boolean shared = java.util.stream.Stream.of(
+                lightBlock.getRelative(0, -1, 0),
+                lightBlock.getRelative(0, 1, 0))
+                .anyMatch(source -> {
+                    AetheriumBlockType other = typeFromBlock(source);
+                    if (other == null || !other.emitsLight()) return false;
+                    boolean otherHanging = other.isLamp()
+                            && source.getBlockData() instanceof org.bukkit.block.data.type.NoteBlock note
+                            && note.isPowered();
+                    return lampLightBlock(source, otherHanging).equals(lightBlock);
+                });
+        if (!shared) lightBlock.setType(Material.AIR, false);
     }
 
     private Block lampLightBlock(Block block, boolean hanging) {
