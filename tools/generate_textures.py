@@ -116,6 +116,50 @@ def motif_color(name, x, y, grain, dark, mid, accent, bright):
         plate = (x // 4 + y // 5 + (x * y) // 31) % 4
         return (mid, dark, mid, accent)[plate] if grain > 0.22 else dark
 
+    if "bricks" in name or "tiles" in name:
+        # Masonry grid with recessed joints and slightly varied stone faces.
+        joint = (x % 8 in (0, 1) or y % 8 in (0, 1))
+        if joint:
+            return dark
+        chip = (x * 7 + y * 11) % 31 == 0
+        return bright if chip else accent if grain > 0.72 else mid
+
+    if "pillar" in name:
+        # Vertical carved flutes and small rune-like highlights.
+        groove = x % 8 in (1, 2, 6)
+        rune = (x + 2 * y) % 17 in (0, 1) and y % 7 in (1, 2, 3)
+        if rune:
+            return bright
+        return dark if groove else accent if grain > 0.72 else mid
+
+    if "pedestal" in name:
+        # Layered jade plinth with a bright cap and inset center.
+        band = y in (2, 3, 10, 11, 14, 15, 16, 17, 24, 25, 28, 29)
+        if band:
+            return bright if (x + y) % 5 == 0 else accent
+        return mid if grain > 0.28 else dark
+
+    if "lantern" in name:
+        # Architectural lantern: dark frame around a luminous central pane.
+        frame = x in (4, 5, 26, 27) or y in (3, 4, 27, 28)
+        center = 10 <= x <= 21 and 9 <= y <= 22
+        if frame:
+            return dark if (x + y) % 3 else accent
+        if center:
+            return bright if (x + y) % 5 == 0 else accent
+        return mid
+
+    if "brazier" in name:
+        # Four-legged iron bowl with ember-colored center.
+        rim = y in (8, 9, 10, 11) and 4 <= x <= 27
+        ember = 10 <= x <= 21 and 3 <= y <= 8
+        legs = (x in (5, 6, 25, 26) and y >= 12)
+        if ember:
+            return bright if (x + y) % 4 == 0 else accent
+        if rim or legs:
+            return dark if grain < 0.55 else mid
+        return mid if grain > 0.35 else dark
+
     if "lamp_chain" in name:
         # Alternating metal links with bright rivets, readable at 32x32.
         link_a = (x % 8 in (2, 3, 4) and y % 8 in (0, 1, 2, 3, 4))
