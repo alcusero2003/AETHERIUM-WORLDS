@@ -41,6 +41,9 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
         ChunkData data = createChunkData(world);
         long seed = world.getSeed();
 
+        // Main continent terrain is generated first; floating archipelagos are layered above it.
+        generateMainland(data, world, chunkX, chunkZ, seed);
+
         // Six-chunk reach includes the outer edge of satellite islets.
         int minCellX = Math.floorDiv(chunkX - 6, CELL_CHUNKS);
         int maxCellX = Math.floorDiv(chunkX + 6, CELL_CHUNKS);
@@ -86,9 +89,13 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
         int centerX = cellX * CELL_CHUNKS * 16 + 56 + random.nextInt(49) - 24;
         int centerZ = cellZ * CELL_CHUNKS * 16 + 56 + random.nextInt(49) - 24;
         int centerY = MIN_ISLAND_Y + random.nextInt(MAX_ISLAND_Y - MIN_ISLAND_Y + 1);
-        int radiusX = theme == WorldTheme.CELESTIAL ? 22 + random.nextInt(25) : 26 + random.nextInt(27);
-        int radiusZ = theme == WorldTheme.CELESTIAL ? 22 + random.nextInt(25) : 26 + random.nextInt(27);
-        int radiusY = 10 + random.nextInt(13);
+        // Three deliberately different island scales: small, medium and large.
+        int sizeRoll = random.nextInt(100);
+        int minRadius = sizeRoll < 24 ? 14 : sizeRoll < 72 ? 23 : 36;
+        int maxRadius = sizeRoll < 24 ? 20 : sizeRoll < 72 ? 33 : 49;
+        int radiusX = minRadius + random.nextInt(maxRadius - minRadius + 1);
+        int radiusZ = minRadius + random.nextInt(maxRadius - minRadius + 1);
+        int radiusY = (sizeRoll < 24 ? 6 : sizeRoll < 72 ? 10 : 14) + random.nextInt(7);
         return new Island(centerX, centerY, centerZ, radiusX, radiusY, radiusZ, random.nextLong());
     }
 
@@ -162,6 +169,86 @@ public final class FloatingIslandsGenerator extends ChunkGenerator {
         }
     }
 
+
+    /**
+     * Builds continuous overworld-style terrain beneath the floating islands.
+     * Broad continents, rolling hills, mountain chains, valleys and liquid basins
+     * are derived from the world seed so adjacent chunks line up deterministically.
+     */
+    private void generateMainland(ChunkData data, World world, int chunkX, int chunkZ, long seed) {
+        int ox = chunkX << 4;
+        int oz = chunkZ << 4;
+        int minY = Math.max(world.getMinHeight(), -60);
+        int maxY = Math.min(world.getMaxHeight() - 1, 128);
+        Material liquid = theme == WorldTheme.CELESTIAL ? Material.WATER : Material.LAVA;
+
+        for (int lx = 0; lx < 16; lx++) {
+            for (int lz = 0; lz < 16; lz++) {
+                int wx = ox + lx;
+                int wz = oz + lz;
+                double continent = smoothNoise(wx / 420.0, wz / 420.0, seed ^ 0xC01171L);
+                double hills = smoothNoise(wx / 115.0, wz / 115.0, seed ^ 0xA11CE5L);
+                double detail = smoothNoise(wx / 34.0, wz / 34.0, seed ^ 0xD37A11L);
+                double ridgeNoise = smoothNoise(wx / 205.0, wz / 205.0, seed ^ 0xBADC0DEL);
+                double ridges = Math.max(0.0, 0.52 - Math.abs(ridgeNoise)) * 2.0;
+                int surface = (int) Math.round(68 + continent * 28 + hills * 25
+                        + detail * 8 + ridges * 24);
+                surface = Math.max(48, Math.min(116, surface));
+
+                // Meandering valleys become rivers. Their width changes smoothly along the route.
+                double river = Math.abs(smoothNoise(wx / 175.0, wz / 175.0, seed ^ 0x71A3E5L));
+                double riverWidth = 0.018 + (smoothNoise(wx / 43.0, wz / 43.0,
+                        seed ^ 0x71A3E6L) + 0.5) * 0.012;
+                boolean riverChannel = river < riverWidth;
+                boolean broadLake = surface < 65 && Math.abs(smoothNoise(wx / 265.0,
+                        wz / 265.0, seed ^ 0x1A4E5L)) < 0.105;
+                int liquidY = theme == WorldTheme.CELESTIAL ? 63 : 60;
+                if (riverChannel) surface = Math.min(surface, liquidY - 1);
+                if (broadLake) surface = Math.min(surface, liquidY - 1);
+
+                for (int y = minY; y <= Math.min(surface, maxY); y++) {
+                    int depth = surface - y;
+                    BlockData block;
+                    if (depth == 0) block = carrierData(surfaceType());
+                    else if (depth <= 4) block = carrierData(soilType());
+                    else if (depth > 28) block = carrierData(deepStoneType());
+                    else block = carrierData(stoneType());
+                    data.setBlock(lx, y, lz, block);
+                }
+
+                if (riverChannel || broadLake) {
+                    // A shallow, bounded channel/lake bed keeps liquid from flooding the whole valley.
+                    int bedY = Math.max(minY + 1, liquidY - 2);
+                    for (int y = bedY; y <= liquidY; y++) {
+                        data.setBlock(lx, y, lz, liquid);
+                    }
+                    if (liquidY + 1 <= maxY) data.setBlock(lx, liquidY + 1, lz, Material.AIR);
+                    if (theme == WorldTheme.DRACONIC) {
+                        // Dark banks and magma seams frame the lava river.
+                        if (riverChannel && Math.floorMod(wx * 13 + wz * 7, 5) == 0) {
+                            data.setBlock(lx, liquidY - 1, lz, Material.MAGMA_BLOCK);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private static double smoothNoise(double x, double z, long seed) {
+        int x0 = (int) Math.floor(x);
+        int z0 = (int) Math.floor(z);
+        double tx = x - x0;
+        double tz = z - z0;
+        tx = tx * tx * (3.0 - 2.0 * tx);
+        tz = tz * tz * (3.0 - 2.0 * tz);
+        double a = valueNoise(x0, z0, seed);
+        double b = valueNoise(x0 + 1, z0, seed);
+        double c = valueNoise(x0, z0 + 1, seed);
+        double d = valueNoise(x0 + 1, z0 + 1, seed);
+        double top = a + (b - a) * tx;
+        double bottom = c + (d - c) * tx;
+        return top + (bottom - top) * tz;
+    }
 
     /**
      * Sparse, deterministic surface features. They are clipped to the current chunk,
