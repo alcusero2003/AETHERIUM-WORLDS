@@ -91,7 +91,7 @@ public final class CustomBlockListener implements Listener {
         } else if (type == AetheriumBlockType.DRACONIC_CRYSTAL) {
             block.getWorld().spawnParticle(Particle.LAVA, block.getLocation().add(0.5, 0.5, 0.5),
                     14, 0.3, 0.3, 0.3, 0.02);
-            block.getWorld().playSound(block.getLocation(), Sound.BLOCK_MAGMA_BLOCK_BREAK, 0.8f, 0.9f);
+            block.getWorld().playSound(block.getLocation(), Sound.BLOCK_STONE_BREAK, 0.8f, 0.9f);
         }
     }
 
