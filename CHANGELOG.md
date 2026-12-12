@@ -1,19 +1,21 @@
 # Historial de cambios
 
-## [0.1.1] - 2026-12-12
-### Mejorado
-- Texturas de suelo celestial y dracónico con estratos y grano propios.
-- Piedras con juntas minerales y fisuras angulares.
-- Menas con depósitos agrupados para que cobre, diamante, oro y núcleo dracónico se distingan por su patrón, además del color.
-- Cristales con facetas y fracturas más definidas.
-- Texturas de piedra profunda con grietas ramificadas.
-- Texturas de metal, oro y energía de las lámparas con patrones separados.
-- Se mantiene el tamaño 32×32 para reducir peso y consumo.
+## [0.1.2] - 2026-12-12
+### Plugin Paper 0.1.2
+- Corregido el bloqueo excesivo de interacciones: ahora se permite colocar bloques sobre Note Blocks y bloques AETHERIUM.
+- La protección contra retuneo sigue activa para los Note Blocks reservados en los mundos AETHERIUM cuando el jugador no está colocando un bloque.
+- El bloque portador se sustituye por su estado AETHERIUM dentro del mismo evento de colocación.
+- El artefacto del plugin incorpora su versión en el nombre.
 
-### Compatibilidad
-- Minecraft Java 1.21.4, pack format 46.
-- Plugin Paper Java 21.
-- Sin cambios en IDs, drops, comandos ni datos persistentes de los mundos.
+### Resource Pack 0.1.2
+- Versión independiente del paquete y nombre de artefacto versionado.
+- Conserva las texturas y modelos de la serie 0.1.1.
+
+### Nota técnica
+- El cliente vanilla puede mostrar brevemente el modelo provisional del Note Block al predecir una colocación. Paper corrige el estado inmediatamente en el evento; eliminar completamente esa predicción visual requiere un sistema de bloque cliente/mod Fabric.
+
+## [0.1.1] - 2026-12-12
+- Mejora de texturas por material, vetas, fisuras y facetas.
 
 ## [0.1.0] - Versión inicial
 - Generación de Islas Celestiales e Islas Dracónicas.
