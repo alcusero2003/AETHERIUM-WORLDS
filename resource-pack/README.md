@@ -16,6 +16,7 @@ Paquete visual para los mundos Celestial y Dracónico. Las texturas se generan d
 ## Integración técnica
 - Los bloques del servidor usan Note Block como bloque portador y estados reservados para seleccionar sus modelos.
 - Los objetos usan Custom Model Data del 1001 al 1015.
+- En Minecraft 1.21.4, los materiales (2001–2008) y las 20 herramientas (3001–3020) usan definiciones modernas en `assets/minecraft/items/` con `range_dispatch`; no dependen únicamente de los antiguos `overrides`.
 - Los Note Blocks normales mantienen su representación vanilla.
 - El plugin Paper 0.6.0 administra la identidad, colocación, drops y efectos de interacción.
 - El mod cliente AETHERIUM-VISUALS 0.4.0 agrega partículas ambientales y efectos de fluidos sincronizados por mundo.
