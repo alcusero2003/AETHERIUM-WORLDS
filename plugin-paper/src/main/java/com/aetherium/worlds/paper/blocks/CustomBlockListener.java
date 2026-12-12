@@ -21,18 +21,17 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public final class CustomBlockListener implements Listener {
     private final AetheriumBlockRegistry registry;
+    private final AetheriumMaterialRegistry materials;
 
-    public CustomBlockListener(AetheriumBlockRegistry registry) {
+    public CustomBlockListener(AetheriumBlockRegistry registry, AetheriumMaterialRegistry materials) {
         this.registry = registry;
+        this.materials = materials;
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent event) {
         AetheriumBlockType type = registry.typeFromItem(event.getItemInHand());
         if (type == null) return;
-
-        // Replace the predicted vanilla Note Block state immediately in the
-        // same placement event, without physics. Paper remains authoritative.
         registry.place(event.getBlockPlaced(), type);
     }
 
@@ -42,34 +41,31 @@ public final class CustomBlockListener implements Listener {
         AetheriumBlockType type = registry.typeFromBlock(block);
         if (type == null) return;
 
+        ItemStack tool = event.getPlayer().getInventory().getItemInMainHand();
+        if (type.dropsResource() && !type.canHarvestWith(tool.getType())) {
+            event.setCancelled(true);
+            event.getPlayer().sendMessage("§cEsta mena es demasiado resistente. Necesitas un pico de netherite.");
+            return;
+        }
+
         registry.removeLampLight(block, type);
         event.setDropItems(false);
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            ItemStack tool = event.getPlayer().getInventory().getItemInMainHand();
-            if (!type.canHarvestWith(tool.getType())) {
-                return;
-            }
-            boolean silkTouch = tool.containsEnchantment(org.bukkit.enchantments.Enchantment.SILK_TOUCH);
-            ItemStack drop;
+        if (event.getPlayer().getGameMode() == GameMode.CREATIVE) return;
 
-            if (type.dropsResource() && !silkTouch) {
-                int amount = 1;
-                int fortune = tool.getEnchantmentLevel(org.bukkit.enchantments.Enchantment.FORTUNE);
-                if (type.supportsFortune() && fortune > 0) {
-                    amount += Math.max(0, ThreadLocalRandom.current().nextInt(fortune + 2) - 1);
-                }
-                drop = new ItemStack(type.drop(), amount);
-            } else {
-                drop = registry.createItem(type);
+        boolean silkTouch = tool.containsEnchantment(org.bukkit.enchantments.Enchantment.SILK_TOUCH);
+        if (type.dropsResource() && !silkTouch) {
+            int amount = 1;
+            int fortune = tool.getEnchantmentLevel(org.bukkit.enchantments.Enchantment.FORTUNE);
+            if (type.supportsFortune() && fortune > 0) {
+                amount += Math.max(0, ThreadLocalRandom.current().nextInt(fortune + 2) - 1);
             }
-            block.getWorld().dropItemNaturally(block.getLocation(), drop);
+            block.getWorld().dropItemNaturally(block.getLocation(),
+                    materials.createRaw(type.material(), amount));
+        } else {
+            block.getWorld().dropItemNaturally(block.getLocation(), registry.createItem(type));
         }
     }
 
-    // Do not swallow normal block placement on top of AETHERIUM blocks or
-    // Note Blocks. Only suppress the tuning interaction when the held item
-    // is not itself a block. This was previously cancelling every right click
-    // on every Note Block in AETHERIUM worlds, including valid placements.
     @EventHandler(ignoreCancelled = true)
     public void onInteract(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
@@ -90,30 +86,22 @@ public final class CustomBlockListener implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onNotePlay(NotePlayEvent event) {
-        if (registry.typeFromBlock(event.getBlock()) != null) {
-            event.setCancelled(true);
-        }
+        if (registry.typeFromBlock(event.getBlock()) != null) event.setCancelled(true);
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onPhysics(BlockPhysicsEvent event) {
-        if (registry.typeFromBlock(event.getBlock()) != null) {
-            event.setCancelled(true);
-        }
+        if (registry.typeFromBlock(event.getBlock()) != null) event.setCancelled(true);
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onPistonExtend(BlockPistonExtendEvent event) {
-        if (event.getBlocks().stream().anyMatch(block -> registry.typeFromBlock(block) != null)) {
-            event.setCancelled(true);
-        }
+        if (event.getBlocks().stream().anyMatch(block -> registry.typeFromBlock(block) != null)) event.setCancelled(true);
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onPistonRetract(BlockPistonRetractEvent event) {
-        if (event.getBlocks().stream().anyMatch(block -> registry.typeFromBlock(block) != null)) {
-            event.setCancelled(true);
-        }
+        if (event.getBlocks().stream().anyMatch(block -> registry.typeFromBlock(block) != null)) event.setCancelled(true);
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -128,8 +116,6 @@ public final class CustomBlockListener implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onBurn(BlockBurnEvent event) {
-        if (registry.typeFromBlock(event.getBlock()) != null) {
-            event.setCancelled(true);
-        }
+        if (registry.typeFromBlock(event.getBlock()) != null) event.setCancelled(true);
     }
 }
