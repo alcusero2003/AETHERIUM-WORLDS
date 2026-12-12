@@ -140,6 +140,30 @@
     },
     "instrument=pling,note=23,powered=true": {
       "model": "aetherium:block/draconic_ember_brazier"
+    },
+    "instrument=harp,note=24,powered=false": {
+      "model": "aetherium:block/celestial_nimbus_log"
+    },
+    "instrument=harp,note=24,powered=true": {
+      "model": "aetherium:block/celestial_nimbus_log"
+    },
+    "instrument=harp,note=23,powered=false": {
+      "model": "aetherium:block/celestial_nimbus_leaves"
+    },
+    "instrument=harp,note=23,powered=true": {
+      "model": "aetherium:block/celestial_nimbus_leaves"
+    },
+    "instrument=bass_drum,note=24,powered=false": {
+      "model": "aetherium:block/draconic_emberwood_log"
+    },
+    "instrument=bass_drum,note=24,powered=true": {
+      "model": "aetherium:block/draconic_emberwood_log"
+    },
+    "instrument=bass_drum,note=23,powered=false": {
+      "model": "aetherium:block/draconic_emberwood_leaves"
+    },
+    "instrument=bass_drum,note=23,powered=true": {
+      "model": "aetherium:block/draconic_emberwood_leaves"
     }
   }
 }
