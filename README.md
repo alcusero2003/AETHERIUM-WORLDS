@@ -1,6 +1,6 @@
 # AETHERIUM-WORLDS
 
-**Versiones actuales:** Paper plugin `0.7.0` · Resource pack `0.4.1` · Cliente Fabric `AETHERIUM-VISUALS 0.4.0` · Minecraft Java 1.21.4
+**Versiones actuales:** Paper plugin `0.8.0` · Resource pack `0.4.1` · Cliente Fabric `AETHERIUM-VISUALS 0.4.0` · Minecraft Java 1.21.4
 
 Repositorio de mundos flotantes, bloques, minerales, herramientas, decoraciones y recursos visuales de AETHERIUM.
 
@@ -28,20 +28,31 @@ Las herramientas usan ítems netherite como soporte técnico, con PDC, encantami
 - Antorcha Cabeza de Dragón: cabeza mural con cuernos y ojos.
 - Lámpara Corazón Dracónico: núcleo con silueta de corazón.
 
-## Viajes y comandos de mundos
-Los mundos se cargan automáticamente desde sus carpetas guardadas. Solo se generan la primera vez que se accede a ellos; volver a entrar no regenera ni borra el terreno y conserva el punto de aparición guardado.
+## Viajes y spawns de mundos
+Los mundos se cargan automáticamente desde sus carpetas guardadas. Solo se generan la primera vez que se accede a ellos; volver a entrar no regenera ni borra el terreno.
 
 | Comando | Función |
 |---|---|
-| `/aw celestial` | Viajar al mundo Celestial |
-| `/aw draconic` | Viajar al mundo Dracónico |
+| `/aw celestial` | Viajar al lobby Celestial |
+| `/aw draconic` | Viajar al lobby Dracónico |
 | `/aw tp celestial` | Teletransportarse al Celestial |
 | `/aw tp draconic` | Teletransportarse al Dracónico |
+| `/aw setspawn` | Fijar el lobby del mundo en el que estás |
+| `/aw setspawn celestial` | Fijar el lobby Celestial (debes estar allí) |
+| `/aw setspawn draconic` | Fijar el lobby Dracónico (debes estar allí) |
 | `/aetheriumworld create celestial` | Cargar o crear el Celestial (administradores) |
 | `/aetheriumworld create draconic` | Cargar o crear el Dracónico (administradores) |
 | `/aw help` | Ver ayuda |
 
-El alias corto `/aw` equivale a `/aetheriumworld`. El permiso `aetherium.worlds.teleport` está habilitado por defecto para jugadores. La creación administrativa requiere `aetherium.worlds.admin` (OP por defecto).
+### Cómo establecer los lobbies
+1. Entra al mundo correspondiente con `/aw celestial` o `/aw draconic`.
+2. Construye el lobby y colócate exactamente donde quieres que aparezcan los jugadores, mirando hacia la dirección deseada.
+3. Ejecuta `/aw setspawn` (o indica el mundo después del comando).
+4. El punto queda guardado en `plugins/AETHERIUM-WORLDS/config.yml`, incluyendo posición y orientación.
+
+Desde entonces, los comandos de viaje llevan directamente al lobby guardado. Además, si un jugador entra por primera vez a uno de esos mundos mediante otro portal o teletransporte, el plugin lo envía a su lobby y registra esa primera visita en los datos persistentes del jugador. Esa primera visita se registra por mundo y no se repite al volver a entrar.
+
+El alias corto `/aw` equivale a `/aetheriumworld`. El permiso `aetherium.worlds.teleport` está habilitado por defecto para jugadores. La creación y configuración de lobbies requiere `aetherium.worlds.admin` (OP por defecto).
 
 Otros comandos administrativos:
 - `/aetheriumtool give draconita espada`
@@ -59,7 +70,7 @@ El plugin Paper registra el canal `aetherium:world_theme` y envía un byte al cl
 
 El mod cliente `AETHERIUM-VISUALS 0.4.0` recibe ese mensaje y limita cada efecto a su mundo correspondiente. Las teclas `V` y `B` permiten desactivar o reactivar manualmente cada efecto. El mod reutiliza las texturas vanilla y no requiere shaders ni GeckoLib.
 
-**Instalación:** colocar `plugin-paper-0.7.0.jar` en `plugins/` del servidor Paper 1.21.4 y `aetherium-visuals-0.4.0.jar` en `mods/` del cliente Fabric 1.21.4, junto con Fabric API 0.119.2+1.21.4. Instalar también el resource pack `0.4.1` para los modelos y texturas personalizados.
+**Instalación:** colocar `plugin-paper-0.8.0.jar` en `plugins/` del servidor Paper 1.21.4 y `aetherium-visuals-0.4.0.jar` en `mods/` del cliente Fabric 1.21.4, junto con Fabric API 0.119.2+1.21.4. Instalar también el resource pack `0.4.1` para los modelos y texturas personalizados.
 
 ## Compilación
 - Paper: workflow **Build AETHERIUM-WORLDS** con Java 21.
