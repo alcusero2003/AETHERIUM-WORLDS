@@ -1,4 +1,4 @@
-# AETHERIUM-WORLDS Resource Pack
+# AETHERIUM-WORLDS Resource Pack\n\n**Versión del paquete: 0.1.1**
 
 Paquete visual para Minecraft Java 1.21.4 (pack format 46).
 
