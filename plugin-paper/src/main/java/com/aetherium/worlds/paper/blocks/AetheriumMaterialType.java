@@ -31,7 +31,7 @@ public enum AetheriumMaterialType {
     }
 
     public String id() { return id; }
-    public String name() { return name; }
+    public String displayName() { return name; }
     public String rawName() { return rawName; }
     public String ingotName() { return ingotName; }
     public ChatColor color() { return color; }
