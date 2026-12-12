@@ -22,7 +22,7 @@ public enum AetheriumBlockType {
     DRACONIC_LANTERN("draconic_lantern", "Farol del Dragón Ancestral", ChatColor.GOLD, Instrument.SNARE_DRUM, 13, null),
     DRACONIC_WALL_LAMP("draconic_wall_lamp", "Antorcha Cabeza de Dragón", ChatColor.RED, Instrument.STICKS, 14, null),
     DRACONIC_HEART_LAMP("draconic_heart_lamp", "Lámpara Corazón Dracónico", ChatColor.DARK_RED, Instrument.BIT, 15, null),
-    CELESTIAL_MARBLE_BRICKS("celestial_marble_bricks", "Ladrillos de Mármol Celestial", ChatColor.AQUA, Instrument.HARP, 16, null),
+    CELESTIAL_MARBLE_BRICKS("celestial_marble_bricks", "Ladrillos de Mármol Celestial", ChatColor.AQUA, Instrument.PIANO, 16, null),
     CELESTIAL_RUNIC_PILLAR("celestial_runic_pillar", "Pilar Rúnico Celestial", ChatColor.AQUA, Instrument.GUITAR, 17, null),
     CELESTIAL_JADE_PEDESTAL("celestial_jade_pedestal", "Pedestal de Jade Celestial", ChatColor.AQUA, Instrument.BELL, 18, null),
     CELESTIAL_SKY_LANTERN("celestial_sky_lantern", "Farol de los Cielos", ChatColor.AQUA, Instrument.FLUTE, 19, null),
