@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minecraft:item/netherite_shovel"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 3003
+      },
+      "model": "aetherium:item/tool_auralita_shovel"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3008
+      },
+      "model": "aetherium:item/tool_nebularis_shovel"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3013
+      },
+      "model": "aetherium:item/tool_vulkarita_shovel"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3018
+      },
+      "model": "aetherium:item/tool_draconita_shovel"
+    }
+  ]
+}
