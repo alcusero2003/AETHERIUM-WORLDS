@@ -49,10 +49,19 @@ public enum AetheriumBlockType {
     public AetheriumMaterialType material() { return material; }
 
     public BlockData carrierData() {
+        return carrierData(false);
+    }
+
+    /**
+     * The Note Block powered state is reserved as a visual orientation bit:
+     * false = mounted on a floor; true = suspended from the block above.
+     * The server still owns placement and block identity.
+     */
+    public BlockData carrierData(boolean hanging) {
         NoteBlock data = (NoteBlock) Bukkit.createBlockData(org.bukkit.Material.NOTE_BLOCK);
         data.setInstrument(instrument);
         data.setNote(new org.bukkit.Note(note));
-        data.setPowered(false);
+        data.setPowered(hanging);
         return data;
     }
 
