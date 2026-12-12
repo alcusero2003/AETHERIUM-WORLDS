@@ -1,4 +1,4 @@
-# AETHERIUM-WORLDS
+# AETHERIUM-WORLDS\n\n**Versión actual: 0.1.1** · Minecraft Java 1.21.4 · Paper + resource pack\n\nConsulta [CHANGELOG.md](CHANGELOG.md) para ver cambios y [VERSION](VERSION) para identificar la versión instalada.
 
 Repositorio central de los dos mundos flotantes de AETHERIUM: generadores, bloques, minerales, cuevas, decoraciones y recursos visuales.
 
