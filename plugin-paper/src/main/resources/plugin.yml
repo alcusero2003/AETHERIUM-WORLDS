@@ -12,7 +12,7 @@ commands:
   aetheriumworld:
     description: Viaja y administra los mundos de AETHERIUM.
     aliases: [aw]
-    usage: /aw <celestial|draconic|tp|create>
+    usage: /aw <celestial|draconic|tp|setspawn|create>
   aetheriumtool:
     description: Entrega herramientas AETHERIUM para pruebas.
     usage: /aetheriumtool give <material> <pico|hacha|pala|azada|espada>
@@ -22,5 +22,5 @@ permissions:
     description: Permite viajar a los mundos Celestial y Dracónico.
     default: true
   aetherium.worlds.admin:
-    description: Permite crear y administrar los mundos AETHERIUM.
+    description: Permite crear mundos y administrar los spawns AETHERIUM.
     default: op
