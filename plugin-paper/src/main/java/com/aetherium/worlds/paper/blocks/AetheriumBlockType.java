@@ -21,7 +21,15 @@ public enum AetheriumBlockType {
     DRACONIC_DEPTHSTONE("draconic_depthstone", "Piedra Abisal Dracónica", ChatColor.DARK_RED, Instrument.GUITAR, 12, null),
     DRACONIC_LANTERN("draconic_lantern", "Farol del Dragón Ancestral", ChatColor.GOLD, Instrument.SNARE_DRUM, 13, null),
     DRACONIC_WALL_LAMP("draconic_wall_lamp", "Antorcha Cabeza de Dragón", ChatColor.RED, Instrument.STICKS, 14, null),
-    DRACONIC_HEART_LAMP("draconic_heart_lamp", "Lámpara Corazón Dracónico", ChatColor.DARK_RED, Instrument.BIT, 15, null);
+    DRACONIC_HEART_LAMP("draconic_heart_lamp", "Lámpara Corazón Dracónico", ChatColor.DARK_RED, Instrument.BIT, 15, null),
+    CELESTIAL_MARBLE_BRICKS("celestial_marble_bricks", "Ladrillos de Mármol Celestial", ChatColor.AQUA, Instrument.HARP, 16, null),
+    CELESTIAL_RUNIC_PILLAR("celestial_runic_pillar", "Pilar Rúnico Celestial", ChatColor.AQUA, Instrument.GUITAR, 17, null),
+    CELESTIAL_JADE_PEDESTAL("celestial_jade_pedestal", "Pedestal de Jade Celestial", ChatColor.AQUA, Instrument.BELL, 18, null),
+    CELESTIAL_SKY_LANTERN("celestial_sky_lantern", "Farol de los Cielos", ChatColor.AQUA, Instrument.FLUTE, 19, null),
+    DRACONIC_BASALT_BRICKS("draconic_basalt_bricks", "Ladrillos de Basalto Dracónico", ChatColor.GOLD, Instrument.DIDGERIDOO, 20, null),
+    DRACONIC_OBSIDIAN_TILES("draconic_obsidian_tiles", "Losas de Obsidiana Dracónica", ChatColor.GOLD, Instrument.BASS_DRUM, 21, null),
+    DRACONIC_SCALE_PILLAR("draconic_scale_pillar", "Pilar de Escamas Dracónicas", ChatColor.GOLD, Instrument.COW_BELL, 22, null),
+    DRACONIC_EMBER_BRAZIER("draconic_ember_brazier", "Brasero de Brasas Dracónicas", ChatColor.GOLD, Instrument.PLING, 23, null);
 
     private final String id;
     private final String displayName;
