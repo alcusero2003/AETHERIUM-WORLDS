@@ -2,7 +2,7 @@ name: AETHERIUM-WORLDS
 version: ${version}
 main: com.aetherium.worlds.paper.AetheriumWorldsPlugin
 api-version: '1.21'
-description: Mundos flotantes, bloques, minerales y decoraciones de AETHERIUM.
+description: Mundos flotantes, minerales originales fundibles y decoraciones dracónicas de AETHERIUM.
 author: AETHERIUM
 commands:
   aetheriumblock:
