@@ -36,13 +36,13 @@ public final class AetheriumBlockRegistry {
         return id == null ? null : AetheriumBlockType.byId(id);
     }
 
-    public void place(Block block, AetheriumBlockType type) {
-        block.setBlockData(type.carrierData(), false);
+    public void place(Block block, AetheriumBlockType type, boolean hanging) {
+        block.setBlockData(type.carrierData(hanging), false);
         if (!type.isLamp()) return;
 
-        // Never replace an existing light or another block. The helper is only
-        // created in an empty space, so removing it cannot erase a pre-existing light.
-        Block lightBlock = block.getRelative(0, 1, 0);
+        // A floor lamp illuminates the cell above; a hanging lamp illuminates
+        // the cell below. Never overwrite an existing block or light source.
+        Block lightBlock = lampLightBlock(block, hanging);
         if (lightBlock.getType() != Material.AIR) return;
 
         Light light = (Light) org.bukkit.Bukkit.createBlockData(Material.LIGHT);
@@ -50,12 +50,22 @@ public final class AetheriumBlockRegistry {
         lightBlock.setBlockData(light, false);
     }
 
+    public void place(Block block, AetheriumBlockType type) {
+        place(block, type, false);
+    }
+
     public void removeLampLight(Block block, AetheriumBlockType type) {
         if (!type.isLamp()) return;
-        Block lightBlock = block.getRelative(0, 1, 0);
+        boolean hanging = block.getBlockData() instanceof org.bukkit.block.data.type.NoteBlock note
+                && note.isPowered();
+        Block lightBlock = lampLightBlock(block, hanging);
         if (lightBlock.getBlockData() instanceof Light light && light.getLevel() == 14) {
             lightBlock.setType(Material.AIR, false);
         }
+    }
+
+    private Block lampLightBlock(Block block, boolean hanging) {
+        return block.getRelative(0, hanging ? -1 : 1, 0);
     }
 
     public AetheriumBlockType typeFromBlock(Block block) {
