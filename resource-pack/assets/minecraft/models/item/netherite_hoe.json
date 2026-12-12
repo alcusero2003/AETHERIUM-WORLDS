@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minecraft:item/netherite_hoe"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 3004
+      },
+      "model": "aetherium:item/tool_auralita_hoe"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3009
+      },
+      "model": "aetherium:item/tool_nebularis_hoe"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3014
+      },
+      "model": "aetherium:item/tool_vulkarita_hoe"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3019
+      },
+      "model": "aetherium:item/tool_draconita_hoe"
+    }
+  ]
+}
