@@ -4,7 +4,7 @@ plugins {
 
 allprojects {
     group = 'com.aetherium.worlds'
-    version = '0.1.1'
+    version = rootProject.file('plugin-paper/VERSION').text.trim()
     repositories {
         mavenCentral()
         maven {
