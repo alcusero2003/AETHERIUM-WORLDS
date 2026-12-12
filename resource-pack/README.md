@@ -14,6 +14,7 @@ Paquete visual para los mundos Celestial y Dracónico. Las texturas se generan d
 - Texturas de minerales en bruto, lingotes y herramientas AETHERIUM.
 - Ocho nuevos bloques/objetos decorativos: mármol, pilar rúnico, pedestal de jade y farol celestial; ladrillos de basalto, losas de obsidiana, pilar de escamas y brasero dracónico.
 - Modelos 3D de pilares, pedestales, faroles y braseros; texturas deterministas de 32×32.
+- Dos especies de árboles con geometrías independientes: Árbol Nimbo (tronco y copa nubosa) y Árbol Brasaférrea (tronco retorcido y follaje espinoso).
 
 ## Integración técnica
 - Los bloques del servidor usan Note Block como bloque portador. En las lámparas, `powered=false` selecciona el modelo apoyado y `powered=true` el modelo colgante; el plugin decide el estado según la cara de colocación.
