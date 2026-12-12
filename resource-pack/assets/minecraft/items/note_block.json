@@ -164,6 +164,34 @@
           "type": "minecraft:model",
           "model": "aetherium:block/draconic_ember_brazier"
         }
+      },
+      {
+        "threshold": 1024,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/celestial_nimbus_log"
+        }
+      },
+      {
+        "threshold": 1025,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/celestial_nimbus_leaves"
+        }
+      },
+      {
+        "threshold": 1026,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/draconic_emberwood_log"
+        }
+      },
+      {
+        "threshold": 1027,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/draconic_emberwood_leaves"
+        }
       }
     ],
     "fallback": {
