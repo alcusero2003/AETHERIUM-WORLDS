@@ -1,5 +1,12 @@
 # Changelog — AETHERIUM-WORLDS
 
+## 0.8.1 — Paper plugin / 0.4.2 — Resource pack
+- Las tres lámparas dracónicas ahora se colocan normalmente sobre superficies y se suspenden al hacer clic en la cara inferior de un bloque sólido.
+- Se agregaron modelos colgantes independientes y una textura pixel-art de cadena metálica.
+- La luz auxiliar se coloca debajo de las lámparas suspendidas y encima de las apoyadas, y se retira al romperlas.
+- Se conserva el mismo objeto de inventario: la orientación se determina al colocarlo.
+
+
 ## 0.8.0 — Paper plugin
 - Añadido `/aw setspawn [celestial|draconic]` para fijar los lobbies desde la ubicación y orientación actuales del administrador.
 - Las posiciones de lobby se guardan en config.yml y persisten tras reinicios.

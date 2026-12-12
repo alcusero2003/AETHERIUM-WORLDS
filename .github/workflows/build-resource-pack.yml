@@ -7,6 +7,11 @@ on:
       - "resource-pack/**"
       - "tools/generate_textures.py"
       - ".github/workflows/build-resource-pack.yml"
+  pull_request:
+    paths:
+      - "resource-pack/**"
+      - "tools/generate_textures.py"
+      - ".github/workflows/build-resource-pack.yml"
   workflow_dispatch:
 
 jobs:

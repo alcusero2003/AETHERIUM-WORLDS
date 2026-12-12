@@ -1,6 +1,6 @@
 # AETHERIUM-WORLDS
 
-**Versiones actuales:** Paper plugin `0.8.0` · Resource pack `0.4.1` · Cliente Fabric `AETHERIUM-VISUALS 0.4.0` · Minecraft Java 1.21.4
+**Versiones actuales:** Paper plugin `0.8.1` · Resource pack `0.4.2` · Cliente Fabric `AETHERIUM-VISUALS 0.4.0` · Minecraft Java 1.21.4
 
 Repositorio de mundos flotantes, bloques, minerales, herramientas, decoraciones y recursos visuales de AETHERIUM.
 
@@ -27,6 +27,8 @@ Las herramientas usan ítems netherite como soporte técnico, con PDC, encantami
 - Farol del Dragón Ancestral: farol enjaulado con núcleo luminoso.
 - Antorcha Cabeza de Dragón: cabeza mural con cuernos y ojos.
 - Lámpara Corazón Dracónico: núcleo con silueta de corazón.
+- Las tres lámparas se pueden colocar sobre el suelo o colgar desde la cara inferior de un bloque sólido; conservan el mismo objeto y cambian de modelo automáticamente.
+- Las lámparas suspendidas tienen cadenas propias y colocan la luz auxiliar debajo del modelo.
 
 ## Viajes y spawns de mundos
 Los mundos se cargan automáticamente desde sus carpetas guardadas. Solo se generan la primera vez que se accede a ellos; volver a entrar no regenera ni borra el terreno.
@@ -70,7 +72,7 @@ El plugin Paper registra el canal `aetherium:world_theme` y envía un byte al cl
 
 El mod cliente `AETHERIUM-VISUALS 0.4.0` recibe ese mensaje y limita cada efecto a su mundo correspondiente. Las teclas `V` y `B` permiten desactivar o reactivar manualmente cada efecto. El mod reutiliza las texturas vanilla y no requiere shaders ni GeckoLib.
 
-**Instalación:** colocar `plugin-paper-0.8.0.jar` en `plugins/` del servidor Paper 1.21.4 y `aetherium-visuals-0.4.0.jar` en `mods/` del cliente Fabric 1.21.4, junto con Fabric API 0.119.2+1.21.4. Instalar también el resource pack `0.4.1` para los modelos y texturas personalizados.
+**Instalación:** colocar `plugin-paper-0.8.1.jar` en `plugins/` del servidor Paper 1.21.4 y `aetherium-visuals-0.4.0.jar` en `mods/` del cliente Fabric 1.21.4, junto con Fabric API 0.119.2+1.21.4. Instalar también el resource pack `0.4.2` para los modelos y texturas personalizados.
 
 ## Compilación
 - Paper: workflow **Build AETHERIUM-WORLDS** con Java 21.

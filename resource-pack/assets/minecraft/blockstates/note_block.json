@@ -85,13 +85,13 @@
       "model": "aetherium:block/draconic_depthstone"
     },
     "instrument=snare,note=13,powered=true": {
-      "model": "aetherium:block/draconic_lantern"
+      "model": "aetherium:block/draconic_lantern_hanging"
     },
     "instrument=sticks,note=14,powered=true": {
-      "model": "aetherium:block/draconic_wall_lamp"
+      "model": "aetherium:block/draconic_wall_lamp_hanging"
     },
     "instrument=bit,note=15,powered=true": {
-      "model": "aetherium:block/draconic_heart_lamp"
+      "model": "aetherium:block/draconic_heart_lamp_hanging"
     }
   }
 }
