@@ -42,7 +42,7 @@ public final class CustomBlockListener implements Listener {
         if (type == null) return;
 
         ItemStack tool = event.getPlayer().getInventory().getItemInMainHand();
-        if (type.dropsResource() && !type.canHarvestWith(tool.getType())) {
+        if (event.getPlayer().getGameMode() != GameMode.CREATIVE\n                && type.dropsResource() && !type.canHarvestWith(tool.getType())) {
             event.setCancelled(true);
             event.getPlayer().sendMessage("§cEsta mena es demasiado resistente. Necesitas un pico de netherite.");
             return;
