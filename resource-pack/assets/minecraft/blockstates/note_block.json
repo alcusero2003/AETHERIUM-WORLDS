@@ -92,6 +92,54 @@
     },
     "instrument=bit,note=15,powered=true": {
       "model": "aetherium:block/draconic_heart_lamp_hanging"
+    },
+    "instrument=harp,note=16,powered=false": {
+      "model": "aetherium:block/celestial_marble_bricks"
+    },
+    "instrument=harp,note=16,powered=true": {
+      "model": "aetherium:block/celestial_marble_bricks"
+    },
+    "instrument=guitar,note=17,powered=false": {
+      "model": "aetherium:block/celestial_runic_pillar"
+    },
+    "instrument=guitar,note=17,powered=true": {
+      "model": "aetherium:block/celestial_runic_pillar"
+    },
+    "instrument=bell,note=18,powered=false": {
+      "model": "aetherium:block/celestial_jade_pedestal"
+    },
+    "instrument=bell,note=18,powered=true": {
+      "model": "aetherium:block/celestial_jade_pedestal"
+    },
+    "instrument=flute,note=19,powered=false": {
+      "model": "aetherium:block/celestial_sky_lantern"
+    },
+    "instrument=flute,note=19,powered=true": {
+      "model": "aetherium:block/celestial_sky_lantern"
+    },
+    "instrument=didgeridoo,note=20,powered=false": {
+      "model": "aetherium:block/draconic_basalt_bricks"
+    },
+    "instrument=didgeridoo,note=20,powered=true": {
+      "model": "aetherium:block/draconic_basalt_bricks"
+    },
+    "instrument=bass_drum,note=21,powered=false": {
+      "model": "aetherium:block/draconic_obsidian_tiles"
+    },
+    "instrument=bass_drum,note=21,powered=true": {
+      "model": "aetherium:block/draconic_obsidian_tiles"
+    },
+    "instrument=cow_bell,note=22,powered=false": {
+      "model": "aetherium:block/draconic_scale_pillar"
+    },
+    "instrument=cow_bell,note=22,powered=true": {
+      "model": "aetherium:block/draconic_scale_pillar"
+    },
+    "instrument=pling,note=23,powered=false": {
+      "model": "aetherium:block/draconic_ember_brazier"
+    },
+    "instrument=pling,note=23,powered=true": {
+      "model": "aetherium:block/draconic_ember_brazier"
     }
   }
 }
