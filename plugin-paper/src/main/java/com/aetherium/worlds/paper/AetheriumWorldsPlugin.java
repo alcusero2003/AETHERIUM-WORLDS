@@ -6,6 +6,7 @@ import com.aetherium.worlds.paper.blocks.CustomBlockListener;
 import com.aetherium.worlds.paper.command.BlockCommand;
 import com.aetherium.worlds.paper.command.WorldCommand;
 import com.aetherium.worlds.paper.generation.CelestialWaterHealingTask;
+import com.aetherium.worlds.paper.network.WorldVisualChannel;
 import com.aetherium.worlds.paper.command.ToolCommand;
 import com.aetherium.worlds.paper.tools.AetheriumToolRegistry;
 import org.bukkit.command.PluginCommand;
@@ -15,12 +16,14 @@ public final class AetheriumWorldsPlugin extends JavaPlugin {
     private AetheriumBlockRegistry blockRegistry;
     private AetheriumMaterialRegistry materialRegistry;
     private AetheriumToolRegistry toolRegistry;
+    private WorldVisualChannel worldVisualChannel;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
 
         new CelestialWaterHealingTask(this).runTaskTimer(this, 20L, 20L);
+        worldVisualChannel = new WorldVisualChannel(this);
 
         blockRegistry = new AetheriumBlockRegistry(this);
         materialRegistry = new AetheriumMaterialRegistry(this);
@@ -62,6 +65,9 @@ public final class AetheriumWorldsPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (worldVisualChannel != null) {
+            worldVisualChannel.unregister();
+        }
         getLogger().info("AETHERIUM-WORLDS detenido.");
     }
 }
