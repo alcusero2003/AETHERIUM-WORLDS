@@ -58,8 +58,21 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
             return teleportToTheme(sender, theme);
         }
 
-        if (action.equals("setspawn")) {
+        if (action.equals("setspawn") || action.equals("setlobby")) {
             return setSpawn(sender, args);
+        }
+
+        if (action.equals("lobby") || action.equals("spawn")) {
+            if (args.length != 2) {
+                sender.sendMessage("§eUso: /aw " + action + " celestial|draconic");
+                return true;
+            }
+            WorldTheme theme = WorldTheme.fromId(args[1]);
+            if (theme == null) {
+                sender.sendMessage("§cMundo desconocido. Opciones: celestial, draconic.");
+                return true;
+            }
+            return teleportToTheme(sender, theme);
         }
 
         if (action.equals("create")) {
@@ -107,7 +120,7 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
             return true;
         }
         if (args.length > 2) {
-            sender.sendMessage("§eUso: /aw setspawn [celestial|draconic]");
+            sender.sendMessage("§eUso: /aw setlobby|setspawn [celestial|draconic]");
             return true;
         }
 
@@ -119,7 +132,7 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
         }
 
         if (theme == null) {
-            sender.sendMessage("§cIndica el mundo: /aw setspawn celestial|draconic, o ejecuta /aw setspawn estando dentro de ese mundo.");
+            sender.sendMessage("§cIndica el mundo: /aw setlobby celestial|draconic, o ejecuta /aw setlobby dentro de ese mundo.");
             return true;
         }
 
@@ -225,7 +238,9 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage("§e/aw draconic §7- Viajar al lobby Dracónico");
         sender.sendMessage("§e/aw tp <mundo> §7- Teletransporte explícito");
         if (sender.hasPermission(ADMIN_PERMISSION)) {
-            sender.sendMessage("§e/aw setspawn [mundo] §7- Establecer el lobby");
+            sender.sendMessage("§e/aw setlobby [mundo] §7- Establecer lobby y spawn");
+            sender.sendMessage("§e/aw lobby <mundo> §7- Viajar al lobby configurado");
+            sender.sendMessage("§e/aw spawn <mundo> §7- Viajar al spawn configurado");
             sender.sendMessage("§e/aetheriumworld create <mundo> §7- Cargar o crear un mundo");
         }
     }
@@ -235,9 +250,9 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
                                       String alias, String[] args) {
         List<String> candidates = new ArrayList<>();
         if (args.length == 1) {
-            candidates.addAll(List.of("tp", "teleport", "celestial", "draconic", "help"));
+            candidates.addAll(List.of("tp", "teleport", "lobby", "spawn", "celestial", "draconic", "help"));
             if (sender.hasPermission(ADMIN_PERMISSION)) {
-                candidates.addAll(List.of("create", "setspawn"));
+                candidates.addAll(List.of("create", "setspawn", "setlobby"));
             }
             return StringUtil.copyPartialMatches(args[0], candidates, new ArrayList<>());
         }
@@ -246,7 +261,8 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
                 || args[0].equalsIgnoreCase("go") || args[0].equalsIgnoreCase("ir")
                 || (args[0].equalsIgnoreCase("create")
                 && sender.hasPermission(ADMIN_PERMISSION))
-                || (args[0].equalsIgnoreCase("setspawn")
+                || args[0].equalsIgnoreCase("lobby") || args[0].equalsIgnoreCase("spawn")
+                || ((args[0].equalsIgnoreCase("setspawn") || args[0].equalsIgnoreCase("setlobby"))
                 && sender.hasPermission(ADMIN_PERMISSION)))) {
             candidates.addAll(List.of("celestial", "draconic"));
             return StringUtil.copyPartialMatches(args[1], candidates, new ArrayList<>());
