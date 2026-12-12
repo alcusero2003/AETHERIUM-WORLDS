@@ -40,10 +40,10 @@ public final class AetheriumToolRegistry {
         lore.add("§8Fabricada con 4 lingotes de " + type.material().displayName());
         meta.setLore(lore);
         meta.getPersistentDataContainer().set(toolIdKey, PersistentDataType.STRING, type.id());
-        addEnchant(meta, Enchantment.DURABILITY, type.unbreaking());
-        addEnchant(meta, Enchantment.DIG_SPEED, type.efficiency());
-        addEnchant(meta, Enchantment.LOOT_BONUS_BLOCKS, type.fortune());
-        addEnchant(meta, Enchantment.DAMAGE_ALL, type.sharpness());
+        addEnchant(meta, Enchantment.UNBREAKING, type.unbreaking());
+        addEnchant(meta, Enchantment.EFFICIENCY, type.efficiency());
+        addEnchant(meta, Enchantment.FORTUNE, type.fortune());
+        addEnchant(meta, Enchantment.SHARPNESS, type.sharpness());
         addEnchant(meta, Enchantment.FIRE_ASPECT, type.fireAspect());
         item.setItemMeta(meta);
         return item;
