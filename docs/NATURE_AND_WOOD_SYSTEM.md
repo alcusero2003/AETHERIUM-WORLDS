@@ -8,6 +8,21 @@ Los bloques personalizados actuales usan Note Block como bloque portador. Eso pe
 
 La implementación completa debe coordinar el mod Fabric AETHERIUM-VISUALS (bloques registrados, geometría/colisión y renderizado cliente), el plugin Paper (permisos, drops, recetas, persistencia y generación) y el resource pack (texturas/modelos).
 
+## Restricción técnica Paper + Fabric (decisión obligatoria antes de implementar bloques naturales)
+
+El mod AETHERIUM-VISUALS que existe hoy es **solo cliente**. Un mod cliente no puede añadir IDs de bloques al registro de un servidor Paper. Paper tampoco permite registrar bloques nuevos con estados y colisiones nativas mediante su API pública. Por lo tanto, no se debe afirmar que el cliente por sí solo puede crear bloques reales sincronizados con Paper.
+
+Hay dos arquitecturas válidas, con compromisos distintos:
+
+1. **Conservar Paper (recomendado para no romper los plugins actuales):** usar bloques vanilla como portadores cuando sus propiedades físicas sean adecuadas, y entidades visuales/interactivas para decoraciones no sólidas. El plugin debe gestionar identidad, drops, persistencia, colocación y rotura. No se puede prometer comportamiento idéntico al de un bloque nativo para todos los tipos.
+2. **Usar un servidor Fabric modificado:** registrar bloques reales, estados de tronco/hojas, colisiones, recetas y generación como contenido nativo. Esto requiere convertir o reemplazar el servidor Paper y revisar la compatibilidad de los plugins existentes; un mod Fabric de cliente no basta.
+
+No se debe implementar una mezcla que muestre hojas como cubos sólidos, troncos sin orientación o flores con colisión completa y llamarla comportamiento vanilla. Antes de elegir, mantener el generador actual y los bloques existentes intactos.
+
+## Dirección artística obligatoria
+
+Todo el contenido nuevo debe respetar el lenguaje visual de Minecraft: geometría cúbica, siluetas escalonadas, caras planas, texturas pixel-art y proporciones construidas por bloques. Los árboles tendrán troncos cuadrados y copas por capas de bloques; nada de troncos cilíndricos, copas esféricas ni superficies suaves/anime. Las nuevas piezas deben tener siluetas y funciones propias, no ser simples recolores.
+
 ## Árboles y madera
 
 Especies iniciales:
