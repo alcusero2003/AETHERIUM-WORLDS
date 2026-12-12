@@ -23,6 +23,17 @@ jobs:
         run: echo "value=$(tr -d '\\r\\n' < resource-pack/VERSION)" >> "$GITHUB_OUTPUT"
       - name: Generate pixel textures
         run: python tools/generate_textures.py
+      - name: Validate resource-pack JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          files = list(Path("resource-pack").rglob("*.json"))
+          for file in files:
+              with file.open(encoding="utf-8") as handle:
+                  json.load(handle)
+          print(f"Validated {len(files)} JSON files")
+          PY
       - name: Package resource pack
         run: |
           VERSION="${{ steps.version.outputs.value }}"
