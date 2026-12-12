@@ -1,8 +1,12 @@
 # AETHERIUM-WORLDS
 
-**Versiones actuales:** Paper plugin `1.0.0` · Resource pack `0.6.0` · Cliente Fabric `AETHERIUM-VISUALS 0.5.0` · Minecraft Java 1.21.4
+**Versiones actuales:** Paper plugin `1.0.1` · Resource pack `0.6.0` · Cliente Fabric `AETHERIUM-VISUALS 0.5.0` · Minecraft Java 1.21.4
 
 Repositorio de mundos flotantes, bloques, minerales, herramientas, decoraciones y recursos visuales de AETHERIUM.
+
+## Menú de AETHERIUM
+- `/aetherium` envía la señal al mod Fabric AETHERIUM-VISUALS para abrir el menú de cliente.
+- El comando verifica que el cliente haya registrado el canal compatible antes de enviar el mensaje.
 
 ## Mundos y minerales
 - **Islas Celestiales:** Auralita y Nébularis.
