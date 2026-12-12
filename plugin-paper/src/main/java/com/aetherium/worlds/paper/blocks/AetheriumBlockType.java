@@ -88,9 +88,15 @@ public enum AetheriumBlockType {
         return null;
     }
 
+    /** Existing dragon lamps retain their hanging-placement behavior. */
     public boolean isLamp() {
         return this == DRACONIC_LANTERN || this == DRACONIC_WALL_LAMP
                 || this == DRACONIC_HEART_LAMP;
+    }
+
+    /** Decorative light sources also include the new celestial lantern and draconic brazier. */
+    public boolean emitsLight() {
+        return isLamp() || this == CELESTIAL_SKY_LANTERN || this == DRACONIC_EMBER_BRAZIER;
     }
 
     public boolean dropsResource() { return material != null; }
