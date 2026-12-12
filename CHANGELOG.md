@@ -1,23 +1,23 @@
-# Historial de cambios
+# Changelog — AETHERIUM-WORLDS
 
-## [0.1.2] - 2026-12-12
-### Plugin Paper 0.1.2
-- Corregido el bloqueo excesivo de interacciones: ahora se permite colocar bloques sobre Note Blocks y bloques AETHERIUM.
-- La protección contra retuneo sigue activa para los Note Blocks reservados en los mundos AETHERIUM cuando el jugador no está colocando un bloque.
-- El bloque portador se sustituye por su estado AETHERIUM dentro del mismo evento de colocación.
-- El artefacto del plugin incorpora su versión en el nombre.
+## 0.2.0
+- Rediseño de las tres lámparas dracónicas con siluetas 3D más diferenciadas: farol enjaulado, cabeza de dragón mural y corazón suspendido.
+- Nuevos minerales originales: Auralita, Nébularis, Vulkarita y Draconita.
+- Las cuatro menas requieren un pico de netherite; con un pico inferior la rotura se cancela.
+- Las menas sueltan material en bruto propio, no cobre, diamante, oro ni restos ancestrales vanilla.
+- Horno y alto horno funden cada material en su lingote correspondiente.
+- Texturas de menas e ítems rehechas con paletas y siluetas independientes.
+- Se añaden comandos de prueba para entregar minerales en bruto y lingotes.
+- Versiones independientes del plugin Paper y del resource pack: 0.2.0.
 
-### Resource Pack 0.1.2
-- Versión independiente del paquete y nombre de artefacto versionado.
-- Conserva las texturas y modelos de la serie 0.1.1.
+## 0.1.2
+- Corrección de colocación de bloques sobre Note Blocks y bloques AETHERIUM.
+- Versionado separado de plugin y resource pack.
+- Artefactos de compilación con versión en el nombre.
 
-### Nota técnica
-- El cliente vanilla puede mostrar brevemente el modelo provisional del Note Block al predecir una colocación. Paper corrige el estado inmediatamente en el evento; eliminar completamente esa predicción visual requiere un sistema de bloque cliente/mod Fabric.
+## 0.1.1
+- Texturas de terreno y minerales mejoradas.
+- Modelos 3D de cristales celestiales y dracónicos.
 
-## [0.1.1] - 2026-12-12
-- Mejora de texturas por material, vetas, fisuras y facetas.
-
-## [0.1.0] - Versión inicial
-- Generación de Islas Celestiales e Islas Dracónicas.
-- 15 identidades de bloques AETHERIUM y tres lámparas dracónicas.
-- Plugin Paper y resource pack inicial.
+## 0.1.0
+- Primera versión de mundos flotantes, bloques personalizados y resource pack.
