@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "metal": "aetherium:block/draconic_lamp_metal",
+    "gold": "aetherium:block/draconic_lamp_gold",
+    "glow": "aetherium:block/draconic_lamp_glow",
+    "chain": "aetherium:block/draconic_lamp_chain",
+    "particle": "aetherium:block/draconic_lamp_metal"
+  },
+  "elements": [
+    { "from": [7,13,7], "to": [9,16,9], "faces": { "north":{"texture":"#metal"},"south":{"texture":"#metal"},"east":{"texture":"#metal"},"west":{"texture":"#metal"},"up":{"texture":"#gold"},"down":{"texture":"#gold"} } },
+    { "from": [6,10,6], "to": [10,14,10], "faces": { "north":{"texture":"#chain"},"south":{"texture":"#chain"},"east":{"texture":"#chain"},"west":{"texture":"#chain"},"up":{"texture":"#gold"},"down":{"texture":"#metal"} } },
+    { "from": [3,8,4], "to": [13,11,12], "faces": { "north":{"texture":"#gold"},"south":{"texture":"#gold"},"east":{"texture":"#gold"},"west":{"texture":"#gold"},"up":{"texture":"#gold"},"down":{"texture":"#metal"} } },
+    { "from": [5,4,5], "to": [11,9,11], "faces": { "north":{"texture":"#glow"},"south":{"texture":"#glow"},"east":{"texture":"#glow"},"west":{"texture":"#glow"},"up":{"texture":"#glow"},"down":{"texture":"#glow"} } },
+    { "from": [2,5,5], "to": [7,10,11], "faces": { "north":{"texture":"#gold"},"south":{"texture":"#metal"},"east":{"texture":"#gold"},"west":{"texture":"#gold"},"up":{"texture":"#gold"},"down":{"texture":"#metal"} } },
+    { "from": [9,5,5], "to": [14,10,11], "faces": { "north":{"texture":"#gold"},"south":{"texture":"#metal"},"east":{"texture":"#gold"},"west":{"texture":"#gold"},"up":{"texture":"#gold"},"down":{"texture":"#metal"} } },
+    { "from": [6,3,6], "to": [10,7,10], "faces": { "north":{"texture":"#glow"},"south":{"texture":"#glow"},"east":{"texture":"#glow"},"west":{"texture":"#glow"},"up":{"texture":"#glow"},"down":{"texture":"#glow"} } },
+    { "from": [4,2,7], "to": [6,6,9], "faces": { "north":{"texture":"#gold"},"south":{"texture":"#gold"},"east":{"texture":"#gold"},"west":{"texture":"#gold"},"up":{"texture":"#gold"},"down":{"texture":"#metal"} } },
+    { "from": [10,2,7], "to": [12,6,9], "faces": { "north":{"texture":"#gold"},"south":{"texture":"#gold"},"east":{"texture":"#gold"},"west":{"texture":"#gold"},"up":{"texture":"#gold"},"down":{"texture":"#metal"} } }
+  ]
+}
