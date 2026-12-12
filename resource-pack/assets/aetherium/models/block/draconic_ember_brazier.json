@@ -1,7 +1,9 @@
 {
+  "parent": "minecraft:block/block",
   "ambientocclusion": true,
   "textures": {
-    "all": "aetherium:block/draconic_ember_brazier"
+    "metal": "aetherium:block/draconic_ember_brazier_metal",
+    "ember": "aetherium:block/draconic_ember_brazier_ember"
   },
   "elements": [
     {
@@ -12,27 +14,27 @@
       ],
       "to": [
         5,
-        9,
+        8,
         5
       ],
       "faces": {
         "down": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "up": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "north": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "south": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "west": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "east": {
-          "texture": "#all"
+          "texture": "#metal"
         }
       }
     },
@@ -44,27 +46,27 @@
       ],
       "to": [
         14,
-        9,
+        8,
         5
       ],
       "faces": {
         "down": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "up": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "north": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "south": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "west": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "east": {
-          "texture": "#all"
+          "texture": "#metal"
         }
       }
     },
@@ -76,27 +78,27 @@
       ],
       "to": [
         5,
-        9,
+        8,
         14
       ],
       "faces": {
         "down": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "up": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "north": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "south": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "west": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "east": {
-          "texture": "#all"
+          "texture": "#metal"
         }
       }
     },
@@ -108,91 +110,91 @@
       ],
       "to": [
         14,
-        9,
+        8,
         14
       ],
       "faces": {
         "down": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "up": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "north": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "south": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "west": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "east": {
-          "texture": "#all"
+          "texture": "#metal"
         }
       }
     },
     {
       "from": [
         1,
-        9,
+        7,
         1
       ],
       "to": [
         15,
-        13,
+        10,
         15
       ],
       "faces": {
         "down": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "up": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "north": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "south": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "west": {
-          "texture": "#all"
+          "texture": "#metal"
         },
         "east": {
-          "texture": "#all"
+          "texture": "#metal"
         }
       }
     },
     {
       "from": [
         4,
-        13,
+        10,
         4
       ],
       "to": [
         12,
-        16,
+        14,
         12
       ],
       "faces": {
         "down": {
-          "texture": "#all"
+          "texture": "#ember"
         },
         "up": {
-          "texture": "#all"
+          "texture": "#ember"
         },
         "north": {
-          "texture": "#all"
+          "texture": "#ember"
         },
         "south": {
-          "texture": "#all"
+          "texture": "#ember"
         },
         "west": {
-          "texture": "#all"
+          "texture": "#ember"
         },
         "east": {
-          "texture": "#all"
+          "texture": "#ember"
         }
       }
     }
