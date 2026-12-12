@@ -1,28 +1,29 @@
-# AETHERIUM-WORLDS Resource Pack\n\n**Versión del paquete: 0.1.1**
+# AETHERIUM-WORLDS Resource Pack
 
-Paquete visual para Minecraft Java 1.21.4 (pack format 46).
+**Versión:** 0.4.0  
+**Minecraft Java:** 1.21.4 · **Pack format:** 46
 
-## Bloques y lámparas
-- 12 texturas de terreno y minerales de los mundos celestiales y dracónicos.
-- Los cristales celestial y dracónico ahora tienen geometría de racimos 3D, con varias puntas y una base pétrea; dejan de ser cubos recoloreados.
-- 3 lámparas dracónicas con modelos 3D de bloque:
-  - **Farol del Dragón Ancestral**: farol de pie con estructura metálica, cuernos y núcleo ígneo.
-  - **Antorcha Cabeza de Dragón**: aplique mural con hocico, ojos encendidos y cresta.
-  - **Lámpara Corazón Dracónico**: brasero ceremonial con un núcleo de fuego suspendido.
-- Las lámparas emiten luz de nivel 14 mediante un bloque de luz auxiliar invisible administrado por el plugin.
-- Los estados Note Block reservados para AETHERIUM se redirigen a sus modelos; el resto conserva el modelo vanilla.
+Paquete visual para los mundos Celestial y Dracónico. Las texturas se generan de forma determinista con pixel-art de 32×32 para mantener un tamaño ligero y un estilo coherente.
 
-## Iconos de inventario y mano
-- Los 15 bloques usan modelos propios también como objetos en inventario, mano, suelo y marcos.
-- El plugin asigna `custom_model_data` del 1001 al 1015; `assets/minecraft/items/note_block.json` selecciona el modelo correspondiente con `range_dispatch`.
-- El modelo de reserva mantiene el aspecto vanilla de Note Block para cualquier Note Block sin metadatos AETHERIUM.
-- Compatible con el sistema de definiciones de objetos introducido en Minecraft Java 1.21.4 (pack format 46).
+## Materiales incluidos
+- Tierra, piedra y piedra abisal Celestial.
+- Cristal Celestial facetado y minerales de Auralita y Nébularis.
+- Tierra, piedra y piedra abisal Dracónica.
+- Cristal Dracónico, minerales de Vulkarita y Draconita.
+- Tres lámparas dracónicas con geometría 3D: farol ancestral, aplique mural y corazón dracónico.
+- Texturas de minerales en bruto, lingotes y herramientas AETHERIUM.
 
-## Módulo Fabric
-El módulo `mod-fabric` sigue siendo un esqueleto de documentación: todavía no hay un JAR cliente. Los modelos actuales se muestran mediante el paquete de recursos y el plugin Paper; no requieren instalar un mod Fabric.
+## Integración técnica
+- Los bloques del servidor usan Note Block como bloque portador y estados reservados para seleccionar sus modelos.
+- Los objetos usan Custom Model Data del 1001 al 1015.
+- Los Note Blocks normales mantienen su representación vanilla.
+- El plugin Paper 0.6.0 administra la identidad, colocación, drops y efectos de interacción.
+- El mod cliente AETHERIUM-VISUALS 0.4.0 agrega partículas ambientales y efectos de fluidos sincronizados por mundo.
+- No requiere shaders ni GeckoLib.
 
-## Compilación
-Ejecutar `python tools/generate_textures.py` desde la raíz del repositorio.
-El workflow **Build AETHERIUM resource pack** genera las texturas y empaqueta el ZIP como artefacto de GitHub Actions.
-
-Las texturas actuales son una base pixel-art ligera de 32×32. Los modelos pueden recibir más geometría y arte final sin cambiar la identidad de los bloques.
+## Generación y validación
+Desde la raíz del repositorio:
+```bash
+python tools/generate_textures.py
+```
+El workflow **Build AETHERIUM resource pack** genera las imágenes PNG, valida los JSON y empaqueta el ZIP como artefacto de GitHub Actions.
