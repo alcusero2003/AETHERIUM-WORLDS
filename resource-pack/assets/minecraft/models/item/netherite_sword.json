@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minecraft:item/netherite_sword"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 3005
+      },
+      "model": "aetherium:item/tool_auralita_sword"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3010
+      },
+      "model": "aetherium:item/tool_nebularis_sword"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3015
+      },
+      "model": "aetherium:item/tool_vulkarita_sword"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3020
+      },
+      "model": "aetherium:item/tool_draconita_sword"
+    }
+  ]
+}
