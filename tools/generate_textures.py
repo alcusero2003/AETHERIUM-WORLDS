@@ -35,12 +35,14 @@ def png_chunk(kind, data):
 
 
 def write_png(path, pixels):
+    channels = len(pixels[0][0])
+    color_type = 6 if channels == 4 else 2
     raw = b"".join(b"\x00" + bytes(channel for pixel in row for channel in pixel) for row in pixels)
-    header = struct.pack(">IIBBBBB", SIZE, SIZE, 8, 2, 0, 0, 0)
+    header = struct.pack(">IIBBBBB", SIZE, SIZE, 8, color_type, 0, 0, 0)
     png = b"\x89PNG\r\n\x1a\n" + png_chunk(b"IHDR", header)
     png += png_chunk(b"IDAT", zlib.compress(raw, 9)) + png_chunk(b"IEND", b"")
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(png)
-
 
 def ore_cluster(name, x, y):
     """Stable clustered deposits rather than scattered recoloured pixels."""
