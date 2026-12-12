@@ -38,7 +38,6 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
 
         String action = args[0].toLowerCase();
 
-        // Short form: /aw celestial or /aw draconic
         WorldTheme directTheme = WorldTheme.fromId(action);
         if (directTheme != null && args.length == 1) {
             return teleportToTheme(sender, directTheme);
@@ -57,6 +56,10 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
                 return true;
             }
             return teleportToTheme(sender, theme);
+        }
+
+        if (action.equals("setspawn")) {
+            return setSpawn(sender, args);
         }
 
         if (action.equals("create")) {
@@ -84,14 +87,70 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage("§aMundo disponible: §f" + theme.displayName()
                     + " §7(" + world.getName() + ").");
             if (sender instanceof Player player) {
-                player.teleport(world.getSpawnLocation());
-                player.sendMessage("§bHas viajado a §f" + theme.displayName() + "§b.");
+                player.teleport(plugin.getAetheriumSpawn(theme));
+                player.sendMessage("§bHas viajado al lobby de §f" + theme.displayName() + "§b.");
             }
             return true;
         }
 
         sendHelp(sender);
         return true;
+    }
+
+    private boolean setSpawn(CommandSender sender, String[] args) {
+        if (!sender.hasPermission(ADMIN_PERMISSION)) {
+            sender.sendMessage("§cNo tienes permiso para establecer spawns AETHERIUM.");
+            return true;
+        }
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage("§cEste comando solo puede usarlo un jugador dentro del mundo.");
+            return true;
+        }
+        if (args.length > 2) {
+            sender.sendMessage("§eUso: /aw setspawn [celestial|draconic]");
+            return true;
+        }
+
+        WorldTheme theme;
+        if (args.length == 2) {
+            theme = WorldTheme.fromId(args[1]);
+        } else {
+            theme = themeForWorld(player.getWorld().getName());
+        }
+
+        if (theme == null) {
+            sender.sendMessage("§cIndica el mundo: /aw setspawn celestial|draconic, o ejecuta /aw setspawn estando dentro de ese mundo.");
+            return true;
+        }
+
+        String expectedWorld = "aetherium_" + theme.id();
+        if (!player.getWorld().getName().equalsIgnoreCase(expectedWorld)) {
+            sender.sendMessage("§cDebes estar dentro de " + expectedWorld
+                    + " §cpara fijar su lobby.");
+            return true;
+        }
+
+        if (!plugin.setAetheriumSpawn(theme, player.getLocation())) {
+            sender.sendMessage("§cNo se pudo guardar el punto de aparición. Revisa la consola.");
+            return true;
+        }
+
+        sender.sendMessage("§aLobby de §f" + theme.displayName()
+                + " §aguardado en §f" + format(player.getLocation()) + "§a.");
+        sender.sendMessage("§7Los próximos viajes con /aw " + theme.id()
+                + " llegarán a este punto.");
+        return true;
+    }
+
+    private WorldTheme themeForWorld(String worldName) {
+        if ("aetherium_celestial".equalsIgnoreCase(worldName)) return WorldTheme.CELESTIAL;
+        if ("aetherium_draconic".equalsIgnoreCase(worldName)) return WorldTheme.DRACONIC;
+        return null;
+    }
+
+    private String format(org.bukkit.Location location) {
+        return String.format(java.util.Locale.US, "%.1f, %.1f, %.1f",
+                location.getX(), location.getY(), location.getZ());
     }
 
     private boolean teleportToTheme(CommandSender sender, WorldTheme theme) {
@@ -111,9 +170,9 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        boolean teleported = player.teleport(world.getSpawnLocation());
+        boolean teleported = player.teleport(plugin.getAetheriumSpawn(theme));
         if (teleported) {
-            player.sendMessage("§bViajaste a §f" + theme.displayName() + "§b.");
+            player.sendMessage("§bViajaste al lobby de §f" + theme.displayName() + "§b.");
         } else {
             player.sendMessage("§cNo se pudo completar el teletransporte.");
         }
@@ -145,8 +204,6 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
                 return null;
             }
 
-            // Only initialize the spawn on first creation. Never overwrite a saved
-            // spawn when a player returns to an existing world.
             if (!worldAlreadyExists) {
                 world.setSpawnLocation(generator.getRecommendedSpawn(world));
                 plugin.getLogger().info("Mundo AETHERIUM creado por primera vez: " + worldName);
@@ -164,10 +221,11 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
 
     private void sendHelp(CommandSender sender) {
         sender.sendMessage("§6§lAETHERIUM §8» §fViajes entre mundos");
-        sender.sendMessage("§e/aw celestial §7- Viajar al mundo Celestial");
-        sender.sendMessage("§e/aw draconic §7- Viajar al mundo Dracónico");
+        sender.sendMessage("§e/aw celestial §7- Viajar al lobby Celestial");
+        sender.sendMessage("§e/aw draconic §7- Viajar al lobby Dracónico");
         sender.sendMessage("§e/aw tp <mundo> §7- Teletransporte explícito");
         if (sender.hasPermission(ADMIN_PERMISSION)) {
+            sender.sendMessage("§e/aw setspawn [mundo] §7- Establecer el lobby");
             sender.sendMessage("§e/aetheriumworld create <mundo> §7- Cargar o crear un mundo");
         }
     }
@@ -179,7 +237,7 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             candidates.addAll(List.of("tp", "teleport", "celestial", "draconic", "help"));
             if (sender.hasPermission(ADMIN_PERMISSION)) {
-                candidates.add("create");
+                candidates.addAll(List.of("create", "setspawn"));
             }
             return StringUtil.copyPartialMatches(args[0], candidates, new ArrayList<>());
         }
@@ -187,6 +245,8 @@ public final class WorldCommand implements CommandExecutor, TabCompleter {
                 || args[0].equalsIgnoreCase("teleport")
                 || args[0].equalsIgnoreCase("go") || args[0].equalsIgnoreCase("ir")
                 || (args[0].equalsIgnoreCase("create")
+                && sender.hasPermission(ADMIN_PERMISSION))
+                || (args[0].equalsIgnoreCase("setspawn")
                 && sender.hasPermission(ADMIN_PERMISSION)))) {
             candidates.addAll(List.of("celestial", "draconic"));
             return StringUtil.copyPartialMatches(args[1], candidates, new ArrayList<>());
