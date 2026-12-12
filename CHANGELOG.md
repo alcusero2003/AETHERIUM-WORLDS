@@ -1,3 +1,7 @@
+## 0.4.1 — Resource pack QA
+- Corregidas las definiciones modernas de objetos de Minecraft 1.21.4 para los 20 modelos de herramientas y los 8 materiales en bruto/lingotes.
+- Se agregaron validaciones automáticas de referencias a modelos y texturas AETHERIUM en el workflow.
+
 # Changelog — AETHERIUM-WORLDS
 
 ## 0.6.0 — Paper plugin / 0.4.0 — Resource pack
