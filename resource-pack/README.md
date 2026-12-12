@@ -1,6 +1,6 @@
 # AETHERIUM-WORLDS Resource Pack
 
-**Versión:** 0.4.2  
+**Versión:** 0.5.0  
 **Minecraft Java:** 1.21.4 · **Pack format:** 46
 
 Paquete visual para los mundos Celestial y Dracónico. Las texturas se generan de forma determinista con pixel-art de 32×32 para mantener un tamaño ligero y un estilo coherente.
@@ -12,6 +12,8 @@ Paquete visual para los mundos Celestial y Dracónico. Las texturas se generan d
 - Cristal Dracónico, minerales de Vulkarita y Draconita.
 - Tres lámparas dracónicas con geometría 3D en variantes apoyadas y suspendidas: farol ancestral, aplique mural y corazón dracónico.
 - Texturas de minerales en bruto, lingotes y herramientas AETHERIUM.
+- Ocho nuevos bloques/objetos decorativos: mármol, pilar rúnico, pedestal de jade y farol celestial; ladrillos de basalto, losas de obsidiana, pilar de escamas y brasero dracónico.
+- Modelos 3D de pilares, pedestales, faroles y braseros; texturas deterministas de 32×32.
 
 ## Integración técnica
 - Los bloques del servidor usan Note Block como bloque portador. En las lámparas, `powered=false` selecciona el modelo apoyado y `powered=true` el modelo colgante; el plugin decide el estado según la cara de colocación.
