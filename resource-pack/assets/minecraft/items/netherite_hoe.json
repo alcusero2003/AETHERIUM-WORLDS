@@ -1,0 +1,41 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "entries": [
+      {
+        "threshold": 3004,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_auralita_hoe"
+        }
+      },
+      {
+        "threshold": 3009,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_nebularis_hoe"
+        }
+      },
+      {
+        "threshold": 3014,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_vulkarita_hoe"
+        }
+      },
+      {
+        "threshold": 3019,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_draconita_hoe"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/netherite_hoe"
+    }
+  }
+}
