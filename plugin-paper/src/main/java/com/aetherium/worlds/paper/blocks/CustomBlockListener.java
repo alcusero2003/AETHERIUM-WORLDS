@@ -1,7 +1,6 @@
 package com.aetherium.worlds.paper.blocks;
 
 import org.bukkit.GameMode;
-import org.bukkit.enchantments.Enchantment;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
@@ -31,6 +30,9 @@ public final class CustomBlockListener implements Listener {
     public void onPlace(BlockPlaceEvent event) {
         AetheriumBlockType type = registry.typeFromItem(event.getItemInHand());
         if (type == null) return;
+
+        // Replace the predicted vanilla Note Block state immediately in the
+        // same placement event, without physics. Paper remains authoritative.
         registry.place(event.getBlockPlaced(), type);
     }
 
@@ -47,34 +49,41 @@ public final class CustomBlockListener implements Listener {
             if (!type.canHarvestWith(tool.getType())) {
                 return;
             }
-            boolean silkTouch = tool.containsEnchantment(Enchantment.SILK_TOUCH);
+            boolean silkTouch = tool.containsEnchantment(org.bukkit.enchantments.Enchantment.SILK_TOUCH);
             ItemStack drop;
 
             if (type.dropsResource() && !silkTouch) {
                 int amount = 1;
-                int fortune = tool.getEnchantmentLevel(Enchantment.FORTUNE);
+                int fortune = tool.getEnchantmentLevel(org.bukkit.enchantments.Enchantment.FORTUNE);
                 if (type.supportsFortune() && fortune > 0) {
                     amount += Math.max(0, ThreadLocalRandom.current().nextInt(fortune + 2) - 1);
                 }
                 drop = new ItemStack(type.drop(), amount);
             } else {
-                // Silk Touch preserves the custom ore block and its AETHERIUM identity.
                 drop = registry.createItem(type);
             }
             block.getWorld().dropItemNaturally(block.getLocation(), drop);
         }
     }
-    // Note Blocks are only carrier states for AETHERIUM blocks. Prevent players
-    // from retuning them and prevent physics updates from changing their identity.
+
+    // Do not swallow normal block placement on top of AETHERIUM blocks or
+    // Note Blocks. Only suppress the tuning interaction when the held item
+    // is not itself a block. This was previously cancelling every right click
+    // on every Note Block in AETHERIUM worlds, including valid placements.
     @EventHandler(ignoreCancelled = true)
     public void onInteract(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         Block clicked = event.getClickedBlock();
-        if (clicked != null && (registry.typeFromBlock(clicked) != null
+        if (clicked == null) return;
+
+        ItemStack held = event.getItem();
+        boolean placingBlock = held != null && (registry.typeFromItem(held) != null
+                || held.getType().isBlock());
+        if (placingBlock) return;
+
+        if (registry.typeFromBlock(clicked) != null
                 || (clicked.getType() == Material.NOTE_BLOCK
-                && clicked.getWorld().getName().startsWith("aetherium_")))) {
-            // Prevent players from tuning a vanilla Note Block into a reserved
-            // AETHERIUM carrier state inside either custom world.
+                && clicked.getWorld().getName().startsWith("aetherium_"))) {
             event.setCancelled(true);
         }
     }
@@ -123,5 +132,4 @@ public final class CustomBlockListener implements Listener {
             event.setCancelled(true);
         }
     }
-
 }
