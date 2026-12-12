@@ -40,6 +40,10 @@ PALETTES = {
     "celestial_sky_lantern_glass": ((65, 93, 145), (111, 151, 207), (194, 222, 255), (255, 244, 204)),
     "draconic_ember_brazier_metal": ((22, 19, 24), (55, 38, 37), (119, 64, 47), (201, 126, 71)),
     "draconic_ember_brazier_ember": ((73, 17, 17), (156, 35, 21), (237, 82, 25), (255, 207, 82)),
+    "celestial_nimbus_log": ((57, 75, 91), (111, 148, 160), (177, 208, 205), (246, 232, 190)),
+    "celestial_nimbus_leaves": ((58, 115, 112), (101, 169, 157), (170, 220, 193), (255, 239, 199)),
+    "draconic_emberwood_log": ((31, 23, 26), (72, 39, 35), (133, 59, 39), (218, 112, 54)),
+    "draconic_emberwood_leaves": ((54, 24, 27), (111, 35, 31), (183, 58, 32), (255, 161, 62)),
 }
 
 
@@ -119,6 +123,30 @@ def motif_color(name, x, y, grain, dark, mid, accent, bright):
             return bright if (x + y) % 5 == 0 else accent
         plate = (x // 4 + y // 5 + (x * y) // 31) % 4
         return (mid, dark, mid, accent)[plate] if grain > 0.22 else dark
+
+    if "nimbus_log" in name:
+        # Pale, twisting bark with long vertical ridges and annual-ring knots.
+        ridge = x % 7 in (0, 1)
+        knot = ((x - 15) ** 2 + (y - 11) ** 2 < 13) or ((x - 8) ** 2 + (y - 25) ** 2 < 7)
+        return bright if knot and (x + y) % 3 == 0 else accent if ridge else mid if grain > 0.3 else dark
+
+    if "nimbus_leaves" in name:
+        # Layered cloud-leaves with tiny star-shaped blossom highlights.
+        blossom = (x + y) % 13 in (0, 1) and (x - y) % 7 in (0, 1)
+        vein = (x + 2 * y) % 9 in (0, 1)
+        return bright if blossom else accent if vein else mid if grain > 0.3 else dark
+
+    if "emberwood_log" in name:
+        # Charred bark, deep vertical fissures and molten sap seams.
+        fissure = x % 9 in (0, 1) or (x + 2 * y) % 23 == 0
+        ember_seam = (x * 3 + y) % 29 in (0, 1)
+        return bright if ember_seam else accent if fissure else mid if grain > 0.32 else dark
+
+    if "emberwood_leaves" in name:
+        # Thorny, serrated foliage with glowing ember tips.
+        thorn = (x * 3 + y * 5) % 17 in (0, 1, 2)
+        vein = (x + y * 2) % 11 in (0, 1)
+        return bright if thorn and grain > 0.35 else accent if vein else mid if grain > 0.25 else dark
 
     if "bricks" in name or "tiles" in name:
         # Masonry grid with recessed joints and slightly varied stone faces.
