@@ -1,6 +1,6 @@
 # AETHERIUM-WORLDS Resource Pack
 
-**Versión:** 0.4.0  
+**Versión:** 0.4.1  
 **Minecraft Java:** 1.21.4 · **Pack format:** 46
 
 Paquete visual para los mundos Celestial y Dracónico. Las texturas se generan de forma determinista con pixel-art de 32×32 para mantener un tamaño ligero y un estilo coherente.
