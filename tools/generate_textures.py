@@ -26,6 +26,7 @@ PALETTES = {
     "draconic_lamp_metal": ((19, 20, 25), (45, 42, 44), (86, 65, 56), (133, 99, 67)),
     "draconic_lamp_gold": ((74, 43, 20), (145, 91, 30), (218, 164, 61), (255, 220, 116)),
     "draconic_lamp_glow": ((72, 12, 13), (161, 25, 19), (242, 72, 25), (255, 194, 67)),
+    "draconic_lamp_chain": ((17, 20, 25), (55, 48, 43), (143, 103, 57), (236, 194, 112)),
 }
 
 
@@ -105,6 +106,14 @@ def motif_color(name, x, y, grain, dark, mid, accent, bright):
             return bright if (x + y) % 5 == 0 else accent
         plate = (x // 4 + y // 5 + (x * y) // 31) % 4
         return (mid, dark, mid, accent)[plate] if grain > 0.22 else dark
+
+    if "lamp_chain" in name:
+        # Alternating metal links with bright rivets, readable at 32x32.
+        link_a = (x % 8 in (2, 3, 4) and y % 8 in (0, 1, 2, 3, 4))
+        link_b = (x % 8 in (5, 6) and y % 8 in (3, 4, 5, 6))
+        if link_a or link_b:
+            return bright if (x + y) % 7 == 0 else accent if grain > 0.3 else mid
+        return dark if grain < 0.7 else mid
 
     if "lamp_glow" in name:
         ring = abs(math.hypot(x - 15.5, y - 15.5) - 10)
