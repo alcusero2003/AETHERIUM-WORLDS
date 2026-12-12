@@ -34,7 +34,12 @@ public final class CustomBlockListener implements Listener {
     public void onPlace(BlockPlaceEvent event) {
         AetheriumBlockType type = registry.typeFromItem(event.getItemInHand());
         if (type == null) return;
-        registry.place(event.getBlockPlaced(), type);
+        // Right-clicking the underside of a solid block suspends a lamp.
+        // Top/side placements keep the normal floor-mounted orientation.
+        boolean hanging = type.isLamp()
+                && event.getBlockAgainst().getY() > event.getBlockPlaced().getY()
+                && event.getBlockAgainst().getType().isSolid();
+        registry.place(event.getBlockPlaced(), type, hanging);
         playPlacementFeedback(event.getBlockPlaced(), type);
     }
 
