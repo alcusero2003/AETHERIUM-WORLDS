@@ -1,6 +1,7 @@
 package com.aetherium.worlds.paper;
 
 import com.aetherium.worlds.paper.blocks.AetheriumBlockRegistry;
+import com.aetherium.worlds.paper.blocks.AetheriumMaterialRegistry;
 import com.aetherium.worlds.paper.blocks.CustomBlockListener;
 import com.aetherium.worlds.paper.command.BlockCommand;
 import com.aetherium.worlds.paper.command.WorldCommand;
@@ -9,13 +10,17 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public final class AetheriumWorldsPlugin extends JavaPlugin {
     private AetheriumBlockRegistry blockRegistry;
+    private AetheriumMaterialRegistry materialRegistry;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
 
         blockRegistry = new AetheriumBlockRegistry(this);
-        getServer().getPluginManager().registerEvents(new CustomBlockListener(blockRegistry), this);
+        materialRegistry = new AetheriumMaterialRegistry(this);
+        materialRegistry.registerSmeltingRecipes();
+        getServer().getPluginManager().registerEvents(
+                new CustomBlockListener(blockRegistry, materialRegistry), this);
 
         PluginCommand worldCommand = getCommand("aetheriumworld");
         if (worldCommand == null) {
@@ -31,10 +36,11 @@ public final class AetheriumWorldsPlugin extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        blockCommand.setExecutor(new BlockCommand(blockRegistry));
+        blockCommand.setExecutor(new BlockCommand(blockRegistry, materialRegistry));
 
         getLogger().info("AETHERIUM-WORLDS iniciado. Mundos: celestial, draconic. Bloques propios: "
-                + com.aetherium.worlds.paper.blocks.AetheriumBlockType.values().length);
+                + com.aetherium.worlds.paper.blocks.AetheriumBlockType.values().length
+                + ". Minerales fundibles: " + com.aetherium.worlds.paper.blocks.AetheriumMaterialType.values().length);
     }
 
     @Override
