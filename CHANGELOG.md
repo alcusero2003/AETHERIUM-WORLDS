@@ -1,15 +1,21 @@
+# Changelog — AETHERIUM-WORLDS
+
+## 0.7.0 — Paper plugin
+- Añadido el alias corto `/aw`.
+- Añadido teletransporte a los mundos con `/aw celestial`, `/aw draconic` y `/aw tp <mundo>`.
+- El comando de viaje carga las carpetas de mundos guardadas después de reiniciar el servidor y solo genera el mundo cuando todavía no existe.
+- Los mundos existentes conservan terreno y punto de aparición; ya no es necesario ejecutar `create` para volver a entrar.
+- Separado el permiso de viaje (jugadores por defecto) del permiso administrativo de creación.
+- Añadida autocompletación de comandos y subcomandos.
+
 ## 0.4.1 — Resource pack QA
 - Corregidas las definiciones modernas de objetos de Minecraft 1.21.4 para los 20 modelos de herramientas y los 8 materiales en bruto/lingotes.
 - Se agregaron validaciones automáticas de referencias a modelos y texturas AETHERIUM en el workflow.
-
-# Changelog — AETHERIUM-WORLDS
 
 ## 0.6.0 — Paper plugin / 0.4.0 — Resource pack
 - Efectos de partículas y sonido al colocar o romper cristales celestiales y dracónicos.
 - Texturas de cristales con facetas, fracturas luminosas y vetas de piedra volcánica refinadas.
 - Versionado y guía de instalación sincronizados con AETHERIUM-VISUALS 0.4.0.
-
-
 
 ## 0.3.1 — Paper plugin
 - Compatibilidad corregida con Paper 1.21.4: las herramientas usan los nombres modernos de encantamientos de Bukkit.
@@ -28,7 +34,7 @@
 ## 0.2.0
 - Rediseño de las tres lámparas dracónicas con siluetas 3D más diferenciadas.
 - Nuevos minerales originales: Auralita, Nébularis, Vulkarita y Draconita.
-- Las cuatro menas requieren un pico de netherite; horno y alto horno funden el material en lingotes.
+- Las cuatro menas requieren un pico de netherite; horno y alto horno funden el material.
 
 ## 0.1.2
 - Corrección de colocación de bloques sobre Note Blocks y bloques AETHERIUM.
