@@ -1,6 +1,6 @@
 # AETHERIUM-WORLDS
 
-**Versiones actuales:** Paper plugin `0.5.0` · Resource pack `0.3.0` · Cliente Fabric `AETHERIUM-VISUALS 0.3.0` · Minecraft Java 1.21.4
+**Versiones actuales:** Paper plugin `0.6.0` · Resource pack `0.4.0` · Cliente Fabric `AETHERIUM-VISUALS 0.4.0` · Minecraft Java 1.21.4
 
 Repositorio de mundos flotantes, bloques, minerales, herramientas, decoraciones y recursos visuales de AETHERIUM.
 
@@ -39,14 +39,14 @@ Materiales: `auralita`, `nebularis`, `vulkarita`, `draconita`.
 Categorías: `pico`, `hacha`, `pala`, `azada`, `espada`.
 
 ## Sincronización visual Paper + Fabric
-El plugin Paper `0.5.0` registra el canal `aetherium:world_theme` y envía un byte al cliente al entrar, cambiar de mundo o reaparecer:
+El plugin Paper `0.6.0` registra el canal `aetherium:world_theme` y envía un byte al cliente al entrar, cambiar de mundo o reaparecer:
 - `0`: mundo normal; efectos AETHERIUM desactivados.
-- `1`: `aetherium_celestial`; activa el tinte arcoíris del agua.
-- `2`: `aetherium_draconic`; activa el tinte de brasas de la lava.
+- `1`: `aetherium_celestial`; activa el tinte arcoíris del agua y partículas ambientales celestiales.
+- `2`: `aetherium_draconic`; activa el tinte de brasas de la lava y partículas de ceniza dracónica.
 
-El mod cliente `AETHERIUM-VISUALS 0.3.0` recibe ese mensaje y limita cada efecto a su mundo correspondiente. Las teclas `V` y `B` permiten desactivar o reactivar manualmente cada efecto. El mod reutiliza las texturas vanilla y no requiere shaders ni GeckoLib.
+El mod cliente `AETHERIUM-VISUALS 0.4.0` recibe ese mensaje y limita cada efecto a su mundo correspondiente. Las teclas `V` y `B` permiten desactivar o reactivar manualmente cada efecto. El mod reutiliza las texturas vanilla y no requiere shaders ni GeckoLib.
 
-**Instalación:** colocar `plugin-paper-0.5.0.jar` en `plugins/` del servidor Paper 1.21.4 y `aetherium-visuals-0.3.0.jar` en `mods/` del cliente Fabric 1.21.4, junto con Fabric API 0.119.2+1.21.4.
+**Instalación:** colocar `plugin-paper-0.6.0.jar` en `plugins/` del servidor Paper 1.21.4 y `aetherium-visuals-0.4.0.jar` en `mods/` del cliente Fabric 1.21.4, junto con Fabric API 0.119.2+1.21.4.
 
 ## Compilación
 - Paper: workflow **Build AETHERIUM-WORLDS** con Java 21.
