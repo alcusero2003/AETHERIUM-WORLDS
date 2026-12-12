@@ -1,6 +1,6 @@
 # AETHERIUM-WORLDS
 
-**Versiones actuales:** Paper plugin `0.3.1` · Resource pack `0.3.0` · Minecraft Java 1.21.4
+**Versiones actuales:** Paper plugin `0.5.0` · Resource pack `0.3.0` · Cliente Fabric `AETHERIUM-VISUALS 0.3.0` · Minecraft Java 1.21.4
 
 Repositorio de mundos flotantes, bloques, minerales, herramientas, decoraciones y recursos visuales de AETHERIUM.
 
@@ -38,9 +38,20 @@ Las herramientas usan ítems netherite como soporte técnico, con PDC, encantami
 Materiales: `auralita`, `nebularis`, `vulkarita`, `draconita`.
 Categorías: `pico`, `hacha`, `pala`, `azada`, `espada`.
 
+## Sincronización visual Paper + Fabric
+El plugin Paper `0.5.0` registra el canal `aetherium:world_theme` y envía un byte al cliente al entrar, cambiar de mundo o reaparecer:
+- `0`: mundo normal; efectos AETHERIUM desactivados.
+- `1`: `aetherium_celestial`; activa el tinte arcoíris del agua.
+- `2`: `aetherium_draconic`; activa el tinte de brasas de la lava.
+
+El mod cliente `AETHERIUM-VISUALS 0.3.0` recibe ese mensaje y limita cada efecto a su mundo correspondiente. Las teclas `V` y `B` permiten desactivar o reactivar manualmente cada efecto. El mod reutiliza las texturas vanilla y no requiere shaders ni GeckoLib.
+
+**Instalación:** colocar `plugin-paper-0.5.0.jar` en `plugins/` del servidor Paper 1.21.4 y `aetherium-visuals-0.3.0.jar` en `mods/` del cliente Fabric 1.21.4, junto con Fabric API 0.119.2+1.21.4.
+
 ## Compilación
 - Paper: workflow **Build AETHERIUM-WORLDS** con Java 21.
 - Resource pack: workflow **Build AETHERIUM resource pack**.
+- Cliente: repositorio **AETHERIUM-VISUALS**, workflow **Build AETHERIUM VISUALS**.
 
 ## Limitación técnica
-Paper no registra IDs nativos personalizados de bloques o biomas. Los bloques usan Note Block como portador y los ítems usan materiales vanilla con PDC y CustomModelData. Los modelos requieren el resource pack. Todavía no hay un mod Fabric funcional ni biomas nativos AETHERIUM.
+Paper no registra IDs nativos personalizados de bloques o biomas. Los bloques usan Note Block como portador y los ítems usan materiales vanilla con PDC y CustomModelData. Los modelos requieren el resource pack. Los efectos de agua y lava se representan en el cliente Fabric; la generación y las mecánicas siguen bajo autoridad del servidor Paper.
