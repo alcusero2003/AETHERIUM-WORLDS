@@ -12,6 +12,11 @@ import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.persistence.PersistentDataType;
 
+/**
+ * Routes players to the configured world lobby whenever they enter an AETHERIUM
+ * world from another world (including portal/plugin teleports). First-time joins
+ * are handled separately so reconnecting players are not unexpectedly moved.
+ */
 public final class WorldEntrySpawnListener implements Listener {
     private final AetheriumWorldsPlugin plugin;
     private final NamespacedKey celestialVisited;
@@ -25,44 +30,53 @@ public final class WorldEntrySpawnListener implements Listener {
 
     @EventHandler
     public void onWorldChange(PlayerChangedWorldEvent event) {
-        sendFirstVisitToLobby(event.getPlayer());
+        WorldTheme theme = themeFor(event.getPlayer().getWorld().getName());
+        if (theme != null) {
+            routeToLobby(event.getPlayer(), theme, true);
+        }
     }
 
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
-        sendFirstVisitToLobby(event.getPlayer());
-    }
-
-    private void sendFirstVisitToLobby(Player player) {
+        Player player = event.getPlayer();
         WorldTheme theme = themeFor(player.getWorld().getName());
         if (theme == null) {
             return;
         }
 
-        NamespacedKey visitedKey = theme == WorldTheme.CELESTIAL
-                ? celestialVisited : draconicVisited;
-        if (player.getPersistentDataContainer().has(visitedKey, PersistentDataType.BYTE)) {
-            return;
+        NamespacedKey visitedKey = visitedKey(theme);
+        if (!player.getPersistentDataContainer().has(visitedKey, PersistentDataType.BYTE)) {
+            routeToLobby(player, theme, true);
         }
+    }
 
+    private void routeToLobby(Player player, WorldTheme theme, boolean markVisited) {
         String expectedWorldName = player.getWorld().getName();
         Bukkit.getScheduler().runTask(plugin, () -> {
-            if (!player.isOnline() || !player.getWorld().getName().equals(expectedWorldName)
-                    || player.getPersistentDataContainer().has(visitedKey, PersistentDataType.BYTE)) {
+            if (!player.isOnline() || !player.getWorld().getName().equals(expectedWorldName)) {
                 return;
             }
 
             Location lobbySpawn = plugin.getAetheriumSpawn(theme);
-            if (lobbySpawn == null) {
+            if (lobbySpawn == null || lobbySpawn.getWorld() == null) {
+                plugin.getLogger().warning("No hay lobby disponible para " + theme.id()
+                        + "; se conserva el destino de entrada.");
                 return;
             }
 
             if (player.teleport(lobbySpawn)) {
-                player.getPersistentDataContainer().set(visitedKey, PersistentDataType.BYTE, (byte) 1);
-                player.sendMessage("§bBienvenido por primera vez al mundo §f"
+                if (markVisited) {
+                    player.getPersistentDataContainer().set(
+                            visitedKey(theme), PersistentDataType.BYTE, (byte) 1);
+                }
+                player.sendMessage("§bHas llegado al lobby de §f"
                         + theme.displayName() + "§b.");
             }
         });
+    }
+
+    private NamespacedKey visitedKey(WorldTheme theme) {
+        return theme == WorldTheme.CELESTIAL ? celestialVisited : draconicVisited;
     }
 
     private WorldTheme themeFor(String worldName) {
