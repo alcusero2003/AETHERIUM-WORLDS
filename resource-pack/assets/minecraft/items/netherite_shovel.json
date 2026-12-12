@@ -1,0 +1,41 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "entries": [
+      {
+        "threshold": 3003,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_auralita_shovel"
+        }
+      },
+      {
+        "threshold": 3008,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_nebularis_shovel"
+        }
+      },
+      {
+        "threshold": 3013,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_vulkarita_shovel"
+        }
+      },
+      {
+        "threshold": 3018,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_draconita_shovel"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/netherite_shovel"
+    }
+  }
+}
