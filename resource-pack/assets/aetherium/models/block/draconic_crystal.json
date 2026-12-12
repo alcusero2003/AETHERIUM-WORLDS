@@ -56,7 +56,7 @@
           8
         ],
         "axis": "z",
-        "angle": 7
+        "angle": 22.5
       },
       "faces": {
         "north": {
@@ -97,7 +97,7 @@
           8
         ],
         "axis": "z",
-        "angle": -20
+        "angle": -22.5
       },
       "faces": {
         "north": {
@@ -138,7 +138,7 @@
           6
         ],
         "axis": "z",
-        "angle": 20
+        "angle": 22.5
       },
       "faces": {
         "north": {
@@ -179,7 +179,7 @@
           13
         ],
         "axis": "x",
-        "angle": -18
+        "angle": -22.5
       },
       "faces": {
         "north": {
