@@ -75,13 +75,18 @@ def motif_color(name, x, y, grain, dark, mid, accent, bright):
         return dark if grain < 0.58 else mid
 
     if name.endswith("crystal"):
-        # Faceted diagonal planes and bright fracture edges.
-        facet = (x * 2 + y + (x // 8) * 3) % 11
-        if facet in (0, 1):
+        # Layered crystal facets: a bright spine, angular planes and luminous fractures.
+        diagonal = (x * 3 - y * 2 + (x // 6) * 5) % 17
+        spine = abs((x - 15.5) * 0.72 + (y - 15.5) * 0.28)
+        fracture = ((x + y * 3) % 19 in (0, 1)
+                    or (x * 2 - y) % 23 in (0, 1))
+        if fracture or (spine < 1.4 and diagonal in (0, 1, 2)):
             return bright
-        if facet in (2, 3, 4):
+        if diagonal in (0, 1, 2, 3):
             return accent
-        return mid if grain > 0.2 else dark
+        if diagonal in (4, 5, 6, 7):
+            return mid
+        return dark if grain < 0.42 else mid
 
     if "depthstone" in name:
         # Deep stone has branching, angular fissures.
@@ -92,11 +97,14 @@ def motif_color(name, x, y, grain, dark, mid, accent, bright):
         return mid if grain > 0.3 else dark
 
     if name.endswith("stone"):
-        # Broad mineral plates with broken seams.
-        seam = ((x + 2 * y) % 15 == 0 or (2 * x - y) % 19 == 0)
+        # Larger fractured plates with alternating mineral bands and chipped edges.
+        seam = ((x + 2 * y) % 15 in (0, 1)
+                or (2 * x - y) % 19 in (0, 1)
+                or (x // 8 + y // 8) % 5 == 0 and (x + y) % 7 == 0)
         if seam:
-            return bright if (x + y) % 4 == 0 else accent
-        return mid if grain > 0.28 else dark
+            return bright if (x + y) % 5 == 0 else accent
+        plate = (x // 4 + y // 5 + (x * y) // 31) % 4
+        return (mid, dark, mid, accent)[plate] if grain > 0.22 else dark
 
     if "lamp_glow" in name:
         ring = abs(math.hypot(x - 15.5, y - 15.5) - 10)
