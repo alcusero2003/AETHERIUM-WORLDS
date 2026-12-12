@@ -38,7 +38,7 @@ public final class AetheriumMaterialRegistry {
         meta.setDisplayName(type.color() + name);
         meta.setCustomModelData(modelData);
         meta.setLore(List.of("§7Material exclusivo de AETHERIUM",
-                "§8Familia: " + type.name(), "§8Forma: " + form));
+                "§8Familia: " + type.displayName(), "§8Forma: " + form));
         meta.getPersistentDataContainer().set(materialIdKey, PersistentDataType.STRING, type.id());
         meta.getPersistentDataContainer().set(materialFormKey, PersistentDataType.STRING, form);
         item.setItemMeta(meta);
