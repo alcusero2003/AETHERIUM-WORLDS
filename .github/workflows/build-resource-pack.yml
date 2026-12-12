@@ -6,7 +6,6 @@ on:
     paths:
       - "resource-pack/**"
       - "tools/generate_textures.py"
-      - "VERSION"
       - ".github/workflows/build-resource-pack.yml"
   workflow_dispatch:
 
@@ -18,9 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Read project version
+      - name: Read resource pack version
         id: version
-        run: echo "value=$(cat VERSION | tr -d '\\r\\n')" >> "$GITHUB_OUTPUT"
+        shell: bash
+        run: echo "value=$(tr -d '\\r\\n' < resource-pack/VERSION)" >> "$GITHUB_OUTPUT"
       - name: Generate pixel textures
         run: python tools/generate_textures.py
       - name: Package resource pack
