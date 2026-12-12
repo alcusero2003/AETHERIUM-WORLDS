@@ -28,11 +28,61 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          files = list(Path("resource-pack").rglob("*.json"))
+          root = Path("resource-pack")
+          files = list(root.rglob("*.json"))
+          docs = {}
           for file in files:
               with file.open(encoding="utf-8") as handle:
-                  json.load(handle)
-          print(f"Validated {len(files)} JSON files")
+                  docs[file] = json.load(handle)
+
+          errors = []
+          assets = root / "assets"
+          # Every AETHERIUM model texture and parent must resolve inside the pack.
+          for file, data in docs.items():
+              if "/models/" not in file.as_posix():
+                  continue
+              for texture in data.get("textures", {}).values():
+                  if not isinstance(texture, str) or texture.startswith("#"):
+                      continue
+                  namespace, name = texture.split(":", 1) if ":" in texture else ("minecraft", texture)
+                  target = assets / namespace / "textures" / (name + ".png")
+                  if namespace == "aetherium" and not target.is_file():
+                      errors.append(f"{file}: missing texture {target}")
+              parent = data.get("parent", "")
+              if parent.startswith("aetherium:"):
+                  namespace, name = parent.split(":", 1)
+                  target = assets / namespace / "models" / (name + ".json")
+                  if not target.is_file():
+                      errors.append(f"{file}: missing parent {target}")
+
+          # Modern 1.21.4 item definitions must reference existing AETHERIUM models.
+          for file, data in docs.items():
+              if "/items/" not in file.as_posix():
+                  continue
+              model = data.get("model", {})
+              for entry in model.get("entries", []):
+                  target = entry.get("model", {}).get("model", "")
+                  if target.startswith("aetherium:"):
+                      namespace, name = target.split(":", 1)
+                      target_file = assets / namespace / "models" / (name + ".json")
+                      if not target_file.is_file():
+                          errors.append(f"{file}: missing item model {target_file}")
+
+          # Note-block variants must point to existing AETHERIUM block models.
+          state_file = assets / "minecraft/blockstates/note_block.json"
+          if state_file.exists():
+              state = docs.get(state_file, {})
+              for variant in state.get("variants", {}).values():
+                  model = variant.get("model", "")
+                  if model.startswith("aetherium:"):
+                      namespace, name = model.split(":", 1)
+                      target = assets / namespace / "models" / (name + ".json")
+                      if not target.is_file():
+                          errors.append(f"{state_file}: missing block model {target}")
+
+          if errors:
+              raise SystemExit("\\n".join(errors))
+          print(f"Validated {len(files)} JSON files and all AETHERIUM model references")
           PY
       - name: Package resource pack
         run: |
