@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate lightweight deterministic 32x32 pixel textures for AETHERIUM."""
+"""Generate deterministic, lightweight 32x32 AETHERIUM pixel-art textures."""
 from pathlib import Path
 import math
 import random
@@ -28,9 +28,11 @@ PALETTES = {
     "draconic_lamp_glow": ((72, 12, 13), (161, 25, 19), (242, 72, 25), (255, 194, 67)),
 }
 
+
 def png_chunk(kind, data):
     body = kind + data
     return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xffffffff)
+
 
 def write_png(path, pixels):
     raw = b"".join(b"\x00" + bytes(channel for pixel in row for channel in pixel) for row in pixels)
@@ -38,6 +40,76 @@ def write_png(path, pixels):
     png = b"\x89PNG\r\n\x1a\n" + png_chunk(b"IHDR", header)
     png += png_chunk(b"IDAT", zlib.compress(raw, 9)) + png_chunk(b"IEND", b"")
     path.write_bytes(png)
+
+
+def ore_cluster(name, x, y):
+    """Stable clustered deposits rather than scattered recoloured pixels."""
+    seeds = {
+        "aether_copper_ore": ((5, 7), (22, 20), (13, 27)),
+        "aether_diamond_ore": ((8, 8), (23, 22)),
+        "draconic_gold_ore": ((6, 21), (23, 8), (17, 27)),
+        "draconic_core_ore": ((16, 16), (7, 7), (26, 25)),
+    }[name]
+    radius = 3 if name != "draconic_core_ore" else 4
+    return any((x - sx) ** 2 + (y - sy) ** 2 <= radius ** 2 and
+               ((x * 7 + y * 11 + sx) % 5 != 0) for sx, sy in seeds)
+
+
+def motif_color(name, x, y, grain, dark, mid, accent, bright):
+    if "soil" in name:
+        # Layered soil with embedded stone flecks and a clear stratified grain.
+        band = (y + (x // 7) % 3) % 9
+        if band in (0, 1):
+            return accent
+        if (x * 13 + y * 7) % 29 == 0:
+            return bright
+        return mid if grain > 0.24 else dark
+
+    if "ore" in name:
+        if ore_cluster(name, x, y):
+            return bright if (x + 2 * y) % 4 == 0 else accent
+        if (x * 5 + y * 3) % 17 < 2:
+            return mid
+        return dark if grain < 0.58 else mid
+
+    if name.endswith("crystal"):
+        # Faceted diagonal planes and bright fracture edges.
+        facet = (x * 2 + y + (x // 8) * 3) % 11
+        if facet in (0, 1):
+            return bright
+        if facet in (2, 3, 4):
+            return accent
+        return mid if grain > 0.2 else dark
+
+    if "depthstone" in name:
+        # Deep stone has branching, angular fissures.
+        crack = ((x + y * 2) % 13 in (0, 1) or
+                 (x - y * 3) % 17 in (0, 1))
+        if crack:
+            return bright if (x + y) % 3 == 0 else accent
+        return mid if grain > 0.3 else dark
+
+    if name.endswith("stone"):
+        # Broad mineral plates with broken seams.
+        seam = ((x + 2 * y) % 15 == 0 or (2 * x - y) % 19 == 0)
+        if seam:
+            return bright if (x + y) % 4 == 0 else accent
+        return mid if grain > 0.28 else dark
+
+    if "lamp_glow" in name:
+        ring = abs(math.hypot(x - 15.5, y - 15.5) - 10)
+        if ring < 1.7 or (x + y) % 9 in (0, 1):
+            return bright
+        return accent if grain > 0.35 else mid
+
+    if "lamp_gold" in name:
+        return bright if (x + y) % 8 in (0, 1) else accent if grain > 0.4 else mid
+
+    if "lamp_metal" in name:
+        return bright if x % 8 == 0 or y % 8 == 0 else mid if grain > 0.3 else dark
+
+    return mid if grain > 0.25 else dark
+
 
 def generate(name, palette):
     rng = random.Random("AETHERIUM:" + name)
@@ -47,30 +119,21 @@ def generate(name, palette):
         row = []
         for x in range(SIZE):
             grain = rng.random()
-            wave = (math.sin((x + y * 0.37) * 0.72) + math.cos((y - x * 0.21) * 0.61)) * 0.5
-            color = dark if grain < 0.18 else mid if grain < 0.79 else accent
-            if wave > 0.72 and grain > 0.48:
-                color = accent
-            seam = abs(math.sin((x * 0.63 + y * 0.41) + math.sin(y * 0.31))) < 0.075
-            if name.endswith("crystal") and ((x + y * 2) % 13 in (0, 1)):
-                seam = True
-            if "ore" in name and grain > 0.73 and ((x * 3 + y * 5) % 11 < 3):
-                seam = True
-            if "lamp_glow" in name and (x + y) % 7 in (0, 1, 2):
-                seam = True
-            if seam:
-                color = bright if rng.random() > 0.55 else accent
-            elif grain > 0.965:
+            color = motif_color(name, x, y, grain, dark, mid, accent, bright)
+            # Sparse highlights add texture without destroying each material's motif.
+            if grain > 0.992 and "ore" not in name:
                 color = bright
             row.append(color)
         pixels.append(row)
     write_png(OUT / (name + ".png"), pixels)
 
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, palette in PALETTES.items():
         generate(name, palette)
-    print(f"Generated {len(PALETTES)} textures at {OUT}")
+    print(f"Generated {len(PALETTES)} distinct AETHERIUM textures at {OUT}")
+
 
 if __name__ == "__main__":
     main()
