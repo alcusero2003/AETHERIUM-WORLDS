@@ -1,5 +1,12 @@
 # Changelog — AETHERIUM-WORLDS
 
+## 0.6.0 — Paper plugin / 0.4.0 — Resource pack
+- Efectos de partículas y sonido al colocar o romper cristales celestiales y dracónicos.
+- Texturas de cristales con facetas, fracturas luminosas y vetas de piedra volcánica refinadas.
+- Versionado y guía de instalación sincronizados con AETHERIUM-VISUALS 0.4.0.
+
+
+
 ## 0.3.1 — Paper plugin
 - Compatibilidad corregida con Paper 1.21.4: las herramientas usan los nombres modernos de encantamientos de Bukkit.
 - El resource pack permanece en 0.3.0.
