@@ -1,0 +1,41 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "entries": [
+      {
+        "threshold": 3002,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_auralita_axe"
+        }
+      },
+      {
+        "threshold": 3007,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_nebularis_axe"
+        }
+      },
+      {
+        "threshold": 3012,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_vulkarita_axe"
+        }
+      },
+      {
+        "threshold": 3017,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_draconita_axe"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/netherite_axe"
+    }
+  }
+}
