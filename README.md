@@ -1,6 +1,6 @@
 # AETHERIUM-WORLDS
 
-**Versiones actuales:** Paper plugin `0.9.0` · Resource pack `0.5.0` · Cliente Fabric `AETHERIUM-VISUALS 0.4.0` · Minecraft Java 1.21.4
+**Versiones actuales:** Paper plugin `1.0.0` · Resource pack `0.6.0` · Cliente Fabric `AETHERIUM-VISUALS 0.4.0` · Minecraft Java 1.21.4
 
 Repositorio de mundos flotantes, bloques, minerales, herramientas, decoraciones y recursos visuales de AETHERIUM.
 
@@ -37,6 +37,17 @@ Las herramientas usan ítems netherite como soporte técnico, con PDC, encantami
 - Brasero de Brasas Dracónicas: objeto ornamental con forma de brasero.
 
 Los ocho elementos reutilizan el registro de bloques AETHERIUM existente: no crean mundos ni entidades adicionales. Se entregan mediante `/aetheriumblock give <id>`, se colocan como bloques y mantienen identidad persistente del plugin.
+
+## Árboles propios de cada mundo
+### Árbol Nimbo — Islas Celestiales
+- Tronco con corteza pálida estriada, ramificación horizontal y nudos.
+- Hojas de copa en capas, con silueta de nube y destellos de floración.
+
+### Árbol Brasaférrea — Islas Dracónicas
+- Tronco retorcido y carbonizado, con vetas de savia incandescente.
+- Hojas angulosas y espinosas con puntas de brasa.
+
+Cada especie tiene bloques independientes de tronco y hojas, modelos geométricos distintos y texturas propias; no son recolores de una misma pieza. Se pueden combinar manualmente para construir árboles personalizados.
 
 ## Lámparas dracónicas
 - Farol del Dragón Ancestral: farol enjaulado con núcleo luminoso.
