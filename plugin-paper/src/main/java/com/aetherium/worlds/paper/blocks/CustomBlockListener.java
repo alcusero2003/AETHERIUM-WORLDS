@@ -2,6 +2,8 @@ package com.aetherium.worlds.paper.blocks;
 
 import org.bukkit.GameMode;
 import org.bukkit.Material;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -33,6 +35,7 @@ public final class CustomBlockListener implements Listener {
         AetheriumBlockType type = registry.typeFromItem(event.getItemInHand());
         if (type == null) return;
         registry.place(event.getBlockPlaced(), type);
+        playPlacementFeedback(event.getBlockPlaced(), type);
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -50,6 +53,7 @@ public final class CustomBlockListener implements Listener {
         }
 
         registry.removeLampLight(block, type);
+        playBreakFeedback(block, type);
         event.setDropItems(false);
         if (event.getPlayer().getGameMode() == GameMode.CREATIVE) return;
 
@@ -64,6 +68,30 @@ public final class CustomBlockListener implements Listener {
                     materials.createRaw(type.material(), amount));
         } else {
             block.getWorld().dropItemNaturally(block.getLocation(), registry.createItem(type));
+        }
+    }
+
+    private void playPlacementFeedback(Block block, AetheriumBlockType type) {
+        if (type == AetheriumBlockType.CELESTIAL_CRYSTAL) {
+            block.getWorld().spawnParticle(Particle.END_ROD, block.getLocation().add(0.5, 0.7, 0.5),
+                    10, 0.25, 0.35, 0.25, 0.015);
+            block.getWorld().playSound(block.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.7f, 1.35f);
+        } else if (type == AetheriumBlockType.DRACONIC_CRYSTAL) {
+            block.getWorld().spawnParticle(Particle.FLAME, block.getLocation().add(0.5, 0.6, 0.5),
+                    12, 0.25, 0.3, 0.25, 0.015);
+            block.getWorld().playSound(block.getLocation(), Sound.BLOCK_FIRE_AMBIENT, 0.7f, 0.8f);
+        }
+    }
+
+    private void playBreakFeedback(Block block, AetheriumBlockType type) {
+        if (type == AetheriumBlockType.CELESTIAL_CRYSTAL) {
+            block.getWorld().spawnParticle(Particle.END_ROD, block.getLocation().add(0.5, 0.5, 0.5),
+                    18, 0.35, 0.35, 0.35, 0.025);
+            block.getWorld().playSound(block.getLocation(), Sound.BLOCK_AMETHYST_CLUSTER_BREAK, 0.8f, 1.1f);
+        } else if (type == AetheriumBlockType.DRACONIC_CRYSTAL) {
+            block.getWorld().spawnParticle(Particle.LAVA, block.getLocation().add(0.5, 0.5, 0.5),
+                    14, 0.3, 0.3, 0.3, 0.02);
+            block.getWorld().playSound(block.getLocation(), Sound.BLOCK_MAGMA_BLOCK_BREAK, 0.8f, 0.9f);
         }
     }
 
