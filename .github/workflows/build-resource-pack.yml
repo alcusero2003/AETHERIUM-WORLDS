@@ -6,6 +6,7 @@ on:
     paths:
       - "resource-pack/**"
       - "tools/generate_textures.py"
+      - "VERSION"
       - ".github/workflows/build-resource-pack.yml"
   workflow_dispatch:
 
@@ -17,14 +18,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Read project version
+        id: version
+        run: echo "value=$(cat VERSION | tr -d '\\r\\n')" >> "$GITHUB_OUTPUT"
       - name: Generate pixel textures
         run: python tools/generate_textures.py
       - name: Package resource pack
         run: |
+          VERSION="${{ steps.version.outputs.value }}"
           cd resource-pack
-          zip -r ../AETHERIUM-WORLDS-Resource-Pack-0.1.0.zip pack.mcmeta assets
+          zip -r "../AETHERIUM-WORLDS-Resource-Pack-${VERSION}.zip" pack.mcmeta assets
       - uses: actions/upload-artifact@v4
         with:
-          name: AETHERIUM-WORLDS-Resource-Pack-0.1.0
-          path: AETHERIUM-WORLDS-Resource-Pack-0.1.0.zip
+          name: AETHERIUM-WORLDS-Resource-Pack-${{ steps.version.outputs.value }}
+          path: AETHERIUM-WORLDS-Resource-Pack-${{ steps.version.outputs.value }}.zip
           if-no-files-found: error
