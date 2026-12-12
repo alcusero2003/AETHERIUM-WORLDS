@@ -30,8 +30,8 @@ public enum AetheriumBlockType {
     DRACONIC_OBSIDIAN_TILES("draconic_obsidian_tiles", "Losas de Obsidiana Dracónica", ChatColor.GOLD, Instrument.BASS_DRUM, 21, null),
     DRACONIC_SCALE_PILLAR("draconic_scale_pillar", "Pilar de Escamas Dracónicas", ChatColor.GOLD, Instrument.COW_BELL, 22, null),
     DRACONIC_EMBER_BRAZIER("draconic_ember_brazier", "Brasero de Brasas Dracónicas", ChatColor.GOLD, Instrument.PLING, 23, null),
-    CELESTIAL_NIMBUS_LOG("celestial_nimbus_log", "Tronco del Árbol Nimbo", ChatColor.AQUA, Instrument.HARP, 24, null),
-    CELESTIAL_NIMBUS_LEAVES("celestial_nimbus_leaves", "Hojas del Árbol Nimbo", ChatColor.WHITE, Instrument.HARP, 23, null),
+    CELESTIAL_NIMBUS_LOG("celestial_nimbus_log", "Tronco del Árbol Nimbo", ChatColor.AQUA, Instrument.PIANO, 24, null),
+    CELESTIAL_NIMBUS_LEAVES("celestial_nimbus_leaves", "Hojas del Árbol Nimbo", ChatColor.WHITE, Instrument.PIANO, 23, null),
     DRACONIC_EMBERWOOD_LOG("draconic_emberwood_log", "Tronco del Árbol Brasaférrea", ChatColor.DARK_RED, Instrument.BASS_DRUM, 24, null),
     DRACONIC_EMBERWOOD_LEAVES("draconic_emberwood_leaves", "Hojas del Árbol Brasaférrea", ChatColor.RED, Instrument.BASS_DRUM, 23, null);
 
