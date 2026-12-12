@@ -14,14 +14,14 @@ PALETTES = {
     "celestial_soil": ((67, 91, 75), (104, 128, 91), (151, 157, 116), (177, 191, 151)),
     "celestial_stone": ((74, 91, 111), (105, 128, 147), (145, 164, 176), (190, 207, 211)),
     "celestial_crystal": ((74, 48, 112), (118, 78, 164), (177, 132, 218), (225, 207, 255)),
-    "aether_copper_ore": ((65, 76, 82), (102, 116, 119), (177, 104, 54), (226, 159, 91)),
-    "aether_diamond_ore": ((61, 78, 92), (102, 130, 145), (75, 207, 215), (181, 250, 247)),
+    "aether_copper_ore": ((27, 48, 58), (43, 101, 112), (62, 198, 190), (193, 255, 241)),
+    "aether_diamond_ore": ((31, 28, 64), (72, 55, 123), (151, 103, 225), (232, 207, 255)),
     "celestial_depthstone": ((42, 54, 69), (73, 91, 112), (126, 151, 172), (194, 219, 230)),
     "draconic_soil": ((73, 39, 34), (111, 54, 39), (153, 78, 47), (194, 116, 67)),
     "draconic_stone": ((35, 35, 41), (62, 57, 58), (99, 67, 61), (137, 82, 65)),
     "draconic_crystal": ((48, 24, 26), (103, 35, 28), (191, 66, 24), (255, 155, 49)),
-    "draconic_gold_ore": ((37, 38, 41), (72, 67, 58), (190, 139, 42), (255, 211, 91)),
-    "draconic_core_ore": ((25, 24, 30), (71, 31, 34), (157, 42, 35), (255, 91, 43)),
+    "draconic_gold_ore": ((42, 28, 24), (91, 46, 31), (211, 104, 37), (255, 210, 101)),
+    "draconic_core_ore": ((23, 17, 25), (70, 23, 42), (174, 34, 67), (255, 126, 90)),
     "draconic_depthstone": ((23, 21, 24), (48, 36, 38), (91, 47, 43), (145, 66, 51)),
     "draconic_lamp_metal": ((19, 20, 25), (45, 42, 44), (86, 65, 56), (133, 99, 67)),
     "draconic_lamp_gold": ((74, 43, 20), (145, 91, 30), (218, 164, 61), (255, 220, 116)),
@@ -128,11 +128,59 @@ def generate(name, palette):
     write_png(OUT / (name + ".png"), pixels)
 
 
+ITEM_PALETTES = {
+    "raw_auralita": ((25, 63, 70), (49, 151, 150), (111, 235, 218), (221, 255, 242)),
+    "ingot_auralita": ((21, 69, 76), (50, 150, 146), (123, 231, 211), (230, 255, 244)),
+    "raw_nebularis": ((43, 31, 82), (94, 65, 151), (165, 119, 235), (241, 222, 255)),
+    "ingot_nebularis": ((42, 31, 79), (105, 73, 171), (186, 143, 245), (250, 233, 255)),
+    "raw_vulkarita": ((75, 34, 20), (150, 66, 28), (230, 126, 42), (255, 222, 126)),
+    "ingot_vulkarita": ((76, 37, 20), (164, 82, 29), (237, 151, 55), (255, 235, 160)),
+    "raw_draconita": ((45, 18, 35), (115, 25, 55), (207, 48, 76), (255, 151, 123)),
+    "ingot_draconita": ((48, 18, 34), (132, 29, 60), (224, 66, 91), (255, 190, 158)),
+}
+
+
+def generate_item(name, palette):
+    """Draw a transparent, distinct raw shard or forged ingot sprite."""
+    rng = random.Random("AETHERIUM:ITEM:" + name)
+    dark, mid, accent, bright = palette
+    pixels = []
+    is_raw = name.startswith("raw_")
+    for y in range(SIZE):
+        row = []
+        for x in range(SIZE):
+            if is_raw:
+                # Irregular faceted crystal/ore nugget silhouette.
+                inside = ((x in range(8, 24) and y in range(5, 27))
+                          and not ((x < 11 or x > 20) and (y < 9 or y > 22))
+                          and ((x + y) % 13 not in (0, 1)))
+            else:
+                # Distinct forged ingot silhouette with chamfered ends.
+                inside = (y in range(11, 22) and x in range(5, 27)
+                          and not ((x < 8 or x > 23) and (y < 14 or y > 18)))
+            if not inside:
+                row.append((0, 0, 0, 0))
+                continue
+            grain = rng.random()
+            if (x + y) % 9 == 0:
+                color = bright
+            elif (x * 3 + y * 5) % 7 < 2:
+                color = accent
+            else:
+                color = mid if grain > 0.3 else dark
+            row.append((*color, 255))
+        pixels.append(row)
+    write_png(OUT.parent / "item" / (name + ".png"), pixels)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    (OUT.parent / "item").mkdir(parents=True, exist_ok=True)
     for name, palette in PALETTES.items():
         generate(name, palette)
-    print(f"Generated {len(PALETTES)} distinct AETHERIUM textures at {OUT}")
+    for name, palette in ITEM_PALETTES.items():
+        generate_item(name, palette)
+    print(f"Generated {len(PALETTES)} block and {len(ITEM_PALETTES)} item textures at {OUT.parent}")
 
 
 if __name__ == "__main__":
