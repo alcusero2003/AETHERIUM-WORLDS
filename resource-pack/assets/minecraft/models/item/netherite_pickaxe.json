@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minecraft:item/netherite_pickaxe"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 3001
+      },
+      "model": "aetherium:item/tool_auralita_pickaxe"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3006
+      },
+      "model": "aetherium:item/tool_nebularis_pickaxe"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3011
+      },
+      "model": "aetherium:item/tool_vulkarita_pickaxe"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3016
+      },
+      "model": "aetherium:item/tool_draconita_pickaxe"
+    }
+  ]
+}
