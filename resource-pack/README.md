@@ -1,6 +1,6 @@
 # AETHERIUM-WORLDS Resource Pack
 
-**Versión:** 0.5.0  
+**Versión:** 0.6.0  
 **Minecraft Java:** 1.21.4 · **Pack format:** 46
 
 Paquete visual para los mundos Celestial y Dracónico. Las texturas se generan de forma determinista con pixel-art de 32×32 para mantener un tamaño ligero y un estilo coherente.
@@ -18,11 +18,11 @@ Paquete visual para los mundos Celestial y Dracónico. Las texturas se generan d
 
 ## Integración técnica
 - Los bloques del servidor usan Note Block como bloque portador. En las lámparas, `powered=false` selecciona el modelo apoyado y `powered=true` el modelo colgante; el plugin decide el estado según la cara de colocación.
-- Los objetos usan Custom Model Data del 1001 al 1015.
+- Los objetos usan Custom Model Data del 1001 al 1027.
 - En Minecraft 1.21.4, los materiales (2001–2008) y las 20 herramientas (3001–3020) usan definiciones modernas en `assets/minecraft/items/` con `range_dispatch`; no dependen únicamente de los antiguos `overrides`.
 - Los Note Blocks normales mantienen su representación vanilla.
-- El plugin Paper 0.8.1 administra la identidad, colocación, drops y efectos de interacción.
-- El mod cliente AETHERIUM-VISUALS 0.4.0 agrega partículas ambientales y efectos de fluidos sincronizados por mundo.
+- El plugin Paper 1.0.0 administra la identidad, colocación, drops y efectos de interacción.
+- El mod cliente AETHERIUM-VISUALS 0.5.0 agrega partículas ambientales y efectos de fluidos sincronizados por mundo.
 - No requiere shaders ni GeckoLib.
 
 ## Generación y validación
