@@ -36,6 +36,10 @@ PALETTES = {
     "draconic_obsidian_tiles": ((16, 18, 28), (35, 31, 48), (80, 43, 68), (166, 58, 68)),
     "draconic_scale_pillar": ((34, 20, 22), (82, 33, 32), (151, 56, 42), (235, 126, 63)),
     "draconic_ember_brazier": ((27, 21, 24), (76, 40, 35), (169, 66, 38), (255, 177, 71)),
+    "celestial_sky_lantern_frame": ((24, 32, 55), (55, 76, 119), (132, 160, 204), (235, 220, 166)),
+    "celestial_sky_lantern_glass": ((65, 93, 145), (111, 151, 207), (194, 222, 255), (255, 244, 204)),
+    "draconic_ember_brazier_metal": ((22, 19, 24), (55, 38, 37), (119, 64, 47), (201, 126, 71)),
+    "draconic_ember_brazier_ember": ((73, 17, 17), (156, 35, 21), (237, 82, 25), (255, 207, 82)),
 }
 
 
@@ -139,6 +143,20 @@ def motif_color(name, x, y, grain, dark, mid, accent, bright):
             return bright if (x + y) % 5 == 0 else accent
         return mid if grain > 0.28 else dark
 
+    if "lantern_frame" in name:
+        # Midnight-blue metal with gold corner rivets and engraved bands.
+        edge = x in (3, 4, 27, 28) or y in (3, 4, 27, 28)
+        rivet = x % 8 in (0, 1) and y % 8 in (0, 1)
+        if rivet:
+            return bright
+        return dark if edge else accent if grain > 0.5 else mid
+
+    if "lantern_glass" in name:
+        # Frosted celestial glass with a luminous central star.
+        star = abs(x - 15.5) + abs(y - 15.5) <= 5
+        rays = (x + y) % 11 in (0, 1) or (x - y) % 13 in (0, 1)
+        return bright if star or rays and grain > 0.45 else accent if grain > 0.25 else mid
+
     if "lantern" in name:
         # Architectural lantern: dark frame around a luminous central pane.
         frame = x in (4, 5, 26, 27) or y in (3, 4, 27, 28)
@@ -148,6 +166,18 @@ def motif_color(name, x, y, grain, dark, mid, accent, bright):
         if center:
             return bright if (x + y) % 5 == 0 else accent
         return mid
+
+    if "brazier_metal" in name:
+        # Forged iron with riveted bands and dark hammered recesses.
+        rivet = x % 8 in (0, 1) and y % 8 in (0, 1)
+        band = y % 8 in (0, 1)
+        return bright if rivet else accent if band else mid if grain > 0.35 else dark
+
+    if "brazier_ember" in name:
+        # Layered hot coals with a bright molten core.
+        core = abs(x - 15.5) + abs(y - 15.5) < 8
+        sparks = (x * 3 + y * 5) % 17 in (0, 1)
+        return bright if core or sparks and grain > 0.55 else accent if grain > 0.25 else mid
 
     if "brazier" in name:
         # Four-legged iron bowl with ember-colored center.
