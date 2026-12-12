@@ -1,0 +1,41 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "entries": [
+      {
+        "threshold": 3001,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_auralita_pickaxe"
+        }
+      },
+      {
+        "threshold": 3006,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_nebularis_pickaxe"
+        }
+      },
+      {
+        "threshold": 3011,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_vulkarita_pickaxe"
+        }
+      },
+      {
+        "threshold": 3016,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:item/tool_draconita_pickaxe"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/netherite_pickaxe"
+    }
+  }
+}
