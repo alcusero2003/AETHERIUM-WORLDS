@@ -1,0 +1,56 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/paper"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 2001
+      },
+      "model": "aetherium:item/raw_auralita"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2002
+      },
+      "model": "aetherium:item/ingot_auralita"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2003
+      },
+      "model": "aetherium:item/raw_nebularis"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2004
+      },
+      "model": "aetherium:item/ingot_nebularis"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2005
+      },
+      "model": "aetherium:item/raw_vulkarita"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2006
+      },
+      "model": "aetherium:item/ingot_vulkarita"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2007
+      },
+      "model": "aetherium:item/raw_draconita"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2008
+      },
+      "model": "aetherium:item/ingot_draconita"
+    }
+  ]
+}
