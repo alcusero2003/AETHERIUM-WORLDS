@@ -1,6 +1,6 @@
 # AETHERIUM-WORLDS
 
-**Versiones actuales:** Paper plugin `0.8.1` · Resource pack `0.4.2` · Cliente Fabric `AETHERIUM-VISUALS 0.4.0` · Minecraft Java 1.21.4
+**Versiones actuales:** Paper plugin `0.9.0` · Resource pack `0.4.2` · Cliente Fabric `AETHERIUM-VISUALS 0.19.0` · Minecraft Java 1.21.4
 
 Repositorio de mundos flotantes, bloques, minerales, herramientas, decoraciones y recursos visuales de AETHERIUM.
 
@@ -70,7 +70,7 @@ El plugin Paper registra el canal `aetherium:world_theme` y envía un byte al cl
 - `1`: `aetherium_celestial`; activa el tinte arcoíris del agua y partículas ambientales celestiales.
 - `2`: `aetherium_draconic`; activa el tinte de brasas de la lava y partículas de ceniza dracónica.
 
-El mod cliente `AETHERIUM-VISUALS 0.4.0` recibe ese mensaje y limita cada efecto a su mundo correspondiente. Las teclas `V` y `B` permiten desactivar o reactivar manualmente cada efecto. El mod reutiliza las texturas vanilla y no requiere shaders ni GeckoLib.
+El mod cliente `AETHERIUM-VISUALS 0.19.0` recibe ese mensaje y limita cada efecto a su mundo correspondiente. Las teclas `V` y `B` permiten desactivar o reactivar manualmente cada efecto. El mod reutiliza las texturas vanilla y no requiere shaders ni GeckoLib.
 
 **Instalación:** colocar `plugin-paper-0.8.1.jar` en `plugins/` del servidor Paper 1.21.4 y `aetherium-visuals-0.4.0.jar` en `mods/` del cliente Fabric 1.21.4, junto con Fabric API 0.119.2+1.21.4. Instalar también el resource pack `0.4.2` para los modelos y texturas personalizados.
 
@@ -81,3 +81,8 @@ El mod cliente `AETHERIUM-VISUALS 0.4.0` recibe ese mensaje y limita cada efecto
 
 ## Limitación técnica
 Paper no registra IDs nativos personalizados de bloques o biomas. Los bloques usan Note Block como portador y los ítems usan materiales vanilla con PDC y CustomModelData. Los modelos requieren el resource pack. Los efectos de agua y lava se representan en el cliente Fabric; la generación y las mecánicas siguen bajo autoridad del servidor Paper.
+
+
+## Integración AETHERIUM-CORE 0.2.0
+
+Esta versión declara AETHERIUM-CORE como dependencia opcional de orden de carga (`softdepend`). WORLDS conserva su funcionamiento autónomo cuando CORE no está instalado. La conexión mediante API compartida se activará cuando se publique el artefacto estable de Core API; no se simula una integración que todavía no está implementada.
