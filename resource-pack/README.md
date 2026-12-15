@@ -28,3 +28,5 @@ Desde la raíz del repositorio:
 python tools/generate_textures.py
 ```
 El workflow **Build AETHERIUM resource pack** genera las imágenes PNG, valida los JSON y empaqueta el ZIP como artefacto de GitHub Actions.
+
+El paquete se publica como artefacto independiente: `AETHERIUM-WORLDS-Resource-Pack-0.4.2`.
