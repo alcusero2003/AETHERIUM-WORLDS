@@ -10,7 +10,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 /**
  * Opens the AETHERIUM client menu through the Fabric plugin-message channel.
- * The client must register a compatible receiver for aetherium:open_menu.
+ * The dedicated command avoids colliding with AETHERIUM-CORE's /aetherium command.
  */
 public final class MenuCommand implements CommandExecutor {
     public static final String CHANNEL = "aetherium:open_menu";
@@ -19,9 +19,9 @@ public final class MenuCommand implements CommandExecutor {
 
     public MenuCommand(JavaPlugin plugin) {
         this.plugin = plugin;
-        PluginCommand command = plugin.getCommand("aetherium");
+        PluginCommand command = plugin.getCommand("aetheriummenu");
         if (command == null) {
-            throw new IllegalStateException("Falta /aetherium en plugin.yml");
+            throw new IllegalStateException("Falta /aetheriummenu en plugin.yml");
         }
         Bukkit.getMessenger().registerOutgoingPluginChannel(plugin, CHANNEL);
         command.setExecutor(this);
