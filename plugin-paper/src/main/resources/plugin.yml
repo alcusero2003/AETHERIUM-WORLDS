@@ -2,12 +2,13 @@ name: AETHERIUM-WORLDS
 version: ${version}
 main: com.aetherium.worlds.paper.AetheriumWorldsPlugin
 api-version: '1.21'
-description: Mundos flotantes, minerales originales fundibles y decoraciones dracónicas de AETHERIUM.
+description: Mundos flotantes, minerales originales fundibles y decoraciones de AETHERIUM.
 author: AETHERIUM
+softdepend: [AetheriumCore]
 commands:
-  aetherium:
+  aetheriummenu:
     description: Abre el menú principal de AETHERIUM en el mod cliente.
-    usage: /aetherium
+    usage: /aetheriummenu
   aetheriumblock:
     description: Obtiene bloques personalizados de AETHERIUM.
     usage: /aetheriumblock give <id>
