@@ -1,6 +1,6 @@
 # AETHERIUM-WORLDS
 
-**Versiones actuales:** Paper plugin `1.0.1` · Resource pack `0.6.1` · Cliente Fabric `AETHERIUM-VISUALS 0.19.0` · Minecraft Java 1.21.4 · Java 21.
+**Versiones actuales:** Paper plugin `1.0.1` · Resource pack `0.6.1` · Cliente Fabric `AETHERIUM-VISUALS 0.34.0` · Minecraft Java 1.21.4 · Java 21.
 
 Repositorio de mundos flotantes, minerales, herramientas, bloques decorativos y recursos visuales de AETHERIUM.
 
@@ -9,7 +9,7 @@ Repositorio de mundos flotantes, minerales, herramientas, bloques decorativos y 
 - AETHERIUM-WORLDS funciona como plugin Paper y mantiene la autoridad del servidor.
 - Declara AETHERIUM-CORE como dependencia opcional de carga; WORLDS sigue funcionando sin CORE.
 - La API compartida de CORE todavía no se invoca desde WORLDS: la integración runtime queda pendiente de publicar y conectar el artefacto estable de Core API.
-- El mod AETHERIUM-VISUALS 0.19.0 recibe los mensajes visuales del servidor.
+- El mod AETHERIUM-VISUALS 0.34.0 recibe los mensajes visuales del servidor.
 - El comando del menú es `/aetheriummenu`. Se usa ese nombre para no colisionar con `/aetherium`, reservado por AETHERIUM-CORE.
 
 ## Mundos y minerales
@@ -92,12 +92,12 @@ El plugin Paper registra el canal `aetherium:world_theme` y envía un byte al cl
 - `1`: `aetherium_celestial`; activa el tinte arcoíris del agua y partículas ambientales celestiales.
 - `2`: `aetherium_draconic`; activa el tinte de brasas de la lava y partículas de ceniza dracónica.
 
-El mod cliente AETHERIUM-VISUALS 0.19.0 recibe ese mensaje y limita cada efecto a su mundo correspondiente. Las teclas `V` y `B` permiten desactivar o reactivar manualmente cada efecto.
+El mod cliente AETHERIUM-VISUALS 0.34.0 recibe ese mensaje y limita cada efecto a su mundo correspondiente. Las teclas `V` y `B` permiten desactivar o reactivar manualmente cada efecto.
 
 ## Instalación
 
 - Servidor: `AETHERIUM-WORLDS-1.0.1.jar` en `plugins/` de Paper 1.21.4.
-- Cliente: `aetherium-visuals-0.19.0.jar` en `mods/` de Fabric 1.21.4, junto con Fabric API 0.119.2+1.21.4.
+- Cliente: `aetherium-visuals-0.34.0.jar` en `mods/` de Fabric 1.21.4, junto con Fabric API 0.119.2+1.21.4.
 - Recursos: instalar el resource pack AETHERIUM-WORLDS 0.6.1.
 
 ## Compilación y validación
