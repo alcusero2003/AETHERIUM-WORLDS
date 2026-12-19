@@ -85,6 +85,27 @@ public final class CustomBlockListener implements Listener {
             block.getWorld().spawnParticle(Particle.FLAME, block.getLocation().add(0.5, 0.6, 0.5),
                     12, 0.25, 0.3, 0.25, 0.015);
             block.getWorld().playSound(block.getLocation(), Sound.BLOCK_FIRE_AMBIENT, 0.7f, 0.8f);
+        } else if (type == AetheriumBlockType.CELESTIAL_RUNIC_PILLAR
+                || type == AetheriumBlockType.CELESTIAL_JADE_PEDESTAL) {
+            block.getWorld().spawnParticle(Particle.END_ROD, block.getLocation().add(0.5, 0.8, 0.5),
+                    8, 0.2, 0.45, 0.2, 0.008);
+            block.getWorld().playSound(block.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.55f, 1.45f);
+        } else if (type == AetheriumBlockType.CELESTIAL_SKY_LANTERN) {
+            block.getWorld().spawnParticle(Particle.END_ROD, block.getLocation().add(0.5, 0.7, 0.5),
+                    14, 0.18, 0.3, 0.18, 0.012);
+            block.getWorld().playSound(block.getLocation(), Sound.BLOCK_LANTERN_PLACE, 0.7f, 1.2f);
+        } else if (type == AetheriumBlockType.DRACONIC_SCALE_PILLAR) {
+            block.getWorld().spawnParticle(Particle.FLAME, block.getLocation().add(0.5, 0.8, 0.5),
+                    6, 0.18, 0.4, 0.18, 0.004);
+            block.getWorld().playSound(block.getLocation(), Sound.BLOCK_STONE_PLACE, 0.7f, 0.75f);
+        } else if (type == AetheriumBlockType.DRACONIC_EMBER_BRAZIER) {
+            block.getWorld().spawnParticle(Particle.FLAME, block.getLocation().add(0.5, 0.9, 0.5),
+                    16, 0.22, 0.25, 0.22, 0.012);
+            block.getWorld().playSound(block.getLocation(), Sound.BLOCK_FIRE_AMBIENT, 0.8f, 0.9f);
+        } else if (type == AetheriumBlockType.CELESTIAL_MARBLE_BRICKS
+                || type == AetheriumBlockType.DRACONIC_BASALT_BRICKS
+                || type == AetheriumBlockType.DRACONIC_OBSIDIAN_TILES) {
+            block.getWorld().playSound(block.getLocation(), Sound.BLOCK_STONE_PLACE, 0.65f, 1.1f);
         }
     }
 
@@ -93,10 +114,21 @@ public final class CustomBlockListener implements Listener {
             block.getWorld().spawnParticle(Particle.END_ROD, block.getLocation().add(0.5, 0.5, 0.5),
                     18, 0.35, 0.35, 0.35, 0.025);
             block.getWorld().playSound(block.getLocation(), Sound.BLOCK_AMETHYST_CLUSTER_BREAK, 0.8f, 1.1f);
-        } else if (type == AetheriumBlockType.DRACONIC_CRYSTAL) {
+        } else if (type == AetheriumBlockType.DRACONIC_CRYSTAL
+                || type == AetheriumBlockType.DRACONIC_EMBER_BRAZIER) {
             block.getWorld().spawnParticle(Particle.LAVA, block.getLocation().add(0.5, 0.5, 0.5),
                     14, 0.3, 0.3, 0.3, 0.02);
             block.getWorld().playSound(block.getLocation(), Sound.BLOCK_STONE_BREAK, 0.8f, 0.9f);
+        } else if (type == AetheriumBlockType.CELESTIAL_RUNIC_PILLAR
+                || type == AetheriumBlockType.CELESTIAL_JADE_PEDESTAL
+                || type == AetheriumBlockType.CELESTIAL_SKY_LANTERN) {
+            block.getWorld().spawnParticle(Particle.END_ROD, block.getLocation().add(0.5, 0.5, 0.5),
+                    10, 0.25, 0.25, 0.25, 0.02);
+            block.getWorld().playSound(block.getLocation(), Sound.BLOCK_AMETHYST_CLUSTER_BREAK, 0.7f, 1.1f);
+        } else if (type == AetheriumBlockType.DRACONIC_SCALE_PILLAR) {
+            block.getWorld().spawnParticle(Particle.ASH, block.getLocation().add(0.5, 0.5, 0.5),
+                    10, 0.25, 0.25, 0.25, 0.012);
+            block.getWorld().playSound(block.getLocation(), Sound.BLOCK_STONE_BREAK, 0.7f, 0.8f);
         }
     }
 

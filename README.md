@@ -1,8 +1,12 @@
 # AETHERIUM-WORLDS
 
-**Versiones actuales:** Paper plugin `0.8.1` · Resource pack `0.4.2` · Cliente Fabric `AETHERIUM-VISUALS 0.4.0` · Minecraft Java 1.21.4
+**Versiones actuales:** Paper plugin `1.0.1` · Resource pack `0.6.1` · Cliente Fabric `AETHERIUM-VISUALS 0.6.1` · Minecraft Java 1.21.4
 
 Repositorio de mundos flotantes, bloques, minerales, herramientas, decoraciones y recursos visuales de AETHERIUM.
+
+## Menú de AETHERIUM
+- `/aetherium` envía la señal al mod Fabric AETHERIUM-VISUALS para abrir el menú de cliente.
+- El comando verifica que el cliente haya registrado el canal compatible antes de enviar el mensaje.
 
 ## Mundos y minerales
 - **Islas Celestiales:** Auralita y Nébularis.
@@ -22,6 +26,32 @@ Repositorio de mundos flotantes, bloques, minerales, herramientas, decoraciones 
 Fabricación: herramienta de netherite correspondiente + cuatro lingotes auténticos del material. Las recetas son shapeless y comprueban los datos internos del lingote.
 
 Las herramientas usan ítems netherite como soporte técnico, con PDC, encantamientos y modelos/texturas personalizados.
+
+## Bloques y objetos decorativos de los dos mundos
+### Islas Celestiales
+- Ladrillos de Mármol Celestial: mampostería clara para templos y caminos.
+- Pilar Rúnico Celestial: columna ornamental con fuste y capiteles.
+- Pedestal de Jade Celestial: soporte para reliquias y decoración.
+- Farol de los Cielos: farol arquitectónico de tonos azulados y luz dorada.
+
+### Islas Dracónicas
+- Ladrillos de Basalto Dracónico: mampostería volcánica oscura.
+- Losas de Obsidiana Dracónica: pavimento oscuro con vetas rojizas.
+- Pilar de Escamas Dracónicas: columna con remates inspirados en escamas.
+- Brasero de Brasas Dracónicas: objeto ornamental con forma de brasero.
+
+Los ocho elementos reutilizan el registro de bloques AETHERIUM existente: no crean mundos ni entidades adicionales. Se entregan mediante `/aetheriumblock give <id>`, se colocan como bloques y mantienen identidad persistente del plugin.
+
+## Árboles propios de cada mundo
+### Árbol Nimbo — Islas Celestiales
+- Tronco con corteza pálida estriada, ramificación horizontal y nudos.
+- Hojas de copa en capas, con silueta de nube y destellos de floración.
+
+### Árbol Brasaférrea — Islas Dracónicas
+- Tronco retorcido y carbonizado, con vetas de savia incandescente.
+- Hojas angulosas y espinosas con puntas de brasa.
+
+Cada especie tiene bloques independientes de tronco y hojas, modelos geométricos distintos y texturas propias; no son recolores de una misma pieza. Se pueden combinar manualmente para construir árboles personalizados.
 
 ## Lámparas dracónicas
 - Farol del Dragón Ancestral: farol enjaulado con núcleo luminoso.

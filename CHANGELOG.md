@@ -1,5 +1,19 @@
 # Changelog — AETHERIUM-WORLDS
 
+## 1.0.0 — Paper plugin / 0.6.0 — Resource pack
+- Añadidas dos especies arbóreas completas: Árbol Nimbo y Árbol Brasaférrea.
+- Cada especie tiene bloques independientes de tronco y hojas, modelos 3D propios y texturas específicas de corteza y follaje.
+- Se agregan cuatro identificadores nuevos sin alterar los IDs ni CustomModelData de los bloques anteriores.
+- Las variantes Note Block y los modelos de inventario quedan registrados para ambas especies.
+
+
+## 0.9.0 — Paper plugin / 0.5.0 — Resource pack
+- Añadidos cuatro bloques y objetos decorativos para Islas Celestiales: mármol, pilar rúnico, pedestal de jade y farol arquitectónico.
+- Añadidos cuatro elementos para Islas Dracónicas: ladrillos de basalto, losas de obsidiana, pilar de escamas y brasero ornamental.
+- Se amplía el registro Paper, los estados Note Block, los modelos de inventario y la generación de texturas 32×32.
+- Se conservan los IDs y los CustomModelData existentes; los ocho nuevos modelos se agregan al final del registro.
+
+
 ## 0.8.1 — Paper plugin / 0.4.2 — Resource pack
 - Las tres lámparas dracónicas ahora se colocan normalmente sobre superficies y se suspenden al hacer clic en la cara inferior de un bloque sólido.
 - Se agregaron modelos colgantes independientes y una textura pixel-art de cadena metálica.

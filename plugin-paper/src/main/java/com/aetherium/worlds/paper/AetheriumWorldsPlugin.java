@@ -9,6 +9,7 @@ import com.aetherium.worlds.paper.command.WorldCommand;
 import com.aetherium.worlds.paper.generation.CelestialWaterHealingTask;
 import com.aetherium.worlds.paper.generation.WorldTheme;
 import com.aetherium.worlds.paper.listener.WorldEntrySpawnListener;
+import com.aetherium.worlds.paper.network.MenuCommand;
 import com.aetherium.worlds.paper.network.WorldVisualChannel;
 import com.aetherium.worlds.paper.tools.AetheriumToolRegistry;
 import org.bukkit.Bukkit;
@@ -22,6 +23,7 @@ public final class AetheriumWorldsPlugin extends JavaPlugin {
     private AetheriumMaterialRegistry materialRegistry;
     private AetheriumToolRegistry toolRegistry;
     private WorldVisualChannel worldVisualChannel;
+    private MenuCommand menuCommand;
 
     @Override
     public void onEnable() {
@@ -29,6 +31,7 @@ public final class AetheriumWorldsPlugin extends JavaPlugin {
 
         new CelestialWaterHealingTask(this).runTaskTimer(this, 20L, 20L);
         worldVisualChannel = new WorldVisualChannel(this);
+        menuCommand = new MenuCommand(this);
         getServer().getPluginManager().registerEvents(new WorldEntrySpawnListener(this), this);
 
         blockRegistry = new AetheriumBlockRegistry(this);
@@ -138,6 +141,9 @@ public final class AetheriumWorldsPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (menuCommand != null) {
+            menuCommand.unregister();
+        }
         if (worldVisualChannel != null) {
             worldVisualChannel.unregister();
         }

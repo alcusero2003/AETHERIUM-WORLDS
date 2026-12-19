@@ -108,6 +108,90 @@
           "type": "minecraft:model",
           "model": "aetherium:block/draconic_heart_lamp"
         }
+      },
+      {
+        "threshold": 1016,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/celestial_marble_bricks"
+        }
+      },
+      {
+        "threshold": 1017,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/celestial_runic_pillar"
+        }
+      },
+      {
+        "threshold": 1018,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/celestial_jade_pedestal"
+        }
+      },
+      {
+        "threshold": 1019,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/celestial_sky_lantern"
+        }
+      },
+      {
+        "threshold": 1020,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/draconic_basalt_bricks"
+        }
+      },
+      {
+        "threshold": 1021,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/draconic_obsidian_tiles"
+        }
+      },
+      {
+        "threshold": 1022,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/draconic_scale_pillar"
+        }
+      },
+      {
+        "threshold": 1023,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/draconic_ember_brazier"
+        }
+      },
+      {
+        "threshold": 1024,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/celestial_nimbus_log"
+        }
+      },
+      {
+        "threshold": 1025,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/celestial_nimbus_leaves"
+        }
+      },
+      {
+        "threshold": 1026,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/draconic_emberwood_log"
+        }
+      },
+      {
+        "threshold": 1027,
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherium:block/draconic_emberwood_leaves"
+        }
       }
     ],
     "fallback": {

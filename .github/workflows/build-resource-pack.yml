@@ -2,7 +2,7 @@ name: Build AETHERIUM resource pack
 
 on:
   push:
-    branches: [main, master]
+    branches: ['**']
     paths:
       - "resource-pack/**"
       - "tools/generate_textures.py"

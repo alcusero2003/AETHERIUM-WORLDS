@@ -21,7 +21,19 @@ public enum AetheriumBlockType {
     DRACONIC_DEPTHSTONE("draconic_depthstone", "Piedra Abisal Dracónica", ChatColor.DARK_RED, Instrument.GUITAR, 12, null),
     DRACONIC_LANTERN("draconic_lantern", "Farol del Dragón Ancestral", ChatColor.GOLD, Instrument.SNARE_DRUM, 13, null),
     DRACONIC_WALL_LAMP("draconic_wall_lamp", "Antorcha Cabeza de Dragón", ChatColor.RED, Instrument.STICKS, 14, null),
-    DRACONIC_HEART_LAMP("draconic_heart_lamp", "Lámpara Corazón Dracónico", ChatColor.DARK_RED, Instrument.BIT, 15, null);
+    DRACONIC_HEART_LAMP("draconic_heart_lamp", "Lámpara Corazón Dracónico", ChatColor.DARK_RED, Instrument.BIT, 15, null),
+    CELESTIAL_MARBLE_BRICKS("celestial_marble_bricks", "Ladrillos de Mármol Celestial", ChatColor.AQUA, Instrument.PIANO, 16, null),
+    CELESTIAL_RUNIC_PILLAR("celestial_runic_pillar", "Pilar Rúnico Celestial", ChatColor.AQUA, Instrument.GUITAR, 17, null),
+    CELESTIAL_JADE_PEDESTAL("celestial_jade_pedestal", "Pedestal de Jade Celestial", ChatColor.AQUA, Instrument.BELL, 18, null),
+    CELESTIAL_SKY_LANTERN("celestial_sky_lantern", "Farol de los Cielos", ChatColor.AQUA, Instrument.FLUTE, 19, null),
+    DRACONIC_BASALT_BRICKS("draconic_basalt_bricks", "Ladrillos de Basalto Dracónico", ChatColor.GOLD, Instrument.DIDGERIDOO, 20, null),
+    DRACONIC_OBSIDIAN_TILES("draconic_obsidian_tiles", "Losas de Obsidiana Dracónica", ChatColor.GOLD, Instrument.BASS_DRUM, 21, null),
+    DRACONIC_SCALE_PILLAR("draconic_scale_pillar", "Pilar de Escamas Dracónicas", ChatColor.GOLD, Instrument.COW_BELL, 22, null),
+    DRACONIC_EMBER_BRAZIER("draconic_ember_brazier", "Brasero de Brasas Dracónicas", ChatColor.GOLD, Instrument.PLING, 23, null),
+    CELESTIAL_NIMBUS_LOG("celestial_nimbus_log", "Tronco del Árbol Nimbo", ChatColor.AQUA, Instrument.PIANO, 24, null),
+    CELESTIAL_NIMBUS_LEAVES("celestial_nimbus_leaves", "Hojas del Árbol Nimbo", ChatColor.WHITE, Instrument.PIANO, 23, null),
+    DRACONIC_EMBERWOOD_LOG("draconic_emberwood_log", "Tronco del Árbol Brasaférrea", ChatColor.DARK_RED, Instrument.BASS_DRUM, 24, null),
+    DRACONIC_EMBERWOOD_LEAVES("draconic_emberwood_leaves", "Hojas del Árbol Brasaférrea", ChatColor.RED, Instrument.BASS_DRUM, 23, null);
 
     private final String id;
     private final String displayName;
@@ -80,9 +92,15 @@ public enum AetheriumBlockType {
         return null;
     }
 
+    /** Existing dragon lamps retain their hanging-placement behavior. */
     public boolean isLamp() {
         return this == DRACONIC_LANTERN || this == DRACONIC_WALL_LAMP
                 || this == DRACONIC_HEART_LAMP;
+    }
+
+    /** Decorative light sources also include the new celestial lantern and draconic brazier. */
+    public boolean emitsLight() {
+        return isLamp() || this == CELESTIAL_SKY_LANTERN || this == DRACONIC_EMBER_BRAZIER;
     }
 
     public boolean dropsResource() { return material != null; }
