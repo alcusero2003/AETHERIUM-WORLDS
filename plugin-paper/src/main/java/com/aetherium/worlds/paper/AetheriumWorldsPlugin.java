@@ -1,5 +1,6 @@
 package com.aetherium.worlds.paper;
 
+import com.aetherium.integration.AetheriumCoreLink;
 import com.aetherium.worlds.paper.blocks.AetheriumBlockRegistry;
 import com.aetherium.worlds.paper.blocks.AetheriumMaterialRegistry;
 import com.aetherium.worlds.paper.blocks.CustomBlockListener;
@@ -24,6 +25,7 @@ public final class AetheriumWorldsPlugin extends JavaPlugin {
     private AetheriumToolRegistry toolRegistry;
     private WorldVisualChannel worldVisualChannel;
     private MenuCommand menuCommand;
+    private AetheriumCoreLink coreLink;
 
     @Override
     public void onEnable() {
@@ -68,6 +70,7 @@ public final class AetheriumWorldsPlugin extends JavaPlugin {
         }
         toolCommand.setExecutor(new ToolCommand(toolRegistry));
 
+        coreLink = AetheriumCoreLink.connect(this, "aetherium:worlds");
         getLogger().info("AETHERIUM-WORLDS iniciado. Mundos: celestial, draconic. Bloques propios: "
                 + com.aetherium.worlds.paper.blocks.AetheriumBlockType.values().length
                 + ". Minerales fundibles: " + com.aetherium.worlds.paper.blocks.AetheriumMaterialType.values().length
@@ -141,6 +144,7 @@ public final class AetheriumWorldsPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (coreLink != null) coreLink.close();
         if (menuCommand != null) {
             menuCommand.unregister();
         }
