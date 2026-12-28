@@ -60,7 +60,7 @@ jobs:
                   if not target.is_file():
                       errors.append(f"{file}: missing parent {target}")
 
-          # Modern 1.21.4 item definitions must reference existing AETHERIUM models.
+          # Modern 26.4.1 item definitions must reference existing AETHERIUM models.
           for file, data in docs.items():
               if "/items/" not in file.as_posix():
                   continue
