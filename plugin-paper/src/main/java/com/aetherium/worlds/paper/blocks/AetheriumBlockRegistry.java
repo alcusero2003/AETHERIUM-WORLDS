@@ -82,7 +82,18 @@ public final class AetheriumBlockRegistry {
         return block.getRelative(0, hanging ? -1 : 1, 0);
     }
 
+    /**
+     * AETHERIUM blocks use reserved Note Block states only inside AETHERIUM worlds.
+     * Vanilla Note Blocks in every other world must remain ordinary vanilla blocks,
+     * even when their instrument/note happen to match one of our carrier states.
+     */
     public AetheriumBlockType typeFromBlock(Block block) {
+        if (block == null || block.getWorld() == null) return null;
+        String worldName = block.getWorld().getName();
+        if (worldName == null || !worldName.toLowerCase(java.util.Locale.ROOT)
+                .startsWith("aetherium_")) {
+            return null;
+        }
         return AetheriumBlockType.fromCarrier(block.getBlockData());
     }
 }
