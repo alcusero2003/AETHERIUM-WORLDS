@@ -1,7 +1,7 @@
 name: AETHERIUM-WORLDS
 version: ${version}
 main: com.aetherium.worlds.paper.AetheriumWorldsPlugin
-api-version: '1.21'
+api-version: '26.4.1'
 description: Mundos flotantes, minerales originales fundibles y decoraciones de AETHERIUM.
 author: AETHERIUM
 softdepend: [AetheriumCore]
