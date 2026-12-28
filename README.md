@@ -1,6 +1,6 @@
 # AETHERIUM-WORLDS
 
-**Versiones actuales:** Paper plugin `1.0.1` · Resource pack `0.6.1` · Cliente Fabric `AETHERIUM-VISUALS 0.34.0` · Minecraft Java 1.21.4 · Java 21.
+**Versiones actuales:** Paper plugin `1.0.1` · Resource pack `0.6.1` · Cliente Fabric `AETHERIUM-VISUALS 0.34.0` · Minecraft Java 26.4.1 · Java 25.
 
 Repositorio de mundos flotantes, minerales, herramientas, bloques decorativos y recursos visuales de AETHERIUM.
 
@@ -96,13 +96,13 @@ El mod cliente AETHERIUM-VISUALS 0.34.0 recibe ese mensaje y limita cada efecto 
 
 ## Instalación
 
-- Servidor: `AETHERIUM-WORLDS-1.0.1.jar` en `plugins/` de Paper 1.21.4.
-- Cliente: `aetherium-visuals-0.34.0.jar` en `mods/` de Fabric 1.21.4, junto con Fabric API 0.119.2+1.21.4.
+- Servidor: `AETHERIUM-WORLDS-1.0.1.jar` en `plugins/` de Paper 26.4.1.
+- Cliente: `aetherium-visuals-0.34.0.jar` en `mods/` de Fabric 26.4.1, junto con Fabric API 0.119.2+26.4.1.
 - Recursos: instalar el resource pack AETHERIUM-WORLDS 0.6.1.
 
 ## Compilación y validación
 
-- Paper: workflow **Build AETHERIUM-WORLDS**, Java 21.
+- Paper: workflow **Build AETHERIUM-WORLDS**, Java 25.
 - Resource pack: workflow **Build AETHERIUM resource pack**.
 - La compilación CI no sustituye una prueba en un servidor y cliente Minecraft reales.
 
