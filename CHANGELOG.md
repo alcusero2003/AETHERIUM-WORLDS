@@ -1,5 +1,10 @@
 # Changelog — AETHERIUM-WORLDS
 
+## 1.0.2 — Paper plugin
+- Restringida la detección de bloques personalizados a mundos cuyo nombre comienza con `aetherium_`.
+- Los Note Blocks vanilla en otros mundos ya no pueden confundirse con bloques AETHERIUM por coincidencia de instrumento y nota.
+- Se conservan los identificadores, modelos y CustomModelData existentes.
+
 ## 1.0.0 — Paper plugin / 0.6.0 — Resource pack
 - Añadidas dos especies arbóreas completas: Árbol Nimbo y Árbol Brasaférrea.
 - Cada especie tiene bloques independientes de tronco y hojas, modelos 3D propios y texturas específicas de corteza y follaje.
